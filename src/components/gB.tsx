@@ -559,3 +559,20 @@ export const OpChip: React.FC<{x: number; y: number; p: number; color: string; c
       {children}
     </div>
   );
+
+/* ------------------------------------------------------------------ */
+/* Penghitung bergulir (odometer) — angka berubah mulus, tanpa lompat.     */
+/* ------------------------------------------------------------------ */
+export const Counter: React.FC<{v: number; size?: number; color?: string}> = ({v, size = 72, color = C.gold}) => {
+  const n = Math.floor(v + 1e-6);
+  const f = v - n;
+  const h = size * 1.15;
+  return (
+    <span style={{display: 'inline-block', position: 'relative', height: h, overflow: 'hidden', verticalAlign: 'middle', minWidth: size * 1.3, textAlign: 'center'}}>
+      <span style={{display: 'block', transform: `translateY(${-f * h}px)`, lineHeight: `${h}px`, fontSize: size, color, fontFamily: FONT.sans, fontWeight: 700}}>
+        <span style={{display: 'block', opacity: 1 - f}}>{n}</span>
+        <span style={{display: 'block', opacity: f}}>{n + 1}</span>
+      </span>
+    </span>
+  );
+};

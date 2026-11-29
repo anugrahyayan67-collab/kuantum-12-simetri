@@ -149,6 +149,7 @@ export const StickSpectrum: React.FC<{
 /* ------------------------------------------------------------------ */
 /* Kapsul irep (HTML).                                                  */
 /* ------------------------------------------------------------------ */
+const hex2 = (a: number) => Math.round(clamp01(a) * 255).toString(16).padStart(2, '0');
 export const Chip: React.FC<{children: React.ReactNode; color?: string; p?: number; lit?: number; size?: number}> = ({children, color = C.mint, p = 1, lit = 0, size = 44}) => (
   <span
     style={{
@@ -157,8 +158,8 @@ export const Chip: React.FC<{children: React.ReactNode; color?: string; p?: numb
       margin: '0 4px',
       borderRadius: 999,
       border: `2px solid ${color}`,
-      background: `${color}${lit > 0.5 ? '33' : '18'}`,
-      boxShadow: `0 0 ${10 + 24 * lit}px ${color}${lit > 0.01 ? '66' : '22'}`,
+      background: `${color}${hex2(0.1 + 0.12 * lit)}`,
+      boxShadow: `0 0 ${10 + 24 * lit}px ${color}${hex2(0.14 + 0.3 * lit)}`,
       color,
       fontFamily: FONT.serif,
       fontStyle: 'italic',
@@ -271,7 +272,7 @@ export const Vec2: React.FC<{x1: number; y1: number; x2: number; y2: number; col
   );
 };
 
-/** Ikon sederhana karvon (rumus kerangka) untuk ikon kecil. */
+/** Sel/tabung sampel polarimeter (silinder mendatar). */
 export const SmallCell: React.FC<{x: number; y: number; w: number; h: number; tint: string; opacity?: number; fill?: number}> = ({x, y, w, h, tint, opacity = 1, fill = 1}) =>
   opacity <= 0.003 ? null : (
     <g opacity={opacity}>
