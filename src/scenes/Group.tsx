@@ -111,8 +111,8 @@ export const Group: React.FC = () => {
   const nhEl = ramp(t, wordOf(6, 'sigma', 1) - 0.4, wordOf(6, 'sigma', 1) + 0.5);
 
   const cam = (k: number, s: number, pitch = -0.28, dx = 0, ph = 0): Cam => ({cx: PAN[k][0] + dx, cy: PAN[k][1] - 30 + 5 * Math.sin(t * 1.1 + k), s, yaw: 0.4 + 0.32 * t + k * 0.9 + ph, pitch, persp: 9});
-  const c0 = cam(0, 72);
-  const c1 = cam(1, 92, -0.25, 0, 0);
+  const c0 = cam(0, 64);
+  const c1 = cam(1, 78, -0.25, 0, 0);
   const c2 = cam(2, 66, -0.2);
   const c3 = cam(3, 92, -0.25);
   const c4a = cam(4, 70, -0.2, -95);
@@ -236,10 +236,10 @@ export const Group: React.FC = () => {
               <GroupBadge x={PAN[k][0] + 128} y={PAN[k][1] + 104} parts={m.g} color={C.gold} p={m.p} size={36} w={104} t={t} />
             </g>
           ))}
-          <Label x={PAN[0][0]} y={PAN[0][1] - 135} size={26} color={C.ink} opacity={onlyE}>
+          <Label x={PAN[0][0] - 182} y={PAN[0][1] - 138} size={26} color={C.ink} opacity={onlyE} anchor="start">
             hanya E
           </Label>
-          <Label x={PAN[0][0]} y={PAN[0][1] + 62} size={26} color={C.red} opacity={sub4 * (1 - famP[1] * 0.0)}>
+          <Label x={PAN[0][0] + 184} y={PAN[0][1] - 138} size={24} color={C.red} opacity={sub4} anchor="end">
             4 substituen berbeda
           </Label>
 

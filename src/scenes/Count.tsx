@@ -189,7 +189,7 @@ export const Count: React.FC = () => {
   ];
   const mItems: (Item | null)[] = [
     ...sdN.map((n, k) => planeItem(camM, {corners: planeCorners(n), opacity: mSd(k) * opM * (0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, mSd(k)))) * dimEls * (k === 0 ? 1 + mKar : 1), depthBias: 0.5})),
-    ...CUBE_H.map((h, k) => axisItem(camM, {a: mul(norm(h), -1.15), b: mul(norm(h), 1.55), opacity: mC3(k) * opM * dimEls * (k === 0 ? 1 : 0.85), p: mC3(k), width: k === 0 ? 4.5 : 3, color: C.gold})),
+    ...CUBE_H.map((h, k) => axisItem(camM, {a: mul(norm(h), -1.15), b: mul(norm(h), 1.55), opacity: mC3(k) * opM * dimEls * (1 - 0.15 * Math.min(k, 1)), p: mC3(k), width: k === 0 ? 4.5 : 3, color: C.gold})),
     spinArrow(camM, {c: mul(norm(CUBE_H[0]), 1.3), n: CUBE_H[0], r: 0.26, ph: t * 1.4, opacity: mC3(0) * opM * dimEls}),
     ...([
       [1, 0, 0],

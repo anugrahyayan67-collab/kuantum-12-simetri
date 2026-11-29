@@ -70,8 +70,8 @@ export const Gallery: React.FC = () => {
   const tCO2 = wordOf(4, 'dioksida,');
   const tHCl = wordOf(4, 'Tanpa');
   const iP = ramp(t, wordOf(4, 'pusat', 0) - 0.3, wordOf(4, 'pusat', 0) + 0.5);
-  const camCO: Cam = {cx: 560, cy: MY, s: 130, yaw: 0.2 * Math.sin(t * 0.5), pitch: -0.15, persp: 10};
-  const camHC: Cam = {cx: 1360, cy: MY, s: 140, yaw: 0.2 * Math.sin(t * 0.5 + 1), pitch: -0.15, persp: 10};
+  const camCO: Cam = {cx: 560, cy: MY - 40, s: 105, yaw: 0.2 * Math.sin(t * 0.5), pitch: -0.15, persp: 10};
+  const camHC: Cam = {cx: 1360, cy: MY - 40, s: 115, yaw: 0.2 * Math.sin(t * 0.5 + 1), pitch: -0.15, persp: 10};
   const spinL = t * 1.6;
   const cardE = slot(t, cue(4) + 0.1, cue(5));
 
@@ -87,7 +87,7 @@ export const Gallery: React.FC = () => {
   const hOh = ramp(t, wordOf(6, 'delapan:') - 0.3, wordOf(6, 'delapan:') + 0.5, BACK);
   const hIh = ramp(t, wordOf(6, 'seratus') - 0.3, wordOf(6, 'seratus') + 0.8, BACK);
   const cardF = slot(t, cue(5) + 0.1, cue(6) + 0.2);
-  const camT: Cam = {cx: mix(960, 420, toRow), cy: MY, s: mix(190, 125, toRow), yaw: 0.35 * t, pitch: -0.3, persp: 10};
+  const camT: Cam = {cx: mix(960, 420, toRow), cy: MY + 20 * (1 - toRow), s: mix(150, 125, toRow), yaw: 0.35 * t, pitch: -0.3, persp: 10};
   const camO: Cam = {cx: 960, cy: MY, s: 82, yaw: 0.3 * t + 0.4, pitch: -0.35, persp: 10};
   const camI: Cam = {cx: 1500, cy: MY, s: 30, yaw: 0.25 * t, pitch: -0.4, persp: 10};
 
@@ -178,7 +178,7 @@ export const Gallery: React.FC = () => {
             const a = ramp(t, tt - 0.6, tt + 0.2);
             const items: (Item | null)[] = [
               axisItem(cam, {a: [0, 0, -L], b: [0, 0, L], opacity: a, width: 4}),
-              ...[0, 1, 2].map((j) => spinArrow(cam, {c: [0, 0, L - 0.25 - j * 0.0], n: [0, 0, 1], r: 0.3, ph: spinL + (j * 2 * Math.PI) / 3, sweep: 0.9 * Math.PI, opacity: a * (j === 0 ? 1 : 0)})),
+              spinArrow(cam, {c: [0, 0, L - 0.25], n: [0, 0, 1], r: 0.3, ph: spinL, sweep: 0.9 * Math.PI, opacity: a}),
               ...molDraw(cam, m, {opacity: a, rs: 1.3, tf: (v) => rotU(v, [0, 0, 1], spinL)}),
             ];
             return <Render3D key={k} items={items} />;

@@ -43,7 +43,7 @@ export const Flowchart: React.FC = () => {
       edgeAt: wordOf(1, 'Jika'),
       lit: rowLit(cue(1), cue(2)),
       pills: [
-        {cond: [['ada '], ['i']], g: [['D'], ['∞h', 'sub']], at: wordOf(1, 'Ada,')},
+        {cond: [['ada '], ['i']], g: [['D'], ['∞h', 'sub']], at: wordOf(1, 'Ada,', 0)},
         {cond: [['tanpa '], ['i']], g: [['C'], ['∞v', 'sub']], at: wordOf(1, 'Tidak')},
       ],
     },
@@ -55,7 +55,7 @@ export const Flowchart: React.FC = () => {
       lit: rowLit(cue(2), cue(3)),
       pills: [
         {cond: [['ada C'], ['5', 'sub']], g: [['I'], ['h', 'sub']], at: wordOf(2, 'lima,')},
-        {cond: [['C'], ['4', 'sub'], [' + '], ['i']], g: [['O'], ['h', 'sub']], at: wordOf(2, 'empat')},
+        {cond: [['C'], ['4', 'sub'], [' + '], ['i']], g: [['O'], ['h', 'sub']], at: wordOf(2, 'empat', 0)},
         {cond: [['hanya C'], ['3', 'sub'], [' + S'], ['4', 'sub']], g: [['T'], ['d', 'sub']], at: wordOf(2, 'Hanya')},
       ],
     },
@@ -78,7 +78,7 @@ export const Flowchart: React.FC = () => {
       edgeAt: wordOf(4, 'ya,'),
       lit: rowLit(wordOf(4, 'ya,'), cue(6)),
       pills: [
-        {cond: [['ada σ'], ['h', 'sub']], g: [['D'], ['nh', 'sub']], at: wordOf(5, 'sigma')},
+        {cond: [['ada σ'], ['h', 'sub']], g: [['D'], ['nh', 'sub']], at: wordOf(5, 'sigma', 0)},
         {cond: [['ada '], ['n'], [' σ'], ['d', 'sub']], g: [['D'], ['nd', 'sub']], at: wordOf(5, 'bidang', 0)},
         {cond: [['tanpa σ']], g: [['D'], ['n', 'sub']], at: wordOf(5, 'Tanpa')},
       ],
@@ -106,7 +106,7 @@ export const Flowchart: React.FC = () => {
     {mol: W_CO2, y: ROW.q1, p: icon(cue(1), cue(2)), s: 60, pitch: -0.1},
     {mol: W_CH4, y: ROW.q2, p: icon(cue(2), cue(3)), s: 70, pitch: -0.3},
     {mol: W_CHFCLBR, y: ROW.q3, p: icon(cue(3), cue(4)), s: 52, pitch: -0.3},
-    {mol: W_NH3, y: 765, p: icon(cue(4), dur + 3), s: 78, pitch: -0.25},
+    {mol: W_NH3, y: 690, p: icon(cue(4), dur + 3), s: 78, pitch: -0.25},
   ];
 
   return (
@@ -149,7 +149,7 @@ export const Flowchart: React.FC = () => {
           const pts: [number, number][] = k >= 3 ? [[startX, qy + (k === 3 ? -14 : 14)], [startX + 70, qy + (k === 3 ? -14 : 14)], [startX + 70, r.y], [PX0 - PW / 2, r.y]] : [[startX, r.y], [PX0 - PW / 2, r.y]];
           return (
             <g key={k}>
-              <FEdge pts={pts} p={at(r.edgeAt - 0.2, 0.6)} label={r.label} lx={startX + (k >= 3 ? 92 : 40)} ly={r.y - 22} anchor="start" t={t} lit={r.lit} />
+              <FEdge pts={pts} p={at(r.edgeAt - 0.2, 0.6)} label={r.label} lx={k >= 3 ? startX + 62 : startX + 40} ly={k >= 3 ? (qy + r.y) / 2 : r.y - 22} anchor={k >= 3 ? 'end' : 'start'} t={t} lit={r.lit} />
               {r.pills.slice(1).map((pl, j) => (
                 <FEdge key={j} pts={[[PX0 + j * PDX + PW / 2, r.y], [PX0 + (j + 1) * PDX - PW / 2, r.y]]} p={at(pl.at - 0.35, 0.4)} t={t} lit={r.lit * 0.6} />
               ))}
@@ -167,7 +167,7 @@ export const Flowchart: React.FC = () => {
                   color={C.gold}
                   litColor={C.gold}
                   lines={[
-                    {parts: pl.cond, size: 22, color: C.muted, dy: -17},
+                    {parts: pl.cond, size: 25, color: C.muted, dy: -17},
                     {parts: pl.g, size: 36, dy: 15, font: 'serif', italic: true},
                   ]}
                 />
@@ -180,7 +180,7 @@ export const Flowchart: React.FC = () => {
         <Label x={PX0 + 3 * PDX - 20} y={ROW.d} size={32} color={C.gold} weight={700} anchor="start" opacity={familyD}>
           keluarga D
         </Label>
-        <Label x={PX0 + 4 * PDX - 40} y={ROW.c - 54} size={30} color={C.cyan} weight={700} anchor="start" opacity={familyC}>
+        <Label x={PX0 + 3 * PDX - 20} y={(ROW.d + ROW.c) / 2 + 2} size={30} color={C.cyan} weight={700} anchor="start" opacity={familyC}>
           keluarga C
         </Label>
 
@@ -214,10 +214,10 @@ export const Flowchart: React.FC = () => {
 
         {/* ikon molekul */}
         {icons.map((q, k) => {
-          const cam: Cam = {cx: 1700, cy: q.y + 4 * Math.sin(t + k), s: q.s, yaw: 0.5 * t + k, pitch: q.pitch, persp: 9};
+          const cam: Cam = {cx: k === 3 ? 1745 : 1700, cy: q.y + 4 * Math.sin(t + k), s: q.s, yaw: 0.5 * t + k, pitch: q.pitch, persp: 9};
           return (
             <g key={k} opacity={q.p}>
-              <Glow x={1700} y={q.y} r={120} color="cyan" opacity={0.12} />
+              <Glow x={k === 3 ? 1745 : 1700} y={q.y} r={120} color="cyan" opacity={0.12} />
               <Render3D items={molDraw(cam, q.mol, {opacity: 1, rs: 1.2})} />
             </g>
           );
