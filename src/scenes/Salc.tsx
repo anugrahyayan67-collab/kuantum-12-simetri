@@ -14,7 +14,7 @@ import {C, FONT} from '../theme';
 const TX = 840;
 const TY = 196;
 const CW = [190, 190, 190, 210, 210];
-const G = gridGeo(TX, TY, CW, 70, 66, 3);
+void gridGeo;
 const HEAD: (P | null)[] = [null, [['E']], [['C'], ['2', 'sub']], [['σ'], ['v', 'sub'], ['(xz)']], [['σ'], ['v', 'sub'], ['′(yz)']]];
 const phi = (k: number): P => [['φ'], [String(k), 'sub']];
 const ROWS: GRow[] = [

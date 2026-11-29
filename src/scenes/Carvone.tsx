@@ -7,7 +7,7 @@ import {CARVONE_R, CARVONE_S, symMol} from '../components/syA';
 import {Mark} from '../components/syB';
 import {Receptor, Token, Vec2} from '../components/gF';
 import {useScene} from '../SceneContext';
-import {C, FONT} from '../theme';
+import {C} from '../theme';
 
 // Bab 44: (R)-karvon (mint) & (S)-karvon (jintan) berhadapan di kedua sisi cermin; rumus & ikatan sama, titik didih sama;
 // reseptor penciuman (protein) kiral = "sarung tangan"; satu-satunya pembeda tanpa benda kiral lain: cahaya terpolarisasi.
@@ -112,7 +112,7 @@ export const Carvone: React.FC = () => {
 
   // reseptor (baris 3)
   const tR = wordOf(3, 'reseptor');
-  const up = ramp(t, tR - 0.6, tR + 0.6, EASE_IN_OUT) * (1 - ramp(t, cue(4) - 0.5, cue(4) + 0.6, EASE_IN_OUT));
+  void (ramp(t, tR - 0.6, tR + 0.6, EASE_IN_OUT) * (1 - ramp(t, cue(4) - 0.5, cue(4) + 0.6, EASE_IN_OUT)));
   const recIn = ramp(t, tR - 0.2, tR + 0.6, BACK) * (1 - ramp(t, cue(4) - 0.5, cue(4) + 0.1, EASE_IN_OUT));
   const protK = ramp(t, wordOf(3, 'protein', 1) - 0.3, wordOf(3, 'protein', 1) + 0.5);
   const tokGo = ramp(t, wordOf(3, 'Interaksi') - 0.2, wordOf(3, 'Interaksi') + 1.6, EASE_IN_OUT);

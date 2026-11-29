@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {BACK, EASE_IN_OUT, mix, ramp, slot} from '../anim';
 import {Formula, Frac, Glow, Label, Stage, Sub, V} from '../components/primitives';
-import {type Cam, type Item, type V3, add, mul, proj, Render3D, rotX, rotY, rotZ, VbDefs} from '../components/vbC';
+import {type Cam, type V3, add, mul, proj, Render3D, rotX, rotY, rotZ, VbDefs} from '../components/vbC';
 import {c60Items, spinArrow, SyDefs} from '../components/syC';
 import {Vec, co2} from '../components/syD';
 import {Chip, IREP_COL, SlowTag, type WMode, displace, ir, molE, tfMol, triad, waterModeYZ, waterYZ} from '../components/gE';
