@@ -94,7 +94,7 @@ export const Rep: React.FC = () => {
   const U = [0, 1, 2, 3].map((k) => opU[k] + sz[k].u + sx[k].u + sy[k].u);
   const tf = (v: V3) => opF[3](opF[2](opF[1](v, U[1]), U[2]), U[3]);
   const molIn = ramp(t, -0.3, 1.2);
-  const cam: Cam = {cx: 540, cy: 470, s: 175, yaw: 0.66 + 0.16 * Math.sin(t * 0.3), pitch: -0.3, persp: 9};
+  const cam: Cam = {cx: 540, cy: 530, s: 170, yaw: 0.66 + 0.16 * Math.sin(t * 0.3), pitch: -0.3, persp: 9};
   const axV: V3[] = [
     [1.25, 0, 0],
     [0, 1.25, 0],

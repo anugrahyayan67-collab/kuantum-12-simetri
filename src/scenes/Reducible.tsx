@@ -141,7 +141,7 @@ export const Reducible: React.FC = () => {
           <g opacity={offFade * (1 - split)}>
             <TX x={960} y={520} parts="unsur di luar diagonal selalu 0 → x, y, z tidak tercampur" size={30} color={C.muted} font="sans" weight={500} />
           </g>
-          {[2, 0, 1].map((a, i) => (
+          {[0, 1, 2].map((a, i) => (
             <g key={a} opacity={rowsP(i)}>
               <TX x={200} y={560 + i * 72} parts={['x', 'y', 'z'][a]} size={38} color={AX_COL[a]} italic />
               <TX x={240} y={560 + i * 72} parts=":" size={34} color={C.muted} font="sans" anchor="start" />
@@ -161,7 +161,7 @@ export const Reducible: React.FC = () => {
         {/* ===== L2: amonia ===== */}
         <g opacity={nhP}>
           {nhPos.map((q, k) => (
-            <circle key={k} cx={NX + q[0] * NR} cy={NY - q[1] * NR} r={62 + 3 * Math.sin(t * 2 + k)} fill="url(#soft-cyan)" opacity={0.55 * orbP} />
+            <circle key={k} cx={NX + q[0] * NR} cy={NY - q[1] * NR} r={72 + 4 * Math.sin(t * 2 + k)} fill="url(#soft-cyan)" opacity={0.9 * orbP} />
           ))}
           <TopNH3 cx={NX} cy={NY} r={NR} pos={nhPos} scale={1.15} ghost={1} />
           <path d={`M${NX + 200},${NY - 60} A210,210 0 0 0 ${NX + 120},${NY - 175}`} fill="none" stroke={C.gold} strokeWidth={4} markerEnd="url(#arrow-gold)" opacity={Math.sin(Math.PI * rot1)} />
@@ -199,8 +199,8 @@ export const Reducible: React.FC = () => {
             x={RX}
             y={RY}
             m={BLOCK}
-            cell={80}
-            size={40}
+            cell={100}
+            size={48}
             p={morph}
             bracket={C.blue}
             blocks={[
@@ -209,13 +209,13 @@ export const Reducible: React.FC = () => {
             ]}
           />
           <g opacity={labels}>
-            <rect x={RX - 160} y={RY + 150} width={80} height={46} rx={23} fill={C.mint} fillOpacity={0.15} stroke={C.mint} strokeWidth={2.5} />
-            <TX x={RX - 120} y={RY + 173} parts={[['A'], ['1', 'sub']]} size={30} color={C.mint} italic />
-            <rect x={RX + 0} y={RY + 150} width={80} height={46} rx={23} fill={C.mint} fillOpacity={0.15} stroke={C.mint} strokeWidth={2.5} />
-            <TX x={RX + 40} y={RY + 173} parts="E" size={30} color={C.mint} italic />
+            <rect x={RX - 140} y={RY + 162} width={80} height={46} rx={23} fill={C.mint} fillOpacity={0.15} stroke={C.mint} strokeWidth={2.5} />
+            <TX x={RX - 100} y={RY + 185} parts={[['A'], ['1', 'sub']]} size={30} color={C.mint} italic />
+            <rect x={RX + 10} y={RY + 162} width={80} height={46} rx={23} fill={C.mint} fillOpacity={0.15} stroke={C.mint} strokeWidth={2.5} />
+            <TX x={RX + 50} y={RY + 185} parts="E" size={30} color={C.mint} italic />
           </g>
-          <g opacity={lock * (1 - irepP)}>
-            <TX x={RX + 40} y={RY + 175} parts="tak bisa dipecah lagi" size={28} color={C.violet} font="sans" weight={600} />
+          <g opacity={lock * (1 - ramp(t, cue(5) - 0.4, cue(5) + 0.2, EASE_IN_OUT))}>
+            <TX x={RX + 50} y={RY + 185} parts="tak bisa dipecah lagi" size={28} color={C.violet} font="sans" weight={600} />
           </g>
         </g>
         {/* kombinasi orbital di kiri */}

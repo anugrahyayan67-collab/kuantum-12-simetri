@@ -40,12 +40,13 @@ const Dial: React.FC<{x: number; y: number; r: number; t: number; p: number}> = 
         if (w <= 0.005) return null;
         const ang = (2 * Math.PI) / n;
         const loc = (((u - k) % 4) + 4) % 4;
-        const sweep = ang * EASE_IN_OUT(Math.max(0, Math.min(1, (loc + 0.45) / 0.9)));
+        const sl = ((loc + 2) % 4) - 2;
+        const sweep = ang * EASE_IN_OUT(Math.max(0, Math.min(1, (sl + 0.45) / 0.9)));
         const a0 = -Math.PI / 2;
         const pt = (a: number, rr: number) => `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)}`;
         return (
           <g key={n} opacity={w}>
-            <path d={`M${x},${y} L${pt(a0, r)} A${r},${r} 0 ${ang > Math.PI ? "1" : "0"} 1 ${pt(a0 + ang, r)} Z`} fill={C.gold} fillOpacity={0.16} />
+            <path d={`M${x},${y} L${pt(a0, r)} A${r},${r} 0 ${Number(ang > Math.PI)} 1 ${pt(a0 + ang, r)} Z`} fill={C.gold} fillOpacity={0.16} />
             {Array.from({length: n}, (_, j) => (
               <line key={j} x1={x} y1={y} x2={x + r * Math.cos(a0 + j * ang)} y2={y + r * Math.sin(a0 + j * ang)} stroke={C.muted} strokeWidth={2.5} />
             ))}
@@ -64,8 +65,6 @@ const Dial: React.FC<{x: number; y: number; r: number; t: number; p: number}> = 
     </g>
   );
 };
-
-export const Rotation: React.FC = () => {
 
 export const Rotation: React.FC = () => {
   const {t, cue, wordOf, dur} = useScene();
@@ -96,7 +95,7 @@ export const Rotation: React.FC = () => {
 
   // ---------- benzena di tengah ----------
   const toMid = ramp(t, cue(3) - 0.4, cue(3) + 0.8, EASE_IN_OUT);
-  const tK = wordOf(3, 'diulang') - 0.2;
+  const tK = wordOf(3, 'diulang', 0) - 0.2;
   const kSteps = steps(t, tK, 6, 60, 0.95);
   const fK = slot(t, cue(3), wordOf(3, 'Jelas') - 0.1);
   const fKn = slot(t, wordOf(3, 'Jelas') - 0.1, cue(4));
@@ -126,7 +125,8 @@ export const Rotation: React.FC = () => {
   const ccwLab = ramp(t, wordOf(6, 'berlawanan') - 0.3, wordOf(6, 'berlawanan') + 0.5);
 
   // sudut benzena total
-  const bAng = steps(t, tB0, 6, 60, 1.05) * (1 - toMid) + toMid * (kSteps + ang4 + ccw);
+  const nB = Math.max(0, Math.min(6, Math.floor((cue(3) - 0.6 - tB0) / 1.05)));
+  const bAng = steps(t, tB0, nB, 60, 1.05) + kSteps + ang4 + ccw;
   // catatan: setelah 6 langkah (360°) kedudukan sama → pergantian ke kSteps tidak terlihat (dicampur saat diam)
 
   const camW: Cam = {cx: PX[0], cy: PY + 4 * Math.sin(t * 0.8), s: 150, yaw: 0.4 + 0.2 * Math.sin(t * 0.3), pitch: -0.3};
@@ -158,8 +158,6 @@ export const Rotation: React.FC = () => {
     ...symMol(camB, BZ, {op: {kind: 'C', axis: [0, 0, 1], deg: bAng}, p: 1, numbers: bIn, hR: 0.25}),
   ];
 
-  const tW2 = at2D(camW, [0, 0, 1.55]);
-  const tA2 = at2D(camA, [0, 0, 1.55]);
   const tB2 = at2D(camB, [0, 0, 2.7]);
   const act = (p: number) => p * (1 - 0.0 * toMid);
 
@@ -231,12 +229,6 @@ export const Rotation: React.FC = () => {
         </Label>
         <Label x={1330} y={648} size={36} color={C.gold} weight={700} opacity={ccwLab}>
           berlawanan jarum jam ↺
-        </Label>
-        <Label x={tW2.x} y={tW2.y - 30} size={1} opacity={0}>
-          {''}
-        </Label>
-        <Label x={tA2.x} y={tA2.y - 30} size={1} opacity={0}>
-          {''}
         </Label>
       </Stage>
 
