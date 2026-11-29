@@ -19,7 +19,7 @@ const T = [
   ['sxz', 'syz', 'E', 'C2'],
   ['syz', 'sxz', 'C2', 'E'],
 ];
-const G = geom(110, 230, [190, 170, 170, 170, 170], [92, 94, 94, 94, 94]);
+const G = geom(110, 215, [200, 190, 190, 190, 190], [104, 110, 110, 110, 110]);
 const P0: V3 = [0.95, 0.75, 1.0];
 
 export const MultTable: React.FC = () => {
@@ -27,7 +27,7 @@ export const MultTable: React.FC = () => {
   const out = 1 - ramp(t, dur - 0.9, dur - 0.1, EASE_IN_OUT);
 
   // ---------- tabel ----------
-  const frame = ramp(t, wordOf(0, 'tabel', 1) - 0.6, wordOf(0, 'tabel', 1) + 0.8);
+  const frame = ramp(t, wordOf(0, 'tabel') - 0.6, wordOf(0, 'tabel') + 0.8);
   const corner = ramp(t, wordOf(0, 'dua') - 0.3, wordOf(0, 'dua') + 0.5, BACK);
   const tHead = wordOf(1, 'keempat');
   const headP = (k: number) => ramp(t, tHead + k * 0.45, tHead + 0.5 + k * 0.45, BACK);
@@ -81,8 +81,8 @@ export const MultTable: React.FC = () => {
   const u1 = ramp(t, tRot - 0.1, tRot + 1.6, EASE_IN_OUT);
   const u2 = ramp(t, tRef - 0.1, tRef + 1.4, EASE_IN_OUT);
   const demo = ramp(t, cue(3) - 0.4, cue(3) + 0.5) * (1 - ramp(t, tRest - 0.4, tRest + 0.3, EASE_IN_OUT));
-  const water = ramp(t, -0.3, 1.2) * (1 - 0.75 * demo) * (1 - ramp(t, tRest - 0.4, tRest + 0.3, EASE_IN_OUT));
-  const cam: Cam = {cx: 1440, cy: 440, s: 150, yaw: 0.62 + 0.12 * Math.sin(t * 0.3), pitch: -0.32, persp: 9};
+  const water = ramp(t, -0.3, 1.2) * (1 - 0.75 * demo);
+  const cam: Cam = {cx: 1500, cy: 430, s: 145, yaw: 0.62 + 0.12 * Math.sin(t * 0.3), pitch: -0.32, persp: 9};
   const pt = (() => {
     const a = rotZ(P0, Math.PI * u1);
     return [a[0], a[1] * Math.cos(Math.PI * u2), a[2]] as V3;
@@ -132,11 +132,11 @@ export const MultTable: React.FC = () => {
 
         {/* ===== tabel ===== */}
         <TableFrame g={G} p={frame} accent={C.violet} />
-        <TX x={G.cx[0]} y={G.cy[0]} parts={[['C'], ['2v', 'sub']]} size={40} color={C.violet} italic opacity={corner} />
+        <TX x={G.cx[0]} y={G.cy[0]} parts={[['C'], ['2v', 'sub']]} size={46} color={C.violet} italic opacity={corner} />
         {OPS.map((k, i) => (
           <React.Fragment key={k}>
-            <TX x={G.cx[i + 1]} y={G.cy[0]} parts={k === 'sxz' ? [['σ'], ['v', 'sub'], ['(xz)']] : k === 'syz' ? [['σ'], ['v', 'sub'], ['′(yz)']] : k === 'C2' ? [['C'], ['2', 'sub']] : 'E'} size={34} color={opColor(k)} italic opacity={headP(i)} />
-            <TX x={G.cx[0]} y={G.cy[i + 1]} parts={k === 'sxz' ? [['σ'], ['v', 'sub'], ['(xz)']] : k === 'syz' ? [['σ'], ['v', 'sub'], ['′(yz)']] : k === 'C2' ? [['C'], ['2', 'sub']] : 'E'} size={34} color={opColor(k)} italic opacity={headP(i)} />
+            <TX x={G.cx[i + 1]} y={G.cy[0]} parts={k === 'sxz' ? [['σ'], ['v', 'sub'], ['(xz)']] : k === 'syz' ? [['σ'], ['v', 'sub'], ['′(yz)']] : k === 'C2' ? [['C'], ['2', 'sub']] : 'E'} size={40} color={opColor(k)} italic opacity={headP(i)} />
+            <TX x={G.cx[0]} y={G.cy[i + 1]} parts={k === 'sxz' ? [['σ'], ['v', 'sub'], ['(xz)']] : k === 'syz' ? [['σ'], ['v', 'sub'], ['′(yz)']] : k === 'C2' ? [['C'], ['2', 'sub']] : 'E'} size={40} color={opColor(k)} italic opacity={headP(i)} />
           </React.Fragment>
         ))}
         {/* keterangan baris × kolom */}
@@ -144,7 +144,7 @@ export const MultTable: React.FC = () => {
           <CellHi g={G} r0={0} c0={2} p={1} color={C.gold} fill={0.1} />
           <CellHi g={G} r0={3} c0={0} p={1} color={C.gold} fill={0.1} />
           <CellHi g={G} r0={3} c0={2} p={1} color={C.gold} fill={0.2} />
-          <TX x={G.cx[2]} y={G.y + G.H + 40} parts="baris · kolom" size={28} color={C.gold} font="sans" weight={500} />
+          <TX x={G.cx[2]} y={G.y + G.H + 46} parts="baris · kolom" size={28} color={C.gold} font="sans" weight={500} />
         </g>
         {/* diagonal & kotak kunci */}
         {[1, 2, 3, 4].map((i) => (
@@ -184,7 +184,7 @@ export const MultTable: React.FC = () => {
                 x={G.cx[c + 1]}
                 y={G.cy[r + 1]}
                 parts={k === 'sxz' ? [['σ'], ['v', 'sub'], ['(xz)']] : k === 'syz' ? [['σ'], ['v', 'sub'], ['′(yz)']] : k === 'C2' ? [['C'], ['2', 'sub']] : 'E'}
-                size={32}
+                size={38}
                 color={e ? C.mint : opColor(cellText(r, c))}
                 italic
                 opacity={p}
@@ -192,7 +192,7 @@ export const MultTable: React.FC = () => {
             );
           }),
         )}
-        <TX x={G.x + G.W / 2 + 90} y={G.y + G.H + 44} parts="E pada diagonal: setiap operasi = inversnya sendiri" size={27} color={C.mint} font="sans" weight={500} opacity={ramp(t, tInv - 0.3, tInv + 0.5) * (1 - ramp(t, cue(3) - 0.3, cue(3) + 0.3))} />
+        <TX x={G.x + G.W / 2} y={G.y + G.H + 46} parts="E pada diagonal: setiap operasi = inversnya sendiri" size={27} color={C.mint} font="sans" weight={500} opacity={ramp(t, tInv - 0.3, tInv + 0.5) * (1 - ramp(t, cue(3) - 0.3, cue(3) + 0.3))} />
 
         {/* ===== 3D ===== */}
         <Render3D items={items} />
@@ -211,22 +211,24 @@ export const MultTable: React.FC = () => {
         </g>
         {/* langkah koordinat */}
         <g opacity={demo}>
-          <TX x={1150} y={760} parts="(x, y, z)" size={34} color={C.ink} font="mono" weight={500} anchor="start" opacity={ptOn} />
-          <TX x={1150} y={810} parts={[['C'], ['2', 'sub'], [':']]} size={28} color={C.gold} italic anchor="start" opacity={step1} />
-          <TX x={1260} y={810} parts="→ (−x, −y, z)" size={34} color={C.ink} font="mono" weight={500} anchor="start" opacity={step1} />
-          <TX x={1150} y={860} parts={[['σ'], ['v', 'sub'], ['(xz):']]} size={28} color={C.cyan} italic anchor="start" opacity={step2} />
-          <TX x={1260} y={860} parts="→ (−x, y, z)" size={34} color={C.ink} font="mono" weight={500} anchor="start" opacity={step2} />
+          <TX x={1330} y={745} parts="(x, y, z)" size={34} color={C.ink} font="mono" weight={500} anchor="start" opacity={ptOn} />
+          <TX x={1290} y={797} parts={[['C'], ['2', 'sub']]} size={30} color={C.gold} italic anchor="end" opacity={step1} />
+          <TX x={1312} y={797} parts="→" size={32} color={C.gold} font="sans" anchor="start" opacity={step1} />
+          <TX x={1350} y={797} parts="(−x, −y, z)" size={34} color={C.ink} font="mono" weight={500} anchor="start" opacity={step1} />
+          <TX x={1290} y={849} parts={[['σ'], ['v', 'sub'], ['(xz)']]} size={30} color={C.cyan} italic anchor="end" opacity={step2} />
+          <TX x={1312} y={849} parts="→" size={32} color={C.cyan} font="sans" anchor="start" opacity={step2} />
+          <TX x={1350} y={849} parts="(−x, y, z)" size={34} color={C.ink} font="mono" weight={500} anchor="start" opacity={step2} />
         </g>
       </Stage>
-      <Card x={1700} y={835} opacity={step3 * demo} accent={C.mint} style={{padding: '12px 22px', fontSize: 32, fontFamily: FONT.serif}}>
+      <Card x={1690} y={849} opacity={step3 * demo} accent={C.mint} style={{padding: '12px 22px', fontSize: 32, fontFamily: FONT.serif}}>
         = <i style={{color: C.mint}}>σ</i>
         <sub style={{fontSize: '0.62em', verticalAlign: '-0.32em', lineHeight: 0, color: C.mint}}>v</sub>
         <i style={{color: C.mint}}>′(yz)</i>
       </Card>
-      <Formula x={1450} y={440} p={abel} accent={C.gold} size={62} caption="urutan tidak berpengaruh → grup abelian (komutatif)">
+      <Formula x={1500} y={770} p={abel} accent={C.gold} size={62} caption="urutan tidak berpengaruh → grup abelian (komutatif)">
         <i>A B</i> = <i>B A</i>
       </Formula>
-      <Formula x={1450} y={440} p={Math.min(slot(t, tRest + 0.4, tSym - 0.1), Math.max(sudoku, ramp(t, tSud - 0.3, tSud + 0.4)))} accent={C.cyan} size={58} caption="seperti sudoku: tak ada yang terulang">
+      <Formula x={1500} y={770} p={Math.min(slot(t, tRest + 0.4, tSym - 0.1), Math.max(sudoku, ramp(t, tSud - 0.3, tSud + 0.4)))} accent={C.cyan} size={58} caption="seperti sudoku: tak ada yang terulang">
         <span style={{fontFamily: FONT.sans, fontSize: 46}}>1× per baris · 1× per kolom</span>
       </Formula>
     </AbsoluteFill>

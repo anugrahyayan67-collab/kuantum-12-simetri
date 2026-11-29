@@ -75,7 +75,7 @@ export const Count: React.FC = () => {
   const tWE = wordOf(1, 'Ditambah');
   const wE = ramp(t, tWE - 0.2, tWE + 0.5);
   const wSum = ramp(t, wordOf(1, 'empat') - 0.3, wordOf(1, 'empat') + 0.5, BACK);
-  const camW: Cam = {cx: LX, cy: LY, s: 250, yaw: yaw0, pitch: -0.2, persp: 9};
+  const camW: Cam = {cx: LX, cy: LY, s: 205, yaw: yaw0, pitch: -0.2, persp: 9};
   const tfW = (v: V3) => reflU(rotU(v, [0, 0, 1], Math.PI * wRot), [1, 0, 0], wRef);
 
   /* ---------- baris 2: amonia ---------- */
@@ -92,17 +92,17 @@ export const Count: React.FC = () => {
   const tNE = wordOf(2, 'Ditambah');
   const nE = ramp(t, tNE - 0.2, tNE + 0.5);
   const nSum = ramp(t, wordOf(2, 'enam') - 0.3, wordOf(2, 'enam') + 0.5, BACK);
-  const camN: Cam = {cx: LX, cy: LY + 10, s: 250, yaw: yaw0, pitch: -0.3, persp: 9};
+  const camN: Cam = {cx: LX, cy: LY + 10, s: 210, yaw: yaw0, pitch: -0.3, persp: 9};
   const tfN = (v: V3) => rotU(v, [0, 0, 1], (2 * Math.PI) / 3 * (nR1 + nR2));
 
   /* ---------- baris 3–5: metana ---------- */
   const opM = ramp(t, cue(3) - 0.1, cue(3) + 0.6) * (1 - ramp(t, cue(6) - 0.5, cue(6) + 0.1, EASE_IN_OUT));
-  const tM4 = wordOf(3, 'Empat');
+  const tM4 = wordOf(3, 'Empat', 0);
   const mC3 = (k: number) => ramp(t, tM4 - 0.2 + k * 0.45, tM4 + 0.5 + k * 0.45);
   const tMm = wordOf(3, 'memberi');
   const mR3 = ramp(t, tMm - 0.1, tMm + 1.4, EASE_IN_OUT);
   const m8 = ramp(t, wordOf(3, 'delapan.') - 0.3, wordOf(3, 'delapan.') + 0.8, EASE_IN_OUT);
-  const tMS = wordOf(3, 'Tiga');
+  const tMS = wordOf(3, 'Tiga', 1);
   const mS4 = (k: number) => ramp(t, tMS - 0.2 + k * 0.3, tMS + 0.5 + k * 0.3);
   const tMS2 = wordOf(3, 'masing-masing', 1);
   const mS4r = ramp(t, tMS2 - 0.1, tMS2 + 1.0, EASE_IN_OUT);
@@ -119,7 +119,7 @@ export const Count: React.FC = () => {
   const tME = wordOf(5, 'Ditambah');
   const mE = ramp(t, tME - 0.2, tME + 0.5);
   const dimEls = 1 - 0.55 * ramp(t, cue(5) - 0.3, cue(5) + 0.6);
-  const camM: Cam = {cx: LX, cy: LY, s: 245, yaw: yaw0 + 0.25, pitch: -0.32, persp: 9};
+  const camM: Cam = {cx: LX, cy: LY, s: 200, yaw: yaw0 + 0.25, pitch: -0.22, persp: 9};
   const zA: V3 = [0, 0, 1];
   // C₃ di sumbu H1; S₄ di sumbu z (putar 90° lalu cermin xy); C₂ di sumbu z (setelah S₄)
   const tfM = (v: V3) => {
@@ -157,7 +157,7 @@ export const Count: React.FC = () => {
 
   /* ---------- baris 6: orde grup ---------- */
   const p6 = ramp(t, cue(6) - 0.1, cue(6) + 0.7);
-  const ordeC = ramp(t, wordOf(6, 'orde') - 0.3, wordOf(6, 'orde') + 0.5);
+  const ordeC = ramp(t, wordOf(6, 'orde', 0) - 0.3, wordOf(6, 'orde', 0) + 0.5);
   const hW = ramp(t, wordOf(6, 'empat,') - 0.3, wordOf(6, 'empat,') + 0.5, BACK);
   const hN = ramp(t, wordOf(6, 'enam,') - 0.3, wordOf(6, 'enam,') + 0.5, BACK);
   const hM = ramp(t, wordOf(6, 'puluh') - 0.3, wordOf(6, 'puluh') + 0.5, BACK);
@@ -173,8 +173,8 @@ export const Count: React.FC = () => {
     axisItem(camW, {a: [0, 0, -1.25], b: [0, 0, 1.45], opacity: wAx * opW, p: wAx, width: 5}),
     spinArrow(camW, {c: [0, 0, 1.2], n: [0, 0, 1], r: 0.32, ph: t * 1.4, opacity: wAx * opW}),
     ...molDraw(camW, W_H2O, {tf: tfW, opacity: opW, rs: 1.15}),
-    numTag(camW, tfW(W_H2O.atoms[1].pos), 1, 0.5, opW),
-    numTag(camW, tfW(W_H2O.atoms[2].pos), 2, 0.5, opW),
+    numTag(camW, tfW(W_H2O.atoms[1].pos), 1, 0.42, opW),
+    numTag(camW, tfW(W_H2O.atoms[2].pos), 2, 0.42, opW),
   ];
   const nItems: (Item | null)[] = [
     ...[0, 1, 2].map((k) => {
@@ -185,7 +185,7 @@ export const Count: React.FC = () => {
     axisItem(camN, {a: [0, 0, -1.2], b: [0, 0, 1.5], opacity: nAx * opN, p: nAx, width: 5}),
     spinArrow(camN, {c: [0, 0, 1.25], n: [0, 0, 1], r: 0.32, ph: t * 1.4, opacity: nAx * opN}),
     ...molDraw(camN, W_NH3, {tf: tfN, opacity: opN, rs: 1.15, ring: (i) => (i > 0 ? [C.cyan, nBond * opN] : null)}),
-    ...[1, 2, 3].map((i) => numTag(camN, tfN(W_NH3.atoms[i].pos), i, 0.5, opN)),
+    ...[1, 2, 3].map((i) => numTag(camN, tfN(W_NH3.atoms[i].pos), i, 0.42, opN)),
   ];
   const mItems: (Item | null)[] = [
     ...sdN.map((n, k) => planeItem(camM, {corners: planeCorners(n), opacity: mSd(k) * opM * (0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, mSd(k)))) * dimEls * (k === 0 ? 1 + mKar : 1), depthBias: 0.5})),
@@ -203,7 +203,7 @@ export const Count: React.FC = () => {
     ] as V3[]).map((d, k) => axisItem(camM, {a: mul(d, -1.45), b: mul(d, 1.45), opacity: mC2 * opM * dimEls * 0.9, p: 1, width: 1.6, color: C.gold})),
     spinArrow(camM, {c: [0, 0, 1.2], n: [0, 0, 1], r: 0.3, ph: -t * 1.2, opacity: mS4(2) * opM * dimEls, color: C.violet}),
     ...molDraw(camM, W_CH4, {tf: tfM, opacity: opM, rs: 1.15, ring: (i) => (i === 1 || i === 2 ? [C.cyan, mKar * opM] : null)}),
-    ...[1, 2, 3, 4].map((i) => numTag(camM, tfM(W_CH4.atoms[i].pos), i, 0.5, opM)),
+    ...[1, 2, 3, 4].map((i) => numTag(camM, tfM(W_CH4.atoms[i].pos), i, 0.42, opM)),
   ];
   const cW = proj([0, 0, 0.25], camW);
 
@@ -242,7 +242,7 @@ export const Count: React.FC = () => {
           {[
             {m: W_H2O, x: 480, s: 175, name: [['H'], ['2', 'sub'], ['O']] as [string, ('sub' | 'sup')?][]},
             {m: W_NH3, x: 960, s: 175, name: [['NH'], ['3', 'sub']] as [string, ('sub' | 'sup')?][]},
-            {m: W_CH4, x: 1440, s: 165, name: [['CH'], ['4', 'sub']] as [string, ('sub' | 'sup')?][]},
+            {m: W_CH4, x: 1440, s: 140, name: [['CH'], ['4', 'sub']] as [string, ('sub' | 'sup')?][]},
           ].map((q, k) => {
             const a = ramp(t, 0.2 + k * 0.5, 1.0 + k * 0.5, BACK);
             return (
@@ -289,7 +289,7 @@ export const Count: React.FC = () => {
           {[
             {m: W_H2O, x: 480, s: 160, h: hW, v: '4', name: [['H'], ['2', 'sub'], ['O']] as [string, ('sub' | 'sup')?][], g: [['C'], ['2v', 'sub']] as [string, ('sub' | 'sup')?][]},
             {m: W_NH3, x: 960, s: 160, h: hN, v: '6', name: [['NH'], ['3', 'sub']] as [string, ('sub' | 'sup')?][], g: [['C'], ['3v', 'sub']] as [string, ('sub' | 'sup')?][]},
-            {m: W_CH4, x: 1440, s: 150, h: hM, v: '24', name: [['CH'], ['4', 'sub']] as [string, ('sub' | 'sup')?][], g: [['T'], ['d', 'sub']] as [string, ('sub' | 'sup')?][]},
+            {m: W_CH4, x: 1440, s: 125, h: hM, v: '24', name: [['CH'], ['4', 'sub']] as [string, ('sub' | 'sup')?][], g: [['T'], ['d', 'sub']] as [string, ('sub' | 'sup')?][]},
           ].map((q, k) => (
             <g key={k}>
               <Glow x={q.x} y={450} r={190} color="gold" opacity={0.08 + 0.12 * q.h} />

@@ -241,7 +241,7 @@ export const WaterMO: React.FC = () => {
             </g>
           );
         })}
-        <Label x={XM + 205} y={Y(12.6)} size={22} anchor="start" color={C.muted} opacity={moIn['1b1']}>
+        <Label x={XM + 92} y={Y(12.6) - 30} size={21} anchor="start" color={C.muted} opacity={moIn['1b1']}>
           tak mengikat
         </Label>
         {/* elektron */}
@@ -332,8 +332,8 @@ export const WaterMO: React.FC = () => {
       </Stage>
 
       <Card x={1510} y={822} opacity={spec} accent={C.gold} style={{padding: '12px 26px', boxShadow: `0 0 ${30 * specLit}px ${C.gold}66`}}>
-        <div style={{fontSize: 27, color: C.ink}}>
-          spektroskopi: pita 1b<Sub>1</Sub> dan 3a<Sub>1</Sub> terpisah, bukan dua yang setara
+        <div style={{fontSize: 28, color: C.ink}}>
+          PES: pita 1b<Sub>1</Sub> dan 3a<Sub>1</Sub> terpisah, tidak setara
         </div>
       </Card>
     </AbsoluteFill>

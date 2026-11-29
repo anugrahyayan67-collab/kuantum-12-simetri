@@ -12,7 +12,7 @@ import {C, FONT} from '../theme';
 // Kanan: σv(1) dulu lalu C₃ = C₃·σv → H3 tetap → setara cermin melalui posisi 3.
 const C3: Op2 = {k: 'C', ang: 120};
 const SV1: Op2 = {k: 's', phi: 90};
-const R = 112;
+const R = 130;
 
 const RotArc: React.FC<{cx: number; cy: number; r: number; p: number; glow: number}> = ({cx, cy, r, p, glow}) => {
   if (glow <= 0.01) return null;
@@ -83,8 +83,8 @@ export const C3v: React.FC = () => {
 
   const LX = mix(960, 540, split);
   const RX = 1380;
-  const CY = mix(440, 395, split);
-  const sc = mix(1.15, 0.95, split);
+  const CY = mix(450, 380, split);
+  const sc = mix(1.3, 1.15, split);
 
   const posA: V2[] = [0, 1, 2].map((k) => op2(op2(hpos(k), C3, a1), SV1, a2));
   const posB: V2[] = [0, 1, 2].map((k) => op2(op2(hpos(k), SV1, b1), C3, b2));
@@ -105,37 +105,37 @@ export const C3v: React.FC = () => {
 
         {/* ===== panel kiri ===== */}
         <g opacity={dim * intro}>
-          <MirrorLine cx={LX} cy={CY} phi={90} L={R * sc + 70} p={winA2 * split} label={[['σ'], ['v', 'sub'], ['(1)']]} labelOff={1.14} />
-          <MirrorLine cx={LX} cy={CY} phi={30} L={R * sc + 70} p={eqA} color={C.mint} />
+          <MirrorLine cx={LX} cy={CY} phi={90} L={R * sc + 50} p={winA2 * split} label={[['σ'], ['v', 'sub'], ['(1)']]} labelOff={1.1} />
+          <MirrorLine cx={LX} cy={CY} phi={30} L={R * sc + 50} p={eqA} color={C.mint} />
           <RotArc cx={LX} cy={CY} r={R * sc + 62} p={a1} glow={glowA1} />
           <TopNH3 cx={LX} cy={CY} r={R * sc} pos={posA.map(rotS)} numbers={nums} scale={sc} ghost={split} hiNum={hi} />
-          <StepTag x={LX - 110} y={CY + R + 75} n="1." parts={[['C'], ['3', 'sub']]} color={C.gold} p={ramp(t, tA1 - 0.5, tA1)} lit={glowA1} />
-          <StepTag x={LX + 110} y={CY + R + 75} n="2." parts={[['σ'], ['v', 'sub'], ['(1)']]} color={C.cyan} p={ramp(t, tA2 - 0.5, tA2)} lit={Math.sin(Math.PI * a2)} />
+          <StepTag x={LX - 110} y={CY + R + 105} n="1." parts={[['C'], ['3', 'sub']]} color={C.gold} p={ramp(t, tA1 - 0.5, tA1)} lit={glowA1} />
+          <StepTag x={LX + 110} y={CY + R + 105} n="2." parts={[['σ'], ['v', 'sub'], ['(1)']]} color={C.cyan} p={ramp(t, tA2 - 0.5, tA2)} lit={Math.sin(Math.PI * a2)} />
           <g opacity={note}>
-            <TX x={LX} y={CY + R + 128} parts="akhir: 3 di atas, 2 tetap, 1 kanan" size={28} color={C.muted} font="sans" weight={500} />
+            <TX x={LX} y={CY + R + 158} parts="akhir: 3 di atas, 2 tetap, 1 kanan" size={28} color={C.muted} font="sans" weight={500} />
           </g>
           <g opacity={eqA}>
-            <TX x={LX} y={CY + R + 170} parts={[['= σ'], ['v', 'sub'], [' melalui posisi 2']]} size={32} color={C.mint} font="serif" italic />
+            <TX x={LX} y={CY + R + 200} parts={[['= σ'], ['v', 'sub'], [' melalui posisi 2']]} size={32} color={C.mint} font="serif" italic />
           </g>
         </g>
         <g opacity={badge * (1 - split)}>
-          <TX x={960} y={200} parts={[['C'], ['3v', 'sub'], ['  ·  amonia dari atas sumbu C'], ['3', 'sub']]} size={36} color={C.gold} font="serif" italic />
+          <TX x={960} y={175} parts={[['C'], ['3v', 'sub'], ['  ·  amonia dari atas sumbu C'], ['3', 'sub']]} size={36} color={C.gold} font="serif" italic />
         </g>
 
         {/* ===== panel kanan ===== */}
         <g opacity={dim * rightIn}>
           <line x1={960} y1={250} x2={960} y2={720} stroke={C.faint} strokeWidth={2} strokeDasharray="6 10" />
-          <MirrorLine cx={RX} cy={CY} phi={90} L={R * 0.95 + 70} p={winB1} label={[['σ'], ['v', 'sub'], ['(1)']]} labelOff={1.14} />
-          <MirrorLine cx={RX} cy={CY} phi={150} L={R * 0.95 + 70} p={eqB} color={C.mint} />
-          <RotArc cx={RX} cy={CY} r={R * 0.95 + 62} p={b2} glow={glowB2} />
-          <TopNH3 cx={RX} cy={CY} r={R * 0.95} pos={posB.map(rotS)} numbers={1} scale={0.95} ghost={1} />
-          <StepTag x={RX - 110} y={CY + R + 75} n="1." parts={[['σ'], ['v', 'sub'], ['(1)']]} color={C.cyan} p={ramp(t, tB1 - 0.5, tB1)} lit={Math.sin(Math.PI * b1)} />
-          <StepTag x={RX + 110} y={CY + R + 75} n="2." parts={[['C'], ['3', 'sub']]} color={C.gold} p={ramp(t, tB2 - 0.5, tB2)} lit={glowB2} />
+          <MirrorLine cx={RX} cy={CY} phi={90} L={R * 1.15 + 50} p={winB1} label={[['σ'], ['v', 'sub'], ['(1)']]} labelOff={1.1} />
+          <MirrorLine cx={RX} cy={CY} phi={150} L={R * 1.15 + 50} p={eqB} color={C.mint} />
+          <RotArc cx={RX} cy={CY} r={R * 1.15 + 62} p={b2} glow={glowB2} />
+          <TopNH3 cx={RX} cy={CY} r={R * 1.15} pos={posB.map(rotS)} numbers={1} scale={1.15} ghost={1} />
+          <StepTag x={RX - 110} y={CY + R + 105} n="1." parts={[['σ'], ['v', 'sub'], ['(1)']]} color={C.cyan} p={ramp(t, tB1 - 0.5, tB1)} lit={Math.sin(Math.PI * b1)} />
+          <StepTag x={RX + 110} y={CY + R + 105} n="2." parts={[['C'], ['3', 'sub']]} color={C.gold} p={ramp(t, tB2 - 0.5, tB2)} lit={glowB2} />
           <g opacity={diff}>
-            <TX x={RX} y={CY + R + 128} parts="akhir: 2 di atas, 1 kiri, 3 tetap" size={28} color={C.muted} font="sans" weight={500} />
+            <TX x={RX} y={CY + R + 158} parts="akhir: 2 di atas, 1 kiri, 3 tetap" size={28} color={C.muted} font="sans" weight={500} />
           </g>
           <g opacity={eqB}>
-            <TX x={RX} y={CY + R + 170} parts={[['= σ'], ['v', 'sub'], [' melalui posisi 3']]} size={32} color={C.mint} font="serif" italic />
+            <TX x={RX} y={CY + R + 200} parts={[['= σ'], ['v', 'sub'], [' melalui posisi 3']]} size={32} color={C.mint} font="serif" italic />
           </g>
           <g opacity={diff}>
             <circle cx={960} cy={CY} r={40} fill="rgba(10,14,30,0.92)" stroke={C.red} strokeWidth={3} />

@@ -341,15 +341,21 @@ export const dce = (cis: boolean): SMol => {
   };
 };
 
-/** [Co(en)₃]³⁺ skematis (D₃): Co + enam N; tiap en = busur antara N atas & N bawah yang terpilin. */
-export const CO_EN3 = (() => {
-  const N: V3[] = [];
+/** [Co(en)₃]³⁺ skematis (D₃): N atas pada azimut 120k, N bawah pada 120k + 60°; tiap en (N–C–C–N) menyilang miring
+ *  sehingga C₂ ⊥ berada di azimut 120k + 30° dan tidak ada bidang cermin. */
+export const CO_EN3: SMol = (() => {
+  const atoms: SMol['atoms'] = [{el: 'Co', pos: [0, 0, 0], label: 'Co'}];
+  const bonds: SMol['bonds'] = [];
+  const at = (az: number, r: number, z: number): V3 => [r * Math.cos(az * deg), r * Math.sin(az * deg), z];
   for (let k = 0; k < 3; k++) {
-    const a = k * 120 * deg;
-    N.push([1.25 * Math.cos(a + 0.5), 1.25 * Math.sin(a + 0.5), 0.95]);
-    N.push([1.25 * Math.cos(a - 0.5 + 60 * deg), 1.25 * Math.sin(a - 0.5 + 60 * deg), -0.95]);
+    const b = atoms.length;
+    atoms.push({el: 'N', pos: at(120 * k, 1.3, 0.95), label: null});
+    atoms.push({el: 'C', pos: at(120 * k + 18, 2.15, 0.4)});
+    atoms.push({el: 'C', pos: at(120 * k + 42, 2.15, -0.4)});
+    atoms.push({el: 'N', pos: at(120 * k + 60, 1.3, -0.95), label: null});
+    bonds.push([0, b], [0, b + 3], [b, b + 1], [b + 1, b + 2], [b + 2, b + 3]);
   }
-  return N;
+  return {atoms, bonds};
 })();
 
 /* ------------------------------------------------------------------ */
@@ -576,3 +582,40 @@ export const Counter: React.FC<{v: number; size?: number; color?: string}> = ({v
     </span>
   );
 };
+
+/** CHFCl–CHFCl anti (meso): hanya pusat inversi (C_i). Etana bersilang dengan substituen berpasangan lewat i. */
+export const W_CI: SMol = (() => {
+  const s = Math.sin(70.5 * deg);
+  const c = Math.cos(70.5 * deg);
+  const top: [string, number, number][] = [
+    ['H', 0, 1.09],
+    ['F', 120, 1.35],
+    ['Cl', 240, 1.6],
+  ];
+  const atoms: SMol['atoms'] = [
+    {el: 'C', pos: [0, 0, 0.77]},
+    {el: 'C', pos: [0, 0, -0.77]},
+  ];
+  for (const [el, a, d] of top) atoms.push({el, pos: [d * s * Math.cos(a * deg), d * s * Math.sin(a * deg), 0.77 + d * c]});
+  for (const [el, a, d] of top) atoms.push({el, pos: [d * s * Math.cos((a + 180) * deg), d * s * Math.sin((a + 180) * deg), -0.77 - d * c]});
+  return {
+    atoms,
+    bonds: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [0, 4],
+      [1, 5],
+      [1, 6],
+      [1, 7],
+    ],
+  };
+})();
+
+/** Rangka bidang persegi 3D (pusat c, arah u, v, setengah-lebar a, b). */
+export const quad = (c: V3, u: V3, v: V3, a: number, b: number): V3[] => [
+  add(c, add(mul(u, a), mul(v, b))),
+  add(c, add(mul(u, -a), mul(v, b))),
+  add(c, add(mul(u, -a), mul(v, -b))),
+  add(c, add(mul(u, a), mul(v, -b))),
+];

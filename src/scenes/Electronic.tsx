@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {BACK, EASE_IN_OUT, cyc, mix, ramp, slot} from '../anim';
-import {Card, Formula, Glow, Stage, Sub, Sup} from '../components/primitives';
+import {BACK, EASE_IN_OUT, mix, ramp, slot} from '../anim';
+import {Card, Formula, Glow, Op, Stage, Sub} from '../components/primitives';
 import {H2CO, SyDefs, SyText, molDraw} from '../components/syC';
 import {Tick} from '../components/syD';
-import {Render3D, TETRA, VbDefs, mul, proj, rotX, rotZ, type Cam, type Item, type V3} from '../components/vbC';
+import {Render3D, TETRA, VbDefs, mul, proj, type Cam, type Item, type V3} from '../components/vbC';
 import {Vial, wlColor} from '../components/viz';
 import {GFDefs, Vec2, gMol, type GAtom} from '../components/gF';
 import {useScene} from '../SceneContext';
@@ -77,7 +77,7 @@ const PolWave: React.FC<{x0: number; x1: number; y: number; dir: [number, number
   grow = 1,
 }) => {
   if (opacity <= 0.003) return null;
-  const N = 46;
+  const N = 180;
   const xe = mix(x0, x1, grow);
   const pts: string[] = [];
   const vecs: React.ReactNode[] = [];
@@ -89,7 +89,7 @@ const PolWave: React.FC<{x0: number; x1: number; y: number; dir: [number, number
     const X = x + dir[0] * e;
     const Y = y - dir[1] * e;
     pts.push(`${k ? 'L' : 'M'}${X.toFixed(1)},${Y.toFixed(1)}`);
-    if (k % 2 === 0) vecs.push(<line key={k} x1={x} y1={y} x2={X} y2={Y} stroke={color} strokeWidth={2.5} opacity={0.55} />);
+    if (k % 4 === 0) vecs.push(<line key={k} x1={x} y1={y} x2={X} y2={Y} stroke={color} strokeWidth={2.5} opacity={0.55} />);
   }
   return (
     <g opacity={opacity}>
@@ -170,7 +170,7 @@ export const Electronic: React.FC = () => {
   const kv = ramp(t, wordOf(6, 'kopling') - 0.3, wordOf(6, 'kopling') + 0.6, BACK);
   const sv = Math.sin(2 * Math.PI * 0.55 * t);
   const disp = (0.05 * vib + 0.25 * uMode) * sv; // getaran u: Co ke atas, ligan ke bawah
-  const camO: Cam = {cx: mix(330, 620, v6), cy: mix(390, 450, v6), s: mix(92, 140, v6), yaw: 0.6 + 0.25 * t, pitch: -0.32, persp: 9};
+  const camO: Cam = {cx: mix(330, 620, v6), cy: mix(440, 450, v6), s: mix(80, 140, v6), yaw: 0.6 + 0.25 * t, pitch: -0.32, persp: 9};
   const coShift: V3 = [0, 0, disp];
   const ligShift: V3 = [0, 0, -disp / 6];
   const oAt = octAtoms(1.95, coShift, ligShift);
@@ -199,7 +199,7 @@ export const Electronic: React.FC = () => {
       ),
     });
   }
-  const camT: Cam = {cx: 1110, cy: 390, s: 92, yaw: -0.4 - 0.22 * t, pitch: -0.25, persp: 9};
+  const camT: Cam = {cx: 1110, cy: 440, s: 80, yaw: -0.4 - 0.22 * t, pitch: -0.25, persp: 9};
   const tAt = tetAtoms(1.75);
   const tetItems: (Item | null)[] = gMol(camT, tAt, tetBonds, {opacity: tetIn * ph45});
   if (invT * ph45 > 0.01) {
@@ -231,10 +231,9 @@ export const Electronic: React.FC = () => {
         {/* fase 1: dua tingkat + foton */}
         <g opacity={ph1}>
           <Glow x={470} y={eY} r={90} color="cyan" opacity={0.5} />
-          <Lvl x1={360} x2={600} y={690} color={C.muted} label="ψ" />
-          <Lvl x1={360} x2={600} y={360} color={C.violet} label="ψ" lit={hit * (1 - jumpBack)} />
-          <SyText x={670} y={705} parts={[['awal']]} size={26} color={C.muted} anchor="start" opacity={lblA} />
-          <SyText x={670} y={375} parts={[['akhir']]} size={26} color={C.violet} anchor="start" opacity={lblF} />
+          <Lvl x1={340} x2={640} y={690} color={C.muted} label={<>ψ<tspan baselineShift="sub" fontSize={24} opacity={lblA}>awal</tspan></>} />
+          <Lvl x1={340} x2={640} y={360} color={C.violet} label={<>ψ<tspan baselineShift="sub" fontSize={24} opacity={lblF}>akhir</tspan></>} lit={hit * (1 - jumpBack)} />
+          <SyText x={490} y={800} parts={[['foton diserap → elektron naik tingkat']]} size={28} color={C.muted} />
           <circle cx={480} cy={eY} r={14} fill={C.cyan} />
           <g opacity={photonOp}>
             <path
@@ -264,7 +263,7 @@ export const Electronic: React.FC = () => {
         <g opacity={ph2}>
           <Glow x={980} y={345} r={150} color="gold" opacity={0.7 * excite} />
           <PolWave x0={160} x1={1640} y={345} dir={[0, 1]} amp={70} t={t} color={C.gold} decayAt={1000} decay={absorb} grow={growA} />
-          <PolWave x0={160} x1={1640} y={640} dir={[0.55, 0.42]} amp={78} t={t} color={C.cyan} grow={growB} />
+          <PolWave x0={160} x1={1640} y={640} dir={[0.32, 0.5]} amp={78} t={t} color={C.cyan} grow={growB} />
           <Render3D items={[...molDraw(camA, H2CO, {rs: 1.1}), ...molDraw(camB, H2CO, {rs: 1.1})]} />
           <Vec2 x1={1090} y1={400} x2={1090} y2={290} color={C.ink} width={3} head={12} />
           <SyText x={1090} y={270} parts={[['z']]} size={28} font="serif" italic />
@@ -313,15 +312,15 @@ export const Electronic: React.FC = () => {
         <g opacity={ph45}>
           <Render3D items={octItems} />
           <Render3D items={tetItems} />
-          <SyText x={330} y={600} parts={[['[Co(H'], ['2', 'sub'], ['O)'], ['6', 'sub'], [']'], ['2+', 'sup']]} size={30} color={C.ink} opacity={octIn} />
-          <SyText x={330} y={645} parts={[['O'], ['h', 'sub'], [' · punya i']]} size={26} color={C.pink} opacity={octIn * invO} />
-          <Vial x={650} y={410} w={110} h={240} color="#f4b4cc" glow={0.3 * pinkV} opacity={pinkV} t={t} />
-          <SyText x={650} y={570} parts={[['merah muda pucat']]} size={26} color="#f4b4cc" opacity={pinkV} />
-          <SyText x={1110} y={600} parts={[['[CoCl'], ['4', 'sub'], [']'], ['2−', 'sup']]} size={30} color={C.ink} opacity={tetIn} />
-          <SyText x={1110} y={645} parts={[['T'], ['d', 'sub'], [' · tanpa i']]} size={26} color={C.red} opacity={tetIn * invT} />
-          <Vial x={1450} y={410} w={110} h={240} color="#2e55ff" glow={blueV} opacity={blueV} t={t} />
-          <SyText x={1450} y={570} parts={[['biru pekat']]} size={26} color="#6f8cff" opacity={blueV} />
-          <SyText x={1110} y={190} parts={[['d + p bercampur → sebagian diizinkan']]} size={28} color={C.mint} opacity={dp} />
+          <SyText x={330} y={622} parts={[['[Co(H'], ['2', 'sub'], ['O)'], ['6', 'sub'], [']'], ['2+', 'sup']]} size={30} color={C.ink} opacity={octIn} />
+          <SyText x={330} y={664} parts={[['O'], ['h', 'sub'], [' · punya i']]} size={26} color={C.pink} opacity={octIn * invO} />
+          <Vial x={650} y={440} w={110} h={240} color="#f4b4cc" glow={0.6 * pinkV} opacity={pinkV} t={t} />
+          <SyText x={650} y={600} parts={[['merah muda pucat']]} size={26} color="#f4b4cc" opacity={pinkV} />
+          <SyText x={1110} y={622} parts={[['[CoCl'], ['4', 'sub'], [']'], ['2−', 'sup']]} size={30} color={C.ink} opacity={tetIn} />
+          <SyText x={1110} y={664} parts={[['T'], ['d', 'sub'], [' · tanpa i']]} size={26} color={C.red} opacity={tetIn * invT} />
+          <Vial x={1450} y={440} w={110} h={240} color="#2e55ff" glow={blueV} opacity={blueV} t={t} />
+          <SyText x={1450} y={600} parts={[['biru pekat']]} size={26} color="#6f8cff" opacity={blueV} />
+          <SyText x={1110} y={215} parts={[['d + p bercampur → sebagian diizinkan']]} size={28} color={C.mint} opacity={dp} />
           {/* batang ε (skala linear) */}
           <g opacity={eps5}>
             <line x1={560} y1={700} x2={560} y2={850} stroke={C.muted} strokeWidth={2} />
@@ -346,7 +345,7 @@ export const Electronic: React.FC = () => {
 
       {/* kartu fase 1 */}
       <Formula x={1420} y={330} p={intg} size={58} accent={C.violet}>
-        ∫ ψ<Sub>akhir</Sub> <S c={C.amber}>μ̂</S> ψ<Sub>awal</Sub> d<S>τ</S> ≠ 0
+        ∫ ψ<Sub>akhir</Sub> <Op color={C.amber}>μ</Op> ψ<Sub>awal</Sub> d<S>τ</S> ≠ 0
       </Formula>
       <Formula x={1420} y={580} p={fG} size={58} accent={C.mint} caption="syarat transisi diizinkan">
         <span style={{opacity: fa}}>
@@ -375,7 +374,7 @@ export const Electronic: React.FC = () => {
         aturan Laporte: <S c={C.blue}>g</S> ↔ <S c={C.amber}>u</S>
       </Card>
       <Card x={1450} y={400} opacity={ph3 * muU} accent={C.amber} style={{fontSize: 36, padding: '14px 32px'}}>
-        <S c={C.amber}>μ̂</S> ∝ (<S>x</S>, <S>y</S>, <S>z</S>) bersifat <S c={C.amber}>u</S>
+        <Op color={C.amber}>μ</Op> ∝ (<S>x</S>, <S>y</S>, <S>z</S>) bersifat <S c={C.amber}>u</S>
       </Card>
       <Formula x={1450} y={560} p={ph3 * parOk} size={56} accent={C.mint}>
         <S c={C.blue}>g</S> × <S c={C.amber}>u</S> × <S c={C.amber}>u</S> = <S c={C.mint}>g</S> <span style={{color: C.mint, fontSize: 40}}>✓</span>

@@ -32,8 +32,10 @@ export const Classes: React.FC = () => {
   // ---------- L0–L2: himpunan & Lagrange ----------
   const setOut = 1 - ramp(t, cue(3) - 0.6, cue(3) + 0.2, EASE_IN_OUT);
   const title = ramp(t, -0.2, 1.0) * (1 - ramp(t, cue(1) - 0.4, cue(1) + 0.3, EASE_IN_OUT));
-  const wSub = ramp(t, wordOf(0, 'subgrup') - 0.3, wordOf(0, 'subgrup') + 0.4, BACK);
-  const wKel = ramp(t, wordOf(0, 'kelas') - 0.3, wordOf(0, 'kelas') + 0.4, BACK);
+  const wSub = ramp(t, 0.3, 1.1, BACK);
+  const wKel = ramp(t, 0.8, 1.6, BACK);
+  const wHi = Math.sin(Math.PI * ramp(t, wordOf(0, 'subgrup') - 0.3, wordOf(0, 'subgrup') + 1.6, (x) => x));
+  const wNote = ramp(t, wordOf(0, 'tabel') - 0.3, wordOf(0, 'tabel') + 0.5);
   const setP = ramp(t, cue(1) - 0.4, cue(1) + 0.7) * setOut;
   const chipP = (i: number) => ramp(t, cue(1) - 0.2 + i * 0.12, cue(1) + 0.4 + i * 0.12, BACK) * setOut;
   const tHim = wordOf(1, 'himpunan');
@@ -55,7 +57,7 @@ export const Classes: React.FC = () => {
   const c3B = ramp(t, wordOf(3, 'menurunkan') - 0.2, wordOf(3, 'menurunkan') + 0.6, BACK);
   const subNote = ramp(t, wordOf(3, 'subgrup') - 0.2, wordOf(3, 'subgrup') + 0.5);
   const rmNote = ramp(t, wordOf(3, 'menghapus') - 0.3, wordOf(3, 'menghapus') + 0.5);
-  const cam: Cam = {cx: 640, cy: 470, s: 150, yaw: 0.4 + t * 0.25, pitch: -0.28, persp: 9};
+  const cam: Cam = {cx: 640, cy: 540, s: 118, yaw: 0.4 + t * 0.25, pitch: -0.28, persp: 9};
   const topH: V3 = mul(CH4.atoms[1].pos, mix(1, 1.62, sw));
   const ch = [
     ...molDraw(cam, CH4_BASE, {opacity: molP, rs: 1.25}),
@@ -77,8 +79,8 @@ export const Classes: React.FC = () => {
   const tK = wordOf(6, 'kelas:');
   const boxP = (k: number) => ramp(t, tK + 0.2 + k * 0.6, tK + 0.8 + k * 0.6, BACK);
   const NX = 560;
-  const NY = 440;
-  const NR = 125;
+  const NY = 450;
+  const NR = 150;
   const lineAngles = [90, 210, 330];
   const nh3 = [0, 1, 2].map((k) => hpos(k));
   const c3Glow = Math.max(Math.sin(Math.PI * rotOne), Math.sin(Math.PI * rotAll));
@@ -103,6 +105,9 @@ export const Classes: React.FC = () => {
           </g>
           <g opacity={Math.min(wSub, wKel)}>
             <TX x={960} y={460} parts="&" size={60} color={C.muted} font="sans" weight={500} />
+          </g>
+          <rect x={560} y={400} width={800} height={120} rx={60} fill="none" stroke={C.gold} strokeWidth={2.5} opacity={0.6 * wHi} />
+          <g opacity={wNote}>
             <TX x={960} y={580} parts="→ langsung terlihat di tabel karakter" size={32} color={C.muted} font="sans" weight={500} />
           </g>
         </g>
@@ -182,11 +187,11 @@ export const Classes: React.FC = () => {
         {/* ===== kelas: tiga bidang amonia ===== */}
         <g opacity={clsP}>
           {lineAngles.map((a, k) => (
-            <MirrorLine key={k} cx={NX} cy={NY} phi={a + 120 * rotAll} L={NR + 80} p={k === 0 ? Math.max(one, allP) : allP} color={C.cyan} label={[OP.sv, OP.sv2, OP.sv3][k]} labelOff={1.13} />
+            <MirrorLine key={k} cx={NX} cy={NY} phi={a + 120 * rotAll} L={NR + 70} p={k === 0 ? Math.max(one, allP) : allP} color={C.cyan} label={[OP.sv, OP.sv2, OP.sv3][k]} labelOff={1.13} />
           ))}
           {/* salinan σv(1) yang ikut diputar oleh X = C₃ */}
-          <MirrorLine cx={NX} cy={NY} phi={90 + 120 * rotOne} L={NR + 80} p={Math.min(one, 1 - allP) * Math.min(1, rotOne * 8)} color={C.gold} />
-          <TopNH3 cx={NX} cy={NY} r={NR} pos={nh3} numbers={1} />
+          <MirrorLine cx={NX} cy={NY} phi={90 + 120 * rotOne} L={NR + 70} p={Math.min(one, 1 - allP) * Math.min(1, rotOne * 8)} color={C.gold} />
+          <TopNH3 cx={NX} cy={NY} r={NR} pos={nh3} numbers={1} scale={1.2} />
           <path d={`M${NX + 175},${NY - 40} A180,180 0 0 0 ${NX + 120},${NY - 135}`} fill="none" stroke={C.gold} strokeWidth={4} markerEnd="url(#arrow-gold)" opacity={c3Glow} />
           <TX x={NX + 210} y={NY - 120} parts={[['X = C'], ['3', 'sub']]} size={30} color={C.gold} italic opacity={c3Glow} />
           <TX x={NX} y={NY + NR + 120} parts="A dan B: operasi yang sama, sudut pandang berbeda" size={28} color={C.muted} font="sans" weight={500} opacity={ramp(t, tView - 0.2, tView + 0.6) * (1 - boxP(0))} />

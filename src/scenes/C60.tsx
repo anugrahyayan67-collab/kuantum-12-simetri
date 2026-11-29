@@ -77,7 +77,7 @@ export const C60: React.FC = () => {
   const chIn = ramp(t, tMet - 0.4, tMet + 0.8, BACK) * (1 - ramp(t, cue(3) - 0.9, cue(3) - 0.1, EASE_IN_OUT));
   const tGv = wordOf(1, 'getarannya');
   const breathe = ramp(t, tGv - 0.2, tGv + 0.6) * (1 - ramp(t, cue(2) + 0.2, cue(2) + 1.0));
-  const tIR = wordOf(2, 'IR');
+  const tIR = wordOf(2, 'IR', 0);
   const t2mode = ramp(t, tIR - 0.4, tIR + 0.4) * (1 - ramp(t, wordOf(2, 'kuadrat') - 0.3, wordOf(2, 'kuadrat') + 0.4));
   const ph = 2 * Math.PI * 0.9 * t;
   const chMol = {

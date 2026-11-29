@@ -126,13 +126,13 @@ export const Why: React.FC = () => {
   const molOut = 1 - ramp(t, cue(6) - 0.5, cue(6) + 0.3, EASE_IN_OUT);
   const back = ramp(t, wordOf(7, 'Langkah') - 0.3, wordOf(7, 'Langkah') + 1.0, EASE_IN_OUT);
   const molOp = molIn * Math.max(molOut, back);
-  const cx = mix(mix(640, 360, toSmall), 640, back);
-  const cy = mix(mix(480, 330, toSmall), 640, back);
-  const s = mix(mix(230, 120, toSmall), 165, back);
+  const cx = mix(mix(640, 380, toSmall), 640, back);
+  const cy = mix(mix(510, 430, toSmall), 640, back);
+  const s = mix(mix(205, 110, toSmall), 165, back);
   const cam: Cam = {cx, cy: cy + 5 * Math.sin(t * 0.8), s, yaw: 0.42 + 0.25 * Math.sin(t * 0.3), pitch: -0.28};
 
   // ---------- elektron & Ĥ ----------
-  const tTar = wordOf(2, 'tarikan');
+  const tTar = wordOf(2, 'tarikan', 0);
   const eIn = ramp(t, tTar - 0.3, tTar + 0.5) * (1 - ramp(t, cue(3) + 0.3, cue(3) + 1.0, EASE_IN_OUT));
   const tBer = wordOf(2, 'berubah', 1);
   const pe = ramp(t, tBer - 0.2, tBer + 2.0, EASE_IN_OUT);

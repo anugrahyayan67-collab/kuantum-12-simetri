@@ -43,7 +43,7 @@ export const Hook: React.FC = () => {
   const redLab = ramp(t, wordOf(0, 'merah') - 0.3, wordOf(0, 'merah') + 0.5);
 
   // ---------- fase B–F: bola C₆₀ ----------
-  const ballIn = ramp(t, wordOf(1, 'Dugaan') - 0.2, wordOf(1, 'enam') + 0.6, BACK);
+  const ballIn = ramp(t, wordOf(1, 'Dugaan') - 0.2, wordOf(1, 'enam', 0) + 0.6, BACK);
   const tLeft = cue(2);
   const toLeft = ramp(t, tLeft - 0.4, tLeft + 1.0, EASE_IN_OUT);
   const toCenter = ramp(t, cue(5) - 0.3, cue(5) + 1.2, EASE_IN_OUT);
