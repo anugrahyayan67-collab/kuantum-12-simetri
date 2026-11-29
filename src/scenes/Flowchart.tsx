@@ -1,315 +1,230 @@
 import React from 'react';
-import {AbsoluteFill, interpolateColors} from 'remotion';
-import {BACK, EASE_IN_OUT, mix, ramp} from '../anim';
-import {Formula, Glow, Label, Stage, Sub} from '../components/primitives';
-import {Render3D, rotZ, VbDefs, type Cam, type Item, type V3} from '../components/vbC';
-import {axisItem, BENZENE, c60Items, CH4, CO2, HCL, molDraw, planeItem, SF6, spinArrow, SyDefs, SyText, type SMol} from '../components/syC';
+import {AbsoluteFill} from 'remotion';
+import {BACK, EASE_IN_OUT, ramp} from '../anim';
+import {Glow, Label, Stage} from '../components/primitives';
+import {FEdge, FNode, W_CH4, W_CHFCLBR, W_CO2, W_NH3, type PP} from '../components/gB';
+import {molDraw, SyDefs} from '../components/syC';
+import {Render3D, VbDefs, type Cam} from '../components/vbC';
 import {useScene} from '../SceneContext';
 import {C} from '../theme';
 
-// Bab 07: diagram alir grup titik. Linear? → D∞h (i) / C∞v; kubik → Td / Oh / Ih; n C₂ ⊥ Cₙ → D / C; σh → h, σv/σd → v/d.
-// Jalur benzena menyala sampai D₆h; benzena 3D di kanan menunjukkan C₆, enam C₂ ⊥, dan σh.
+// Bab 12: diagram alir grup titik lengkap. Linear? (i → D∞h / C∞v) → ≥ 2 Cₙ (n ≥ 3)? (C₅ → I_h, C₄ + i → O_h, C₃ + S₄ → T_d)
+// → ada Cₙ? (tidak: σ → C_s, i → C_i, C₁) → n C₂ ⊥ Cₙ? ya: σh → D_nh, nσd → D_nd, D_n; tidak: σh → C_nh, nσv → C_nv, S₂ₙ, C_n.
+const QX = 250;
+const ROW = {q1: 235, q2: 395, q3: 555, q4: 760, d: 690, c: 838};
+const PX0 = 640;
+const PDX = 262;
+const PW = 228;
 
-type P = [string, ('sub' | 'sup')?][];
-const DEC = '#8fa6ff';
-
-/** Simpul keputusan (segi enam memanjang) atau hasil (kapsul). */
-const Node: React.FC<{
-  x: number;
-  y: number;
-  w: number;
-  h?: number;
-  kind: 'q' | 'r';
-  p: number;
-  lit?: number;
-  flash?: number;
-  color?: string;
-  lines: {parts: P; size?: number; color?: string; dy?: number; op?: number; font?: 'sans' | 'serif'; italic?: boolean}[];
-  ghost?: number;
-}> = ({x, y, w, h = 76, kind, p, lit = 0, flash = 0, color = DEC, lines, ghost = 0}) => {
-  const col = interpolateColors(lit, [0, 1], [color, C.gold]);
-  const hw = w / 2;
-  const hh = h / 2;
-  const shape =
-    kind === 'q'
-      ? `M${-hw},0 L${-hw + hh * 0.8},${-hh} L${hw - hh * 0.8},${-hh} L${hw},0 L${hw - hh * 0.8},${hh} L${-hw + hh * 0.8},${hh} Z`
-      : `M${-hw + hh},${-hh} L${hw - hh},${-hh} A${hh},${hh} 0 0 1 ${hw - hh},${hh} L${-hw + hh},${hh} A${hh},${hh} 0 0 1 ${-hw + hh},${-hh} Z`;
-  const k = 0.86 + 0.14 * p;
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      {ghost > 0.001 && p < 0.999 ? <path d={shape} fill="none" stroke={C.faint} strokeWidth={2} strokeDasharray="7 8" opacity={ghost * (1 - p)} /> : null}
-      {p > 0.001 ? (
-        <g opacity={Math.min(1, p * 1.5)} transform={`scale(${k})`}>
-          <path d={shape} fill={col} opacity={0.06 + 0.1 * lit + 0.18 * flash} transform="scale(1.1 1.32)" />
-          <path d={shape} fill="rgba(10,15,34,0.94)" stroke={col} strokeWidth={kind === 'q' ? 3 : 3.5} strokeLinejoin="round" />
-          {lines.map((l, i) => (
-            <SyText
-              key={i}
-              x={0}
-              y={l.dy ?? -2}
-              parts={l.parts}
-              size={l.size ?? 28}
-              color={l.color ?? (kind === 'q' ? C.ink : col)}
-              weight={kind === 'q' ? 500 : 600}
-              font={l.font ?? 'sans'}
-              italic={l.italic}
-              opacity={l.op ?? 1}
-            />
-          ))}
-        </g>
-      ) : null}
-    </g>
-  );
-};
-
-/** Panah alir (polyline) yang tergambar; lit = jalur benzena (emas + butir mengalir). */
-const Edge: React.FC<{pts: [number, number][]; p: number; lit?: number; label?: string; lx?: number; ly?: number; t: number; anchor?: 'start' | 'middle' | 'end'}> = ({
-  pts,
-  p,
-  lit = 0,
-  label,
-  lx,
-  ly,
-  t,
-  anchor = 'middle',
-}) => {
-  if (p <= 0.001) return null;
-  const segs = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
-  const L = segs.reduce((a, b) => a + b, 0);
-  const d = pts.map((q, i) => `${i ? 'L' : 'M'}${q[0]},${q[1]}`).join(' ');
-  const col = interpolateColors(lit, [0, 1], ['#7d89b3', C.gold]);
-  const e = pts[pts.length - 1];
-  const e0 = pts[pts.length - 2];
-  const ang = Math.atan2(e[1] - e0[1], e[0] - e0[0]);
-  const hs = 13;
-  const along = (s: number): [number, number] => {
-    let r = s * L;
-    for (let i = 0; i < segs.length; i++) {
-      if (r <= segs[i] || i === segs.length - 1) {
-        const u = Math.min(1, r / segs[i]);
-        return [mix(pts[i][0], pts[i + 1][0], u), mix(pts[i][1], pts[i + 1][1], u)];
-      }
-      r -= segs[i];
-    }
-    return e;
-  };
-  return (
-    <g>
-      {lit > 0.01 ? <path d={d} fill="none" stroke={C.gold} strokeWidth={14} strokeOpacity={0.12 * lit} strokeLinecap="round" strokeLinejoin="round" /> : null}
-      <path d={d} fill="none" stroke={col} strokeWidth={3 + 1.5 * lit} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${L} ${L}`} strokeDashoffset={L * (1 - p)} />
-      <path
-        d={`M${e[0]},${e[1]} L${e[0] - hs * Math.cos(ang - 0.45)},${e[1] - hs * Math.sin(ang - 0.45)} L${e[0] - hs * Math.cos(ang + 0.45)},${e[1] - hs * Math.sin(ang + 0.45)} Z`}
-        fill={col}
-        opacity={ramp(p, 0.8, 1, (x) => x)}
-      />
-      {lit > 0.01
-        ? [0, 1, 2].map((k) => {
-            const s = (t * 0.5 + k / 3) % 1;
-            const [bx, by] = along(s);
-            const a = Math.min(1, s * 6) * (1 - s);
-            return <circle key={k} cx={bx} cy={by} r={5} fill="#fff6dc" opacity={Math.min(1, lit * a * 1.2)} />;
-          })
-        : null}
-      {label ? (
-        <Label x={lx ?? 0} y={ly ?? 0} size={22} color={col} anchor={anchor} weight={600} opacity={ramp(p, 0.4, 1, (x) => x)}>
-          {label}
-        </Label>
-      ) : null}
-    </g>
-  );
-};
-
-// letak simpul
-const N1 = {x: 300, y: 250};
-const N1B = {x: 630, y: 250};
-const N2 = {x: 300, y: 425};
-const N3 = {x: 300, y: 610};
-const N4 = {x: 300, y: 790};
-const BZ = {x: 1530, y: 440};
-const R = {
-  Dinf: {x: 905, y: 200},
-  Cinf: {x: 905, y: 300},
-  Td: {x: 625, y: 425},
-  Oh: {x: 795, y: 425},
-  Ih: {x: 965, y: 425},
-  D: {x: 640, y: 565},
-  Cf: {x: 640, y: 655},
-  h: {x: 660, y: 745},
-  vd: {x: 700, y: 835},
-};
+type Pill = {cond: PP; g: PP; at: number; col?: string};
 
 export const Flowchart: React.FC = () => {
   const {t, cue, wordOf, dur} = useScene();
   const out = 1 - ramp(t, dur - 0.9, dur - 0.1, EASE_IN_OUT);
   const at = (a: number, d = 0.6) => ramp(t, a - 0.25, a + d);
   const fl = (a: number) => Math.sin(Math.PI * ramp(t, a - 0.25, a + 1.3, (x) => x));
+  const rowLit = (a: number, b: number) => ramp(t, a - 0.3, a + 0.4) * (1 - ramp(t, b - 0.4, b + 0.3));
 
-  const ghost = ramp(t, wordOf(0, 'diagram') - 0.3, wordOf(0, 'diagram') + 1.2);
-  // baris 1: linear
-  const tN1 = wordOf(1, 'linear');
-  const tYa = wordOf(1, 'Jika');
-  const tN1b = wordOf(1, 'pusat', 0);
-  const tDinf = wordOf(1, 'hingga', 0);
-  const tCO2 = wordOf(1, 'karbon');
-  const tNo = wordOf(1, 'Tanpa');
-  const tCinf = wordOf(1, 'hingga', 1);
-  const tHCl = wordOf(1, 'Cl');
-  // baris 2: kubik
-  const tN2 = wordOf(2, 'sangat');
-  const tTd = wordOf(2, 'Tetrahedron');
-  const tOh = wordOf(2, 'oktahedron');
-  const tSF6 = wordOf(2, 'belerang');
-  const tIh = wordOf(2, 'ikosahedron');
-  const tC60 = wordOf(2, 'fulerena');
-  // baris 3: keluarga
-  const tN3 = wordOf(3, 'sumbu', 0);
-  const tPerp = wordOf(3, 'tegak');
-  const tD = wordOf(3, 'keluarga', 0);
-  const tC = wordOf(3, 'keluarga', 1);
-  // baris 4: cermin
-  const tN4 = wordOf(4, 'cermin');
-  const tH = wordOf(4, 'akhiran', 0);
-  const tVD = wordOf(4, 'akhiran', 1);
-  // baris 5: benzena
-  const tBz = wordOf(5, 'benzena');
-  const lit1 = at(wordOf(5, 'linear'), 0.7);
-  const lit2 = at(wordOf(5, 'kubik'), 0.7);
-  const tC6 = wordOf(5, 'enam', 0);
-  const lit3 = at(wordOf(5, 'utama'), 0.7);
-  const tC2 = wordOf(5, 'enam', 1);
-  const lit4 = at(wordOf(5, 'tegak'), 0.7);
-  const tSig = wordOf(5, 'sigma');
-  const lit5 = at(tSig, 0.7);
-  const tRes = wordOf(5, 'Jadi');
-  const res = ramp(t, tRes - 0.2, tRes + 0.7, BACK);
-  const dimMini = 1 - 0.55 * ramp(t, cue(5) - 0.4, cue(5) + 0.6);
+  const ghost = ramp(t, 0.3, 1.4) * (1 - ramp(t, cue(2), cue(2) + 1.0));
+  const urut = ramp(t, wordOf(0, 'berurutan,') - 0.3, wordOf(0, 'berurutan,') + 0.6);
+  const lompat = ramp(t, wordOf(0, 'melompat.') - 0.4, wordOf(0, 'melompat.') + 0.4) * (1 - ramp(t, cue(1) + 0.4, cue(1) + 1.2));
 
-  // ---------- benzena 3D ----------
-  const bzIn = ramp(t, -0.4, 1.4);
-  const spin60 = ramp(t, tC6 + 0.1, tC6 + 1.5, EASE_IN_OUT) * (Math.PI / 3);
-  const c6 = ramp(t, tC6 - 0.3, tC6 + 0.5);
-  const c2s = (k: number) => ramp(t, tC2 - 0.2 + k * 0.18, tC2 + 0.4 + k * 0.18);
-  const sig = ramp(t, tSig - 0.3, tSig + 0.6);
-  const focus = ramp(t, tBz - 0.5, tBz + 0.6);
-  const cam: Cam = {cx: BZ.x, cy: BZ.y, s: mix(98, 106, focus), yaw: 0.25 + 0.13 * t, pitch: -0.56, persp: 9};
-  const tf = (v: V3) => rotZ(v, spin60);
-  const bzItems: Item[] = [
-    ...molDraw(cam, BENZENE, {tf, opacity: bzIn * mix(0.75, 1, focus)}),
-    axisItem(cam, {a: [0, 0, -2.0], b: [0, 0, 2.1], opacity: c6, p: c6, width: 5}),
-    spinArrow(cam, {c: [0, 0, 1.55], n: [0, 0, 1], r: 0.45, ph: t * 1.4, opacity: c6}),
-    ...[0, 1, 2, 3, 4, 5].map((k) => {
-      const a = (k * 30 * Math.PI) / 180 + spin60;
-      const RR = 2.8;
-      return axisItem(cam, {a: [-RR * Math.cos(a), -RR * Math.sin(a), 0], b: [RR * Math.cos(a), RR * Math.sin(a), 0], opacity: c2s(k) * 0.9, p: c2s(k), width: 2.6});
-    }),
-    planeItem(cam, {
-      corners: Array.from({length: 6}, (_, k) => {
-        const a = ((k * 60 + 30) * Math.PI) / 180;
-        return [2.95 * Math.cos(a), 2.95 * Math.sin(a), 0] as V3;
-      }),
-      opacity: sig,
-      depthBias: 6,
-    }),
-  ].filter((x): x is Item => !!x);
-  const topY = BZ.y - 2.1 * cam.s * Math.cos(0.56);
+  const tQ1 = wordOf(1, 'linear?');
+  const tQ2 = wordOf(2, 'adakah');
+  const tQ3 = wordOf(3, 'adakah');
+  const tQ4 = wordOf(4, 'pilih');
+  const tPerp = wordOf(4, 'tegak');
 
-  // ---------- molekul mini ----------
-  const mini = (mol: SMol, x: number, y: number, s: number, op: number, ph: number, pitch = -0.35, rs = 1.25): Item[] =>
-    molDraw({cx: x, cy: y, s, yaw: ph + 0.5 * t, pitch, persp: 9}, mol, {opacity: op * dimMini, rs, bw: 0.15});
+  const rows: {y: number; from: number; label: string; edgeAt: number; pills: Pill[]; lit: number}[] = [
+    {
+      y: ROW.q1,
+      from: tQ1,
+      label: 'Ya',
+      edgeAt: wordOf(1, 'Jika'),
+      lit: rowLit(cue(1), cue(2)),
+      pills: [
+        {cond: [['ada '], ['i']], g: [['D'], ['∞h', 'sub']], at: wordOf(1, 'Ada,', 0)},
+        {cond: [['tanpa '], ['i']], g: [['C'], ['∞v', 'sub']], at: wordOf(1, 'Tidak')},
+      ],
+    },
+    {
+      y: ROW.q2,
+      from: tQ2,
+      label: 'Ya',
+      edgeAt: wordOf(2, 'Jika'),
+      lit: rowLit(cue(2), cue(3)),
+      pills: [
+        {cond: [['ada C'], ['5', 'sub']], g: [['I'], ['h', 'sub']], at: wordOf(2, 'lima,')},
+        {cond: [['C'], ['4', 'sub'], [' + '], ['i']], g: [['O'], ['h', 'sub']], at: wordOf(2, 'empat', 0)},
+        {cond: [['hanya C'], ['3', 'sub'], [' + S'], ['4', 'sub']], g: [['T'], ['d', 'sub']], at: wordOf(2, 'Hanya')},
+      ],
+    },
+    {
+      y: ROW.q3,
+      from: tQ3,
+      label: 'Tidak',
+      edgeAt: wordOf(3, 'tidak:'),
+      lit: rowLit(cue(3), cue(4)),
+      pills: [
+        {cond: [['ada σ']], g: [['C'], ['s', 'sub']], at: wordOf(3, 'cermin,')},
+        {cond: [['ada '], ['i']], g: [['C'], ['i', 'sub']], at: wordOf(3, 'inversi,')},
+        {cond: [['tidak keduanya']], g: [['C'], ['1', 'sub']], at: wordOf(3, 'keduanya,')},
+      ],
+    },
+    {
+      y: ROW.d,
+      from: tQ4,
+      label: 'Ya',
+      edgeAt: wordOf(4, 'ya,'),
+      lit: rowLit(wordOf(4, 'ya,'), cue(6)),
+      pills: [
+        {cond: [['ada σ'], ['h', 'sub']], g: [['D'], ['nh', 'sub']], at: wordOf(5, 'sigma', 0)},
+        {cond: [['ada '], ['n'], [' σ'], ['d', 'sub']], g: [['D'], ['nd', 'sub']], at: wordOf(5, 'bidang', 0)},
+        {cond: [['tanpa σ']], g: [['D'], ['n', 'sub']], at: wordOf(5, 'Tanpa')},
+      ],
+    },
+    {
+      y: ROW.c,
+      from: tQ4,
+      label: 'Tidak',
+      edgeAt: cue(6),
+      lit: rowLit(cue(6), dur + 5),
+      pills: [
+        {cond: [['ada σ'], ['h', 'sub']], g: [['C'], ['nh', 'sub']], at: wordOf(6, 'sigma', 0)},
+        {cond: [['ada '], ['n'], [' σ'], ['v', 'sub']], g: [['C'], ['nv', 'sub']], at: wordOf(6, 'bidang')},
+        {cond: [['S'], ['2n', 'sub'], [' berimpit']], g: [['S'], ['2n', 'sub']], at: wordOf(6, 'berimpit')},
+        {cond: [['selain itu']], g: [['C'], ['n', 'sub']], at: wordOf(6, 'Selain')},
+      ],
+    },
+  ];
+  const familyD = at(wordOf(4, 'keluarga'), 0.6);
+  const familyC = at(wordOf(6, 'keluarga'), 0.6);
+
+  // ikon molekul di kanan (baris aktif)
+  const icon = (a: number, b: number) => ramp(t, a - 0.3, a + 0.6) * (1 - ramp(t, b - 0.5, b + 0.1, EASE_IN_OUT));
+  const icons = [
+    {mol: W_CO2, y: ROW.q1, p: icon(cue(1), cue(2)), s: 60, pitch: -0.1},
+    {mol: W_CH4, y: ROW.q2, p: icon(cue(2), cue(3)), s: 70, pitch: -0.3},
+    {mol: W_CHFCLBR, y: ROW.q3, p: icon(cue(3), cue(4)), s: 52, pitch: -0.3},
+    {mol: W_NH3, y: 690, p: icon(cue(4), dur + 3), s: 78, pitch: -0.25},
+  ];
 
   return (
     <AbsoluteFill style={{opacity: out}}>
       <Stage>
         <VbDefs />
         <SyDefs />
-        <Glow x={620} y={520} r={520} color="cyan" opacity={0.05 + 0.02 * Math.sin(t * 0.7)} />
-        <Glow x={BZ.x} y={BZ.y} r={380} color="gold" opacity={(0.05 + 0.03 * Math.sin(t * 1.1)) * (0.6 + 0.8 * focus)} />
+        <Glow x={700} y={540} r={620} color="cyan" opacity={0.05 + 0.02 * Math.sin(t * 0.7)} />
 
-        {/* ===== panah ===== */}
-        <Edge pts={[[N1.x + 125, N1.y], [N1B.x - 105, N1B.y]]} p={at(tYa, 0.5)} label="Ya" lx={478} ly={228} t={t} />
-        <Edge pts={[[N1B.x + 100, N1B.y - 8], [R.Dinf.x - 80, R.Dinf.y + 6]]} p={at(tDinf - 0.2, 0.5)} label="Ya" lx={772} ly={203} t={t} />
-        <Edge pts={[[N1B.x + 100, N1B.y + 8], [R.Cinf.x - 80, R.Cinf.y - 6]]} p={at(tNo, 0.5)} label="Tidak" lx={772} ly={300} t={t} />
-        <Edge pts={[[N1.x, N1.y + 40], [N2.x, N2.y - 42]]} p={at(cue(2) - 0.2, 0.6)} lit={lit1} label="Tidak" lx={N1.x + 18} ly={338} anchor="start" t={t} />
-        <Edge pts={[[N2.x + 165, N2.y], [R.Td.x - 72, R.Td.y]]} p={at(tTd - 0.2, 0.5)} label="Ya" lx={512} ly={403} t={t} />
-        <Edge pts={[[N2.x, N2.y + 40], [N3.x, N3.y - 46]]} p={at(cue(3) - 0.2, 0.6)} lit={lit2} label="Tidak" lx={N2.x + 18} ly={518} anchor="start" t={t} />
-        <Edge pts={[[N3.x + 150, N3.y - 8], [R.D.x - 112, R.D.y + 4]]} p={at(tD - 0.2, 0.5)} lit={lit4} label="Ya" lx={498} ly={568} t={t} />
-        <Edge pts={[[N3.x + 150, N3.y + 8], [R.Cf.x - 112, R.Cf.y - 4]]} p={at(tC - 0.2, 0.5)} label="Tidak" lx={500} ly={656} t={t} />
-        <Edge pts={[[N3.x, N3.y + 46], [N4.x, N4.y - 40]]} p={at(cue(4) - 0.2, 0.6)} lit={lit4} t={t} />
-        <Edge pts={[[N4.x + 140, N4.y - 8], [R.h.x - 152, R.h.y + 4]]} p={at(tH - 0.2, 0.5)} lit={lit5} t={t} />
-        <Edge pts={[[N4.x + 140, N4.y + 8], [R.vd.x - 192, R.vd.y - 4]]} p={at(tVD - 0.2, 0.5)} t={t} />
+        {/* ghost (baris 0) */}
+        <g opacity={ghost}>
+          {[ROW.q1, ROW.q2, ROW.q3, ROW.q4].map((y, k) => (
+            <g key={k}>
+              <rect x={QX - 150} y={y - 36} width={300} height={72} rx={14} fill="none" stroke={C.faint} strokeWidth={2} strokeDasharray="7 8" />
+              <circle cx={QX - 190} cy={y} r={24} fill="rgba(10,15,34,0.9)" stroke={C.gold} strokeWidth={2.5} opacity={ramp(urut, k * 0.2, k * 0.2 + 0.4)} />
+              <Label x={QX - 190} y={y + 1} size={28} color={C.gold} weight={700} opacity={ramp(urut, k * 0.2, k * 0.2 + 0.4)}>
+                {String(k + 1)}
+              </Label>
+            </g>
+          ))}
+        </g>
+        {/* larangan melompat */}
+        <g opacity={lompat}>
+          <path d={`M${QX + 160},${ROW.q1 + 10} C${QX + 360},${ROW.q1 + 120} ${QX + 360},${ROW.q4 - 120} ${QX + 160},${ROW.q4 - 10}`} fill="none" stroke={C.red} strokeWidth={4} strokeDasharray="10 8" />
+          <path d={`M${QX + 282},${(ROW.q1 + ROW.q4) / 2 - 22} l44,44 M${QX + 326},${(ROW.q1 + ROW.q4) / 2 - 22} l-44,44`} stroke={C.red} strokeWidth={7} strokeLinecap="round" />
+          <Label x={QX + 400} y={(ROW.q1 + ROW.q4) / 2} size={32} color={C.red} weight={700} anchor="start">
+            jangan melompat
+          </Label>
+        </g>
 
-        {/* ===== simpul ===== */}
-        <Node {...N1} w={250} kind="q" p={at(tN1)} lit={lit1} flash={fl(tN1)} ghost={ghost} lines={[{parts: [['Linear?']]}]} />
-        <Node {...N1B} w={200} kind="q" p={at(tN1b)} flash={fl(tN1b)} ghost={ghost} lines={[{parts: [['Ada '], ['i'], ['?']]}]} />
-        <Node {...R.Dinf} w={150} kind="r" p={at(tDinf)} flash={fl(tDinf)} ghost={ghost} color={C.gold} lines={[{parts: [['D'], ['∞h', 'sub']], size: 38, font: 'serif', italic: true}]} />
-        <Node {...R.Cinf} w={150} kind="r" p={at(tCinf)} flash={fl(tCinf)} ghost={ghost} color={C.cyan} lines={[{parts: [['C'], ['∞v', 'sub']], size: 38, font: 'serif', italic: true}]} />
+        {/* tulang punggung pertanyaan */}
+        <FEdge pts={[[QX, ROW.q1 + 36], [QX, ROW.q2 - 36]]} p={at(cue(2) - 0.2, 0.6)} label="Tidak" lx={QX + 14} ly={(ROW.q1 + ROW.q2) / 2} anchor="start" t={t} lit={rowLit(cue(2) - 0.2, cue(2) + 1.4)} />
+        <FEdge pts={[[QX, ROW.q2 + 36], [QX, ROW.q3 - 36]]} p={at(cue(3) - 0.2, 0.6)} label="Tidak" lx={QX + 14} ly={(ROW.q2 + ROW.q3) / 2} anchor="start" t={t} lit={rowLit(cue(3) - 0.2, cue(3) + 1.4)} />
+        <FEdge pts={[[QX, ROW.q3 + 36], [QX, ROW.q4 - 44]]} p={at(cue(4) - 0.2, 0.6)} label="Ya" lx={QX + 14} ly={(ROW.q3 + ROW.q4) / 2} anchor="start" t={t} lit={rowLit(cue(4) - 0.2, cue(4) + 1.4)} />
 
-        <Node {...N2} w={340} kind="q" p={at(tN2)} lit={lit2} flash={fl(tN2)} ghost={ghost} lines={[{parts: [['Simetri sangat tinggi?']], size: 27}]} />
-        <Node {...R.Td} w={128} kind="r" p={at(tTd)} flash={fl(tTd)} ghost={ghost} color={C.mint} lines={[{parts: [['T'], ['d', 'sub']], size: 38, font: 'serif', italic: true}]} />
-        <Node {...R.Oh} w={128} kind="r" p={at(tOh)} flash={fl(tOh)} ghost={ghost} color={C.mint} lines={[{parts: [['O'], ['h', 'sub']], size: 38, font: 'serif', italic: true}]} />
-        <Node {...R.Ih} w={128} kind="r" p={at(tIh)} flash={fl(tIh)} ghost={ghost} color={C.mint} lines={[{parts: [['I'], ['h', 'sub']], size: 38, font: 'serif', italic: true}]} />
+        {/* cabang */}
+        {rows.map((r, k) => {
+          const qy = k === 3 || k === 4 ? ROW.q4 : r.y;
+          const startX = QX + (k >= 3 ? 150 : 150);
+          const pts: [number, number][] = k >= 3 ? [[startX, qy + (k === 3 ? -14 : 14)], [startX + 70, qy + (k === 3 ? -14 : 14)], [startX + 70, r.y], [PX0 - PW / 2, r.y]] : [[startX, r.y], [PX0 - PW / 2, r.y]];
+          return (
+            <g key={k}>
+              <FEdge pts={pts} p={at(r.edgeAt - 0.2, 0.6)} label={r.label} lx={k >= 3 ? startX + 62 : startX + 40} ly={k >= 3 ? (qy + r.y) / 2 : r.y - 22} anchor={k >= 3 ? 'end' : 'start'} t={t} lit={r.lit} />
+              {r.pills.slice(1).map((pl, j) => (
+                <FEdge key={j} pts={[[PX0 + j * PDX + PW / 2, r.y], [PX0 + (j + 1) * PDX - PW / 2, r.y]]} p={at(pl.at - 0.35, 0.4)} t={t} lit={r.lit * 0.6} />
+              ))}
+              {r.pills.map((pl, j) => (
+                <FNode
+                  key={j}
+                  x={PX0 + j * PDX}
+                  y={r.y}
+                  w={PW}
+                  h={78}
+                  kind="r"
+                  p={at(pl.at, 0.5)}
+                  flash={fl(pl.at)}
+                  lit={0.35 + 0.65 * r.lit}
+                  color={C.gold}
+                  litColor={C.gold}
+                  lines={[
+                    {parts: pl.cond, size: 25, color: C.muted, dy: -17},
+                    {parts: pl.g, size: 36, dy: 15, font: 'serif', italic: true},
+                  ]}
+                />
+              ))}
+            </g>
+          );
+        })}
 
-        <Node
-          {...N3}
-          w={310}
-          h={92}
+        {/* label keluarga */}
+        <Label x={PX0 + 3 * PDX - 20} y={ROW.d} size={32} color={C.gold} weight={700} anchor="start" opacity={familyD}>
+          keluarga D
+        </Label>
+        <Label x={PX0 + 3 * PDX - 20} y={(ROW.d + ROW.c) / 2 + 2} size={30} color={C.cyan} weight={700} anchor="start" opacity={familyC}>
+          keluarga C
+        </Label>
+
+        {/* simpul pertanyaan */}
+        <FNode x={QX} y={ROW.q1} w={300} kind="q" p={at(tQ1)} lit={rowLit(cue(1), cue(2))} flash={fl(tQ1)} lines={[{parts: [['1 · Linear?']], size: 30}]} />
+        <FNode
+          x={QX}
+          y={ROW.q2}
+          w={300}
           kind="q"
-          p={at(tN3)}
-          lit={lit3}
-          flash={fl(tN3)}
-          ghost={ghost}
+          p={at(tQ2)}
+          lit={rowLit(cue(2), cue(3))}
+          flash={fl(tQ2)}
+          lines={[{parts: [['2 · ≥ 2 C'], ['n', 'sub'], [', '], ['n'], [' ≥ 3?']], size: 28}]}
+        />
+        <FNode x={QX} y={ROW.q3} w={300} kind="q" p={at(tQ3)} lit={rowLit(cue(3), cue(4))} flash={fl(tQ3)} lines={[{parts: [['3 · Ada C'], ['n', 'sub'], [' sejati?']], size: 28}]} />
+        <FNode
+          x={QX}
+          y={ROW.q4}
+          w={300}
+          h={88}
+          kind="q"
+          p={at(tQ4)}
+          lit={rowLit(cue(4), dur + 5)}
+          flash={fl(tQ4)}
           lines={[
-            {parts: [['sumbu utama C'], ['n', 'sub']], size: 22, color: C.gold, dy: -19},
-            {parts: [['ada '], ['n'], [' C'], ['2', 'sub'], [' ⊥ C'], ['n', 'sub'], ['?']], size: 28, dy: 17, op: ramp(t, tPerp - 0.3, tPerp + 0.5)},
+            {parts: [['4 · sumbu utama C'], ['n', 'sub']], size: 22, color: C.gold, dy: -18},
+            {parts: [['n'], [' C'], ['2', 'sub'], [' ⊥ C'], ['n', 'sub'], ['?']], size: 28, dy: 16, op: ramp(t, tPerp - 0.3, tPerp + 0.5)},
           ]}
         />
-        <Node {...R.D} w={216} kind="r" p={at(tD)} lit={lit4} flash={fl(tD)} ghost={ghost} color={C.gold} lines={[{parts: [['keluarga D']], size: 30}]} />
-        <Node {...R.Cf} w={216} kind="r" p={at(tC)} flash={fl(tC)} ghost={ghost} color={C.cyan} lines={[{parts: [['keluarga C']], size: 30}]} />
 
-        <Node {...N4} w={280} kind="q" p={at(tN4)} lit={lit5} flash={fl(tN4)} ghost={ghost} lines={[{parts: [['Bidang cermin?']]}]} />
-        <Node {...R.h} w={300} kind="r" p={at(tH)} lit={lit5} flash={fl(tH)} ghost={ghost} color={C.cyan} lines={[{parts: [['σ'], ['h', 'sub'], ['  →  akhiran h']], size: 28}]} />
-        <Node
-          {...R.vd}
-          w={380}
-          kind="r"
-          p={at(tVD)}
-          flash={fl(tVD)}
-          ghost={ghost}
-          color={C.cyan}
-          lines={[{parts: [['σ'], ['v', 'sub'], [' / σ'], ['d', 'sub'], ['  →  akhiran v / d']], size: 28}]}
-        />
-
-        {/* ===== molekul mini ===== */}
-        <Render3D
-          items={[
-            ...mini(CO2, 1085, R.Dinf.y, 40, at(tCO2), 0.3),
-            ...mini(HCL, 1085, R.Cinf.y, 44, at(tHCl), 1.2),
-            ...mini(CH4, R.Td.x, 500, 30, at(tTd), 0.2, -0.3, 1.1),
-            ...mini(SF6, R.Oh.x, 500, 24, at(tSF6), 0.6, -0.4, 1.1),
-            ...c60Items({cx: R.Ih.x, cy: 500, s: 11.5, yaw: 0.4 * t, pitch: -0.4, persp: 9}, {opacity: at(tC60) * dimMini}),
-          ]}
-        />
-        <Label x={1085} y={R.Dinf.y + 40} size={20} color={C.muted} opacity={at(tCO2) * dimMini}>
-          CO₂ · ada i
-        </Label>
-        <Label x={1085} y={R.Cinf.y + 40} size={20} color={C.muted} opacity={at(tHCl) * dimMini}>
-          HCl
-        </Label>
-
-        {/* ===== benzena ===== */}
-        <Render3D items={bzItems} />
-        <SyText x={BZ.x} y={topY - 62} parts={[['benzena']]} size={34} color={C.ink} opacity={bzIn} />
-        <SyText x={BZ.x} y={topY - 26} parts={[['grup titik = ?']]} size={26} color={C.muted} opacity={bzIn * (1 - res)} />
-        <SyText x={BZ.x + 72} y={topY + 22} parts={[['C'], ['6', 'sub']]} size={38} color={C.gold} anchor="start" font="serif" italic opacity={c6} />
-        <SyText x={BZ.x + 215} y={BZ.y + 215} parts={[['6 C'], ['2', 'sub'], [' ⊥']]} size={32} color={C.gold} opacity={c2s(5)} />
-        <SyText x={BZ.x - 215} y={BZ.y + 215} parts={[['σ'], ['h', 'sub']]} size={40} color={C.cyan} font="serif" italic opacity={sig} />
+        {/* ikon molekul */}
+        {icons.map((q, k) => {
+          const cam: Cam = {cx: k === 3 ? 1745 : 1700, cy: q.y + 4 * Math.sin(t + k), s: q.s, yaw: 0.5 * t + k, pitch: q.pitch, persp: 9};
+          return (
+            <g key={k} opacity={q.p}>
+              <Glow x={k === 3 ? 1745 : 1700} y={q.y} r={120} color="cyan" opacity={0.12} />
+              <Render3D items={molDraw(cam, q.mol, {opacity: 1, rs: 1.2})} />
+            </g>
+          );
+        })}
       </Stage>
-
-      <Formula x={BZ.x} y={808} p={res} accent={C.gold} size={66}>
-        <span style={{fontStyle: 'italic', color: C.gold}}>
-          D<Sub>6h</Sub>
-        </span>
-      </Formula>
     </AbsoluteFill>
   );
 };
+
+void BACK;

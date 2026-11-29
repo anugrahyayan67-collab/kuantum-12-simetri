@@ -149,7 +149,7 @@ export const Title: React.FC = () => {
         />
         <div style={{width: 700 * line, height: 2, margin: '30px 0 24px', background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)`}} />
         <div style={{fontFamily: FONT.sans, fontSize: 36, color: C.muted, letterSpacing: 1, opacity: sub, translate: `0px ${(1 - sub) * 16}px`}}>
-          Kimia Kuantum · Simetri Molekul &amp; Grup Titik
+          Simetri Molekul &amp; Teori Grup · versi lengkap
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

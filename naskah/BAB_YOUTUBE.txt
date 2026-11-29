@@ -1,25 +1,65 @@
 Bahasa Simetri — Simetri Molekul & Grup Titik (Kimia Kuantum pertemuan 12–13) · SCIENTIAN
 
-00:00 Pembuka: karvon mint & jintan
-00:45 Peta video
+00:00 Pembuka: teka-teki C₆₀
+01:07 Peta perjalanan
 
 BAGIAN 1 · Prinsip & teori dasar
-01:14 Bab 01 · Operasi dan unsur simetri
-01:59 Bab 02 · Sumbu putar Cₙ
-02:35 Bab 03 · Bidang cermin σ
-03:14 Bab 04 · Pusat inversi & putaran tak wajar
-03:59 Bab 05 · Kiral: tangan kiri dan kanan
+02:20 Bab 01 · Mengapa simetri penting
+03:50 Bab 02 · Unsur dan operasi
+05:05 Bab 03 · Identitas dan putaran
+06:27 Bab 04 · Bidang cermin
+07:36 Bab 05 · Pusat inversi
+08:42 Bab 06 · Putaran tak wajar
+10:00 Bab 07 · Pangkat S n
+11:07 Bab 08 · Operasi sebagai matriks
+12:42 Bab 09 · Mendaftar operasi
 
 BAGIAN 2 · Implementasi dalam kimia
-04:42 Bab 06 · Grup titik
-05:24 Bab 07 · Menentukan grup titik
-06:26 Bab 08 · Galeri grup titik
-06:56 Bab 09 · Tabel karakter
-07:44 Bab 10 · Simetri dan tumpang tindih
+14:01 Bab 10 · Grup titik
+15:15 Bab 11 · Keluarga D dan grup kubik
+16:31 Bab 12 · Diagram alir
+17:59 Bab 13 · Diagram alir dalam praktik
+19:20 Bab 14 · Pakai geometri tiga dimensi
+20:37 Bab 15 · Simetri dan momen dipol
+21:46 Bab 16 · Polar atau tidak
 
 BAGIAN 3 · Penerapan di industri
-08:16 Bab 11 · Kepolaran dari simetri
-09:00 Bab 12 · Getaran yang aktif inframerah
-09:51 Bab 13 · Mengapa CO₂ gas rumah kaca
+23:13 Bab 17 · Empat syarat grup
+24:24 Bab 18 · Tabel perkalian C dua v
+25:44 Bab 19 · Grup yang tidak komutatif
+26:43 Bab 20 · Subgrup dan kelas
+28:12 Bab 21 · Representasi matriks
+29:31 Bab 22 · Tereduksi dan tak tereduksi
 
-10:47 Bab 14 · Merangkai semuanya
+BAGIAN 4 · undefined
+31:01 Bab 23 · Karakter sebagai sidik jari
+32:19 Bab 24 · Membaca tabel karakter
+33:40 Bab 25 · Lambang Mulliken
+34:58 Bab 26 · Tabel C tiga v dan irep E
+36:17 Bab 27 · Sifat-sifat irep
+37:46 Bab 28 · Rumus reduksi
+39:14 Bab 29 · Latihan reduksi: air
+40:23 Bab 30 · Hasil kali langsung
+41:26 Bab 31 · Teorema integral lenyap
+
+BAGIAN 5 · undefined
+42:47 Bab 32 · Kombinasi teradaptasi simetri
+44:14 Bab 33 · SALC amonia
+45:18 Bab 34 · Hanya yang sesimetri bercampur
+46:23 Bab 35 · Orbital molekul air
+48:00 Bab 36 · Amonia dan metana
+
+BAGIAN 6 · undefined
+49:36 Bab 37 · Dari tiga N koordinat ke mode normal
+50:50 Bab 38 · Karakter gamma tiga N
+52:31 Bab 39 · Aturan seleksi IR dan Raman
+53:42 Bab 40 · Aturan saling meniadakan
+55:04 Bab 41 · Jawaban teka-teki C enam puluh
+56:38 Bab 42 · Aturan seleksi elektronik
+
+BAGIAN 7 · undefined
+58:17 Bab 43 · Syarat simetri kiralitas
+59:43 Bab 44 · Dua bayangan cermin
+60:28 Bab 45 · Aktivitas optik
+
+61:58 Bab 46 · Merangkai semuanya

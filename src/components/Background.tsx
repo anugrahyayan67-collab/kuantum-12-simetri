@@ -45,6 +45,29 @@ const HEX_GRID = (() => {
   return parts.join(' ');
 })();
 
+const HEX_PX = Math.sqrt(3) * 46;
+const HEX_PY = 3 * 46;
+
+type GP = [string, boolean?][];
+const GH_SYMS: GP[] = [
+  [['C'], ['2v', true]], [['σ'], ['v', true]], [['χ(R)']], [['Γ'], ['3N', true]], [['T'], ['d', true]], [['D'], ['6h', true]],
+  [['S'], ['4', true]], [['i']], [['C'], ['3', true]], [['A'], ['1', true]], [['E']], [['n'], ['i', true], [' = 1/h Σ gχχ']],
+  [['O'], ['h', true]], [['σ'], ['h', true]], [['B'], ['2', true]], [['I'], ['h', true]], [['C'], ['∞v', true]], [['t'], ['2g', true]],
+];
+const GHOSTS = GH_SYMS.map((parts, i) => ({
+  parts,
+  x: 80 + rand(i * 6.3 + 2) * (W - 260),
+  v: 9 + rand(i * 2.9) * 10,
+  off: rand(i * 8.1 + 3) * (H + 240),
+  size: 34 + rand(i * 3.7) * 30,
+  col: rand(i * 1.9) > 0.5 ? C.gold : C.cyan,
+}));
+const RINGS = [
+  {x: W * 0.16, y: H * 0.72, r: 150, n: 3, w: 0.05},
+  {x: W * 0.86, y: H * 0.28, r: 120, n: 6, w: -0.04},
+  {x: W * 0.58, y: H * 0.86, r: 90, n: 4, w: 0.06},
+];
+
 export const Background: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -67,11 +90,47 @@ export const Background: React.FC = () => {
             <rect width={W} height={H} fill="url(#hexfade)" />
           </mask>
         </defs>
-        <g mask="url(#hexmask)" style={{translate: `${(t * 4) % 80}px ${(t * 2.3) % 69}px`}}>
-          <path d={HEX_GRID} fill="none" stroke="#8fb4ff" strokeOpacity={0.045} strokeWidth={1.2} />
+        {/* kisi heksagonal: dibungkus dengan periode tepat (√3·r, 3r) agar tidak meloncat */}
+        <g mask="url(#hexmask)" style={{translate: `${(t * 4) % HEX_PX}px ${(t * 2.3) % HEX_PY}px`}}>
+          <path d={HEX_GRID} fill="none" stroke="#8fb4ff" strokeOpacity={0.06} strokeWidth={1.2} />
         </g>
+        {/* cincin unsur simetri yang berputar pelan */}
+        {RINGS.map((g, i) => {
+          const a = (t * g.w * 180) / Math.PI;
+          return (
+            <g key={`r${i}`} transform={`translate(${g.x + 30 * Math.sin(t * 0.03 + i)} ${g.y + 24 * Math.cos(t * 0.025 + i)}) rotate(${a})`} opacity={0.05}>
+              <circle r={g.r} fill="none" stroke={C.gold} strokeWidth={1.5} strokeDasharray="4 14" />
+              {Array.from({length: g.n}, (_, k) => {
+                const b = (2 * Math.PI * k) / g.n;
+                return <line key={k} x1={0} y1={0} x2={g.r * Math.cos(b)} y2={g.r * Math.sin(b)} stroke={C.cyan} strokeWidth={1.2} />;
+              })}
+            </g>
+          );
+        })}
+        {/* simbol simetri melayang (memudar di kedua ujung → tanpa muncul mendadak) */}
+        {GHOSTS.map((g, i) => {
+          const span = H + 240;
+          const u = ((t * g.v + g.off) % span + span) % span;
+          const frac = u / span;
+          const y = H + 120 - u;
+          const x = g.x + 26 * Math.sin(t * 0.07 + g.off);
+          const op = 0.075 * Math.sin(Math.PI * frac) * (0.6 + 0.4 * Math.sin(t * 0.5 + i));
+          return (
+            <text key={`g${i}`} x={x} y={y} fontFamily="'Source Serif 4', serif" fontStyle="italic" fontSize={g.size} fill={g.col} opacity={Math.max(0, op)}>
+              {g.parts.map(([str, sub], k) =>
+                sub ? (
+                  <tspan key={k} baselineShift="sub" fontSize={g.size * 0.62}>
+                    {str}
+                  </tspan>
+                ) : (
+                  <tspan key={k}>{str}</tspan>
+                ),
+              )}
+            </text>
+          );
+        })}
         {BOKEH.map((b, i) => {
-          const x = (b.x + t * 10 * b.speed * b.depth) % (W + 40);
+          const x = ((b.x + t * 10 * b.speed * b.depth) % (W + 80)) - 40;
           const y = b.y + Math.sin(t * 0.3 * b.speed + b.phase) * 30 * b.depth;
           const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.8 * b.speed + b.phase));
           return <circle key={i} cx={x} cy={y} r={b.r * b.depth} fill={b.hue} opacity={0.05 + 0.18 * b.depth * tw} />;

@@ -1,274 +1,203 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
-import {BACK, EASE_IN_OUT, cyc, mix, ramp, smoothPath} from '../anim';
-import {Glow, Label, Stage} from '../components/primitives';
-import {Render3D, SvgChem, VbDefs, type Cam} from '../components/vbC';
-import {CARVONE_R, CARVONE_S, OpSym, symMol} from '../components/syA';
+import {AbsoluteFill, interpolateColors} from 'remotion';
+import {BACK, EASE_IN_OUT, cyc, mix, rand, ramp, slot} from '../anim';
+import {Card, Formula, Glow, Label, Part, Stage} from '../components/primitives';
+import {ArcRods, Beaker, IRMorph} from '../components/gA';
+import {C60_PENTS, C60_PTS, SyDefs, SyText, axisItem, c60Items} from '../components/syC';
+import {apply, rotM} from '../components/syA';
+import {Render3D, add, mul, norm, type Cam, type V3} from '../components/vbC';
 import {useScene} from '../SceneContext';
 import {C, FONT} from '../theme';
 
-// Pembuka: (R)-karvon (mint) dan (S)-karvon (jintan) berhadapan di kedua sisi cermin;
-// tangan kiri & kanan tak bisa ditumpuk → "Simetri" → "bahasa simetri".
+// Pembuka: teka-teki C₆₀ — busur listrik → serbuk hitam → larutan merah anggur → bola C₆₀
+// → 3·60 − 6 = 174 mode → spektrum IR yang diharapkan (kusut) berubah menjadi 4 pita tajam
+// (527, 577, 1183, 1429 cm⁻¹) → "sudah diramalkan, hanya dari bentuk" → teori grup.
 
-const MIR = 960;
-
-/** Daun mint: dua helai bergerigi halus dengan tulang daun, bergoyang pelan. */
-const MintLeaf: React.FC<{x: number; y: number; t: number; p: number}> = ({x, y, t, p}) => {
-  const leaf = (rot: number, k: number, sc: number) => (
-    <g key={k} transform={`rotate(${rot + 4 * Math.sin(t * 1.3 + k)}) scale(${sc})`}>
-      <path d="M0,0 C26,-14 40,-48 0,-92 C-40,-48 -26,-14 0,0 Z" fill="#3fbf6a" stroke="#9cf0b4" strokeWidth={2} />
-      <path d="M0,-4 L0,-84" stroke="#c9ffd8" strokeWidth={2} opacity={0.8} />
-      {[-1, 1].map((s) => [20, 38, 56].map((yy, j) => <path key={`${s}${j}`} d={`M0,${-yy} Q${s * 12},${-yy - 8} ${s * 20},${-yy - 16}`} fill="none" stroke="#c9ffd8" strokeWidth={1.4} opacity={0.65} />))}
-    </g>
-  );
-  return (
-    <g transform={`translate(${x} ${y}) scale(${(0.6 + 0.4 * p) * 1.35})`} opacity={p}>
-      <path d="M0,0 Q4,22 -2,40" stroke="#2f9a52" strokeWidth={4} fill="none" />
-      {leaf(-32, 0, 0.82)}
-      {leaf(28, 1, 0.9)}
-    </g>
-  );
-};
-
-/** Biji jintan (caraway): butir melengkung cokelat berusuk. */
-const Caraway: React.FC<{x: number; y: number; t: number; p: number}> = ({x, y, t, p}) => (
-  <g transform={`translate(${x} ${y}) scale(${(0.6 + 0.4 * p) * 1.3})`} opacity={p}>
-    {[
-      [-24, -26, -30],
-      [20, -34, 18],
-      [-10, 2, 8],
-      [30, -2, -22],
-      [4, 26, 40],
-    ].map(([dx, dy, r], k) => (
-      <g key={k} transform={`translate(${dx} ${dy + 2 * Math.sin(t * 1.5 + k)}) rotate(${r})`}>
-        <path d="M-30,5 C-18,-17 18,-17 30,5 C16,-3 -16,-3 -30,5 Z" fill="#9a6634" stroke="#e0b07a" strokeWidth={1.6} />
-        <path d="M-24,1 C-12,-11 12,-11 24,1" fill="none" stroke="#f0cf9c" strokeWidth={1.3} opacity={0.75} />
-        <path d="M-20,3 C-10,-6 10,-6 20,3" fill="none" stroke="#6a4220" strokeWidth={1.2} opacity={0.7} />
-      </g>
-    ))}
-  </g>
-);
-
-/** Siluet telapak tangan (tanpa wajah/sosok). side = 1: kanan (ibu jari di kanan layar), −1: kiri. */
-const Hand: React.FC<{x: number; y: number; s: number; side: 1 | -1; opacity: number; tint?: string}> = ({x, y, s, side, opacity, tint = '#d8b596'}) => {
-  const fingers: [number, number][] = [
-    [-45, 78],
-    [-15, 104],
-    [15, 114],
-    [45, 98],
-  ];
-  const shapes = (stroke: boolean) => (
-    <g fill={stroke ? 'none' : tint} stroke={stroke ? '#6e4c35' : 'none'} strokeWidth={stroke ? 7 : 0}>
-      <rect x={-62} y={-24} width={124} height={118} rx={34} />
-      {fingers.map(([fx, h], k) => (
-        <rect key={k} x={fx - 14} y={-24 - h} width={28} height={h + 30} rx={14} />
-      ))}
-      <rect x={-16} y={-62} width={30} height={84} rx={15} transform="translate(64 40) rotate(42)" />
-    </g>
-  );
-  return (
-    <g transform={`translate(${x} ${y}) scale(${side * s} ${s})`} opacity={opacity}>
-      {shapes(true)}
-      {shapes(false)}
-      <path d="M-44,30 Q-6,46 40,22" fill="none" stroke="#a87e61" strokeWidth={3} opacity={0.7} />
-      <path d="M-40,54 Q0,62 30,46" fill="none" stroke="#a87e61" strokeWidth={3} opacity={0.6} />
-      <path d="M20,88 Q24,50 52,26" fill="none" stroke="#a87e61" strokeWidth={3} opacity={0.6} />
-    </g>
-  );
-};
-
-/** Asap aroma yang naik bergelombang (siklus cyc agar tidak muncul mendadak). */
-const Wisps: React.FC<{x: number; y: number; t: number; p: number; color: string; seed: number}> = ({x, y, t, p, color, seed}) => (
-  <g opacity={p}>
-    {[0, 1, 2].map((k) => {
-      const ph = (((t * 0.35 + k / 3 + seed) % 1) + 1) % 1;
-      const pts = Array.from({length: 12}, (_, i) => {
-        const u = i / 11;
-        return [x + (k - 1) * 26 + 16 * Math.sin(u * 6 + t * 1.8 + k + seed * 5), y - 30 - u * 120 - ph * 60] as [number, number];
-      });
-      return <path key={k} d={smoothPath(pts)} fill="none" stroke={color} strokeWidth={4} strokeLinecap="round" opacity={0.55 * cyc(ph)} />;
-    })}
-  </g>
-);
+const PENT_C: V3[] = C60_PENTS.map((f) => norm(mul(f.reduce<V3>((s, i) => add(s, C60_PTS[i]), [0, 0, 0]), 1 / 5)));
+// enam sumbu C₅ (pasangan segilima berseberangan)
+const C5_AXES: V3[] = PENT_C.filter((v, i) => PENT_C.findIndex((w) => Math.abs(w[0] + v[0]) + Math.abs(w[1] + v[1]) + Math.abs(w[2] + v[2]) < 1e-3) > i);
+const AX0 = C5_AXES[0];
+const R60 = 3.47;
+const VIB = C60_PTS.map((_, i) => ({ph: rand(i * 3.7) * 6.28, f: 2.2 + 1.6 * rand(i * 1.3), d: norm([rand(i) - 0.5, rand(i + 9) - 0.5, rand(i + 19) - 0.5] as V3)}));
 
 export const Hook: React.FC = () => {
-  const {t, cue, cueEnd, wordOf, dur} = useScene();
+  const {t, cue, wordOf, dur} = useScene();
   const out = 1 - ramp(t, dur - 0.9, dur - 0.1, EASE_IN_OUT);
 
-  // ---------- molekul ----------
-  const inL = ramp(t, -0.2, 1.4, BACK);
-  const inR = ramp(t, 0.5, 2.1, BACK);
-  const formula = ramp(t, wordOf(0, 'atom') - 0.3, wordOf(0, 'atom') + 0.5) * (1 - ramp(t, cue(3) - 0.4, cue(3) + 0.4, EASE_IN_OUT));
-  const same = ramp(t, wordOf(0, 'sama', 1) - 0.2, wordOf(0, 'persis') + 0.3) * (1 - ramp(t, cue(1) - 0.2, cue(1) + 0.6, EASE_IN_OUT));
-  const mint = ramp(t, wordOf(1, 'mint') - 0.3, wordOf(1, 'mint') + 0.5);
-  const jin = ramp(t, wordOf(1, 'jintan') - 0.3, wordOf(1, 'jintan') + 0.5);
-  const mirror = ramp(t, wordOf(2, 'bayangan') - 0.4, wordOf(2, 'cermin') + 0.4, EASE_IN_OUT);
+  // ---------- fase A: busur listrik ----------
+  const labIn = ramp(t, -0.3, 1.0);
+  const labOut = 1 - ramp(t, cue(1) - 0.3, cue(1) + 0.7, EASE_IN_OUT);
+  const tYear = wordOf(0, 'Tahun');
+  const year = ramp(t, tYear - 0.2, tYear + 0.7);
+  const tGraf = wordOf(0, 'grafit');
+  const rods = ramp(t, tGraf - 0.6, tGraf + 0.4, BACK);
+  const tArc = wordOf(0, 'busur');
+  const arcOn = ramp(t, tArc - 0.3, tArc + 0.3) * (1 - 0.6 * ramp(t, wordOf(0, 'larut') - 0.4, wordOf(0, 'larut') + 0.6));
+  const tSoot = wordOf(0, 'serbuk');
+  const soot = ramp(t, tArc + 0.2, tArc + 1.0);
+  const sootLab = ramp(t, tSoot - 0.3, tSoot + 0.5);
+  const beaker = ramp(t, tSoot - 1.6, tSoot - 0.6, BACK);
+  const tLarut = wordOf(0, 'larut');
+  const red = ramp(t, tLarut - 0.1, Math.max(tLarut + 1.8, wordOf(0, 'merah') + 0.6), EASE_IN_OUT);
+  const liquid = interpolateColors(red, [0, 0.35, 1], ['#26324f', '#3a2030', '#9b1b43']);
+  const redLab = ramp(t, wordOf(0, 'merah') - 0.3, wordOf(0, 'merah') + 0.5);
 
-  // tangan
-  const tKiri = wordOf(2, 'kiri');
-  const tKanan = wordOf(2, 'kanan');
-  const handL = ramp(t, tKiri - 0.4, tKiri + 0.4, BACK);
-  const handR = ramp(t, tKanan - 0.4, tKanan + 0.4, BACK);
-  const slide = ramp(t, cueEnd(2) - 0.2, cueEnd(2) + 1.2, EASE_IN_OUT);
-  const nope = ramp(t, cueEnd(2) + 1.0, cueEnd(2) + 1.5, BACK);
-  const handOut = 1 - ramp(t, cue(3) + 1.4, cue(3) + 2.2, EASE_IN_OUT);
-  const handsOn = Math.max(handL, handR) * handOut;
-  const molDim = 1 - 0.8 * handsOn;
+  // ---------- fase B–F: bola C₆₀ ----------
+  const ballIn = ramp(t, wordOf(1, 'Dugaan') - 0.2, wordOf(1, 'enam', 0) + 0.6, BACK);
+  const tLeft = cue(2);
+  const toLeft = ramp(t, tLeft - 0.4, tLeft + 1.0, EASE_IN_OUT);
+  const toCenter = ramp(t, cue(5) - 0.3, cue(5) + 1.2, EASE_IN_OUT);
+  const cx = mix(mix(960, 470, toLeft), 960, toCenter);
+  const cy = mix(mix(470, 480, toLeft), 430, toCenter);
+  const s = mix(mix(78, 60, toLeft), 64, toCenter) * (0.6 + 0.4 * ballIn);
+  const cam: Cam = {cx, cy: cy + 5 * Math.sin(t * 0.8), s, yaw: 0.3 + t * 0.16, pitch: -0.35 + 0.08 * Math.sin(t * 0.3), persp: 12};
+  const tVib = wordOf(2, 'bergetar');
+  const vib = ramp(t, tVib - 0.6, tVib + 0.4) * (1 - ramp(t, cue(3) + 0.5, cue(3) + 2.0, EASE_IN_OUT));
+  const tTeori = wordOf(5, 'teori');
+  const c5 = ramp(t, tTeori + 0.2, tTeori + 2.4, EASE_IN_OUT);
+  const axesP = ramp(t, wordOf(4, 'bentuk') - 0.5, wordOf(4, 'bentuk') + 0.9);
+  const axesFade = 1 - 0.75 * ramp(t, cue(5) + 0.2, cue(5) + 1.2, EASE_IN_OUT);
+  const ax0Glow = ramp(t, tTeori - 0.6, tTeori + 0.2);
+  const R5 = rotM(AX0, (72 * c5 * Math.PI) / 180);
+  const tf = (v: V3, i?: number): V3 => {
+    let q = apply(R5, v);
+    if (i !== undefined && vib > 0.001) {
+      const w = VIB[i];
+      q = add(q, mul(w.d, 0.16 * vib * Math.sin(t * w.f * 6.28 + w.ph)));
+    }
+    return q;
+  };
+  // c60Items memanggil tf per titik tanpa indeks → cari indeks lewat peta
+  const idx = new Map(C60_PTS.map((v, i) => [v, i] as const));
+  const ballItems = [
+    ...c60Items(cam, {tf: (v) => tf(v, idx.get(v)), opacity: ballIn}),
+    ...C5_AXES.map((a, k) => {
+      const main = k === 0 ? ax0Glow : 0;
+      return axisItem(cam, {
+        a: mul(a, -(R60 + 1.0)),
+        b: mul(a, R60 + 1.0),
+        p: axesP,
+        width: 3 + 2 * main,
+        opacity: ballIn * Math.max(axesFade * 0.85, main),
+      });
+    }),
+  ];
+  const lab60 = ramp(t, wordOf(1, 'enam', 1) - 0.3, wordOf(1, 'enam', 1) + 0.5) * (1 - ramp(t, tLeft - 0.6, tLeft + 0.2, EASE_IN_OUT));
+  const bola = ramp(t, wordOf(1, 'bola') - 0.3, wordOf(1, 'bola') + 0.5) * (1 - ramp(t, tLeft - 0.6, tLeft + 0.2, EASE_IN_OUT));
+  const labSmall = ramp(t, tLeft + 0.6, tLeft + 1.4) * (1 - ramp(t, cue(5) - 0.3, cue(5) + 0.5, EASE_IN_OUT));
 
-  // aroma, kata kunci
-  const smell = ramp(t, cue(3) + 0.6, cue(3) + 1.6) * (1 - ramp(t, cue(4) - 0.2, cue(4) + 0.6, EASE_IN_OUT));
-  const wSim = ramp(t, wordOf(3, 'Simetri') - 0.3, wordOf(3, 'Simetri') + 0.6, BACK);
-  const toB = ramp(t, wordOf(4, 'bahasa') - 0.4, wordOf(4, 'bahasa') + 0.6, EASE_IN_OUT);
-  const wBahasa = ramp(t, wordOf(4, 'bahasa') - 0.2, wordOf(4, 'simetri') + 0.5, BACK);
-  const syms = ramp(t, wordOf(4, 'cara') - 0.3, wordOf(4, 'cara') + 1.2);
-  const arrowP = ramp(t, wordOf(4, 'meramal') - 0.3, wordOf(4, 'sifatnya') + 0.5);
+  // ---------- kartu kanan ----------
+  const t174a = wordOf(2, 'enam');
+  const t174b = wordOf(2, 'seratus');
+  const f0 = slot(t, t174a - 0.4, wordOf(3, 'tajam') + 0.2);
+  const f1 = slot(t, wordOf(3, 'tajam') + 0.2, cue(4) + 0.3);
+  const f2 = slot(t, cue(4) + 0.3, cue(5) + 0.2);
+  const rowA = ramp(t, wordOf(4, 'tanpa') - 0.3, wordOf(4, 'tanpa') + 0.5);
+  const rowB = ramp(t, wordOf(4, 'bentuk') - 0.3, wordOf(4, 'bentuk') + 0.5);
 
-  // kamera: dua kamera yaw berlawanan → layar kanan tepat cermin layar kiri
-  const spread = ramp(t, cue(3) + 1.6, cue(3) + 3.0, EASE_IN_OUT);
-  const spread2 = ramp(t, cue(4) - 0.4, cue(4) + 1.0, EASE_IN_OUT);
-  const dx = mix(mix(460, 520, spread), 590, spread2);
-  const s = mix(mix(92, 84, spread), 72, spread2);
-  const yaw = -0.5 + t * 0.11;
-  const cy = 455 + 6 * Math.sin(t * 0.8);
-  const camL: Cam = {cx: MIR - dx, cy, s, yaw, pitch: -0.55};
-  const camR: Cam = {cx: MIR + dx, cy, s, yaw: -yaw, pitch: -0.55};
+  // ---------- spektrum ----------
+  const tSpek = wordOf(2, 'Spektrum');
+  const spIn = ramp(t, tSpek - 0.4, tSpek + 0.4) * (1 - ramp(t, cue(5) - 0.3, cue(5) + 0.7, EASE_IN_OUT));
+  const draw = ramp(t, tSpek - 0.1, tSpek + 2.6, EASE_IN_OUT);
+  const tKen = wordOf(3, 'Kenyataannya');
+  const morph = ramp(t, tKen - 0.1, tKen + 2.2, EASE_IN_OUT);
+  const labels = ramp(t, wordOf(3, 'empat') - 0.2, wordOf(3, 'empat') + 1.8);
+  const capA = ramp(t, tSpek + 0.3, tSpek + 1.0) * (1 - morph);
+  const capB = ramp(t, tKen + 0.6, tKen + 1.4);
 
-  const glowPulse = 0.85 + 0.15 * Math.sin(t * 1.2);
+  // ---------- akhir: teori grup ----------
+  const tg = ramp(t, tTeori - 0.3, tTeori + 0.7, BACK);
+  const tMat = wordOf(5, 'matematika');
+  const mat = ramp(t, tMat - 0.3, tMat + 0.5) * (1 - ramp(t, wordOf(5, 'nol') - 0.6, wordOf(5, 'nol') - 0.1, EASE_IN_OUT));
+  const nol = ramp(t, wordOf(5, 'nol') - 0.1, wordOf(5, 'nol') + 0.6);
 
   return (
     <AbsoluteFill style={{opacity: out}}>
       <Stage>
-        <VbDefs />
-        <Glow x={MIR - dx} y={cy} r={340} color="mint" opacity={0.14 * inL * glowPulse + 0.1 * mint} />
-        <Glow x={MIR + dx} y={cy} r={340} color="gold" opacity={0.12 * inR * glowPulse + 0.1 * jin} />
-
-        {/* cermin vertikal */}
-        <g opacity={mirror * (1 - 0.55 * toB)}>
-          <defs>
-            <linearGradient id="hk-mirror" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor={C.cyan} stopOpacity="0.02" />
-              <stop offset="50%" stopColor={C.cyan} stopOpacity="0.2" />
-              <stop offset="100%" stopColor={C.cyan} stopOpacity="0.02" />
-            </linearGradient>
-          </defs>
-          <path d={`M${MIR - 26},${150 + (1 - mirror) * 330} L${MIR + 26},${180 + (1 - mirror) * 330} L${MIR + 26},${860 - (1 - mirror) * 330} L${MIR - 26},${830 - (1 - mirror) * 330} Z`} fill="url(#hk-mirror)" stroke={C.cyan} strokeOpacity={0.7} strokeWidth={2.5} />
-          {[0, 1].map((k) => {
-            const ph = (((t * 0.22 + k * 0.5) % 1) + 1) % 1;
-            const yy = 200 + ph * 600;
-            return <path key={k} d={`M${MIR - 20},${yy} L${MIR + 20},${yy + 20} L${MIR + 20},${yy + 70} L${MIR - 20},${yy + 50} Z`} fill="#fff" opacity={0.12 * cyc(ph) * mirror} />;
+        <SyDefs />
+        {/* ===== fase A ===== */}
+        <g opacity={labIn * labOut}>
+          <Label x={700} y={250} size={64} color={C.gold} weight={700} font="mono" opacity={year} spacing={6}>
+            1990
+          </Label>
+          <ArcRods x={700} y={450} t={t} on={arcOn} opacity={rods} />
+          <Label x={700} y={540} size={28} color={C.muted} weight={600} opacity={rods}>
+            batang grafit
+          </Label>
+          <Label x={700} y={330} size={30} color={C.cyan} weight={600} opacity={ramp(t, tArc - 0.2, tArc + 0.5)}>
+            busur listrik
+          </Label>
+          {/* jelaga yang melayang ke gelas */}
+          {Array.from({length: 26}, (_, k) => {
+            const ph = (t * (0.22 + 0.08 * rand(k * 2.1)) + rand(k * 4.3)) % 1;
+            const x = mix(700, 1350, ph) + 30 * Math.sin(ph * 6 + k);
+            const y = 440 - 170 * Math.sin(Math.PI * ph) + mix(0, 160, ph * ph);
+            return <circle key={k} cx={x} cy={y} r={4 + 3 * rand(k)} fill="#1a1c24" stroke="#5a6078" strokeWidth={1.2} opacity={soot * cyc(ph) * (1 - 0.7 * red)} />;
           })}
-          <Label x={MIR} y={120} size={26} color={C.cyan} weight={600} opacity={mirror * (1 - toB)} spacing={3}>
-            CERMIN
+          <Beaker x={1350} y={640} liquid={liquid} level={0.62} t={t} opacity={beaker} />
+          {/* serbuk mengendap lalu larut */}
+          {Array.from({length: 12}, (_, k) => (
+            <circle key={k} cx={1300 + 100 * rand(k * 5.5)} cy={700 + 12 * rand(k * 2.9) - 30 * red * rand(k)} r={5} fill="#15161c" opacity={sootLab * (1 - red)} />
+          ))}
+          <Label x={1350} y={480} size={30} color={C.ink} weight={600} opacity={sootLab * (1 - redLab)}>
+            serbuk hitam
+          </Label>
+          <Label x={1350} y={480} size={30} color="#ff6f94" weight={700} opacity={redLab}>
+            larutan merah anggur
           </Label>
         </g>
 
-        {/* dua karvon */}
-        <Render3D items={symMol(camL, CARVONE_R, {opacity: inL})} opacity={molDim} />
-        <Render3D items={symMol(camR, CARVONE_S, {opacity: inR})} opacity={molDim} />
-
-        {/* rumus molekul sama */}
-        {[-1, 1].map((sd) => (
-          <g key={sd} opacity={formula * molDim}>
-            <SvgChem x={MIR + sd * dx} y={168} size={44 + 4 * same} color={C.ink} opacity={1 - same} parts={[['C'], ['10', 'sub'], ['H'], ['14', 'sub'], ['O']]} />
-            <SvgChem x={MIR + sd * dx} y={168} size={44 + 4 * same} color={C.gold} opacity={same} parts={[['C'], ['10', 'sub'], ['H'], ['14', 'sub'], ['O']]} />
-          </g>
-        ))}
-        <Label x={MIR} y={168} size={50} color={C.gold} weight={700} opacity={same}>
-          =
+        {/* ===== bola C₆₀ ===== */}
+        <Glow x={cx} y={cy} r={s * 5.5} color="gold" opacity={0.12 * ballIn + 0.08 * tg} />
+        <Render3D items={ballItems} />
+        <SyText x={960} y={808} parts={[['C'], ['60', 'sub'], ['  ·  60 atom karbon']]} size={40} color={C.ink} opacity={lab60} />
+        <Label x={1400} y={470} size={32} color={C.gold} weight={600} anchor="start" opacity={bola}>
+          ≈ bola sepak
+        </Label>
+        <SyText x={470} y={765} parts={[['C'], ['60', 'sub']]} size={38} color={C.ink} opacity={labSmall} />
+        <Label x={470} y={812} size={26} color={C.amber} weight={600} opacity={vib}>
+          setiap atom ikut bergetar
         </Label>
 
-        {/* ikon aroma */}
-        <g opacity={molDim}>
-          <MintLeaf x={MIR - dx - 150} y={830} t={t} p={mint} />
-          <Label x={MIR - dx - 62} y={790} size={32} color={C.mint} weight={700} anchor="start" opacity={mint}>
-            (R)-karvon
-          </Label>
-          <Label x={MIR - dx - 62} y={832} size={26} color={C.muted} anchor="start" opacity={mint}>
-            bau daun mint
-          </Label>
-          <Caraway x={MIR + dx + 150} y={808} t={t} p={jin} />
-          <Label x={MIR + dx + 62} y={790} size={32} color="#e2a868" weight={700} anchor="end" opacity={jin}>
-            (S)-karvon
-          </Label>
-          <Label x={MIR + dx + 62} y={832} size={26} color={C.muted} anchor="end" opacity={jin}>
-            bau jintan
-          </Label>
-        </g>
-        <Wisps x={MIR - dx - 150} y={760} t={t} p={smell * mint} color={C.mint} seed={0.1} />
-        <Wisps x={MIR + dx + 150} y={770} t={t} p={smell * jin} color="#e2a868" seed={0.6} />
+        {/* ===== spektrum ===== */}
+        <IRMorph x={910} y={430} w={820} h={290} morph={morph} draw={draw} t={t} opacity={spIn} labels={labels} />
+        <Label x={1320} y={398} size={28} color={C.muted} weight={600} opacity={spIn * capA}>
+          yang diharapkan: pita kusut di mana-mana
+        </Label>
+        <Label x={1320} y={398} size={28} color={C.amber} weight={700} opacity={spIn * capB}>
+          yang teramati: hanya 4 pita tajam
+        </Label>
 
-        {/* tangan kiri & kanan */}
-        <g opacity={handOut}>
-          <Hand x={mix(MIR - 460, MIR - 8, slide)} y={500 + (1 - handL) * 40} s={1.55} side={-1} opacity={handL * (1 - 0.35 * slide)} />
-          <Hand x={mix(MIR + 460, MIR + 8, slide)} y={500 + (1 - handR) * 40} s={1.55} side={1} opacity={handR * (1 - 0.35 * slide)} tint="#e3c2a3" />
-          <Label x={MIR - 460} y={735} size={34} color={C.ink} weight={600} opacity={handL * (1 - slide)}>
-            tangan kiri
-          </Label>
-          <Label x={MIR + 460} y={735} size={34} color={C.ink} weight={600} opacity={handR * (1 - slide)}>
-            tangan kanan
-          </Label>
-          <g opacity={nope}>
-            <circle cx={MIR - 128} cy={540} r={34} fill="none" stroke={C.red} strokeWidth={4} />
-            <circle cx={MIR + 128} cy={540} r={34} fill="none" stroke={C.red} strokeWidth={4} />
-            <Label x={MIR} y={770} size={40} color={C.red} weight={700}>
-              ✕ tidak bisa ditumpuk
-            </Label>
-          </g>
+        {/* ===== teori grup ===== */}
+        <g opacity={tg} transform={`translate(960 ${790 + (1 - tg) * 20})`}>
+          <text textAnchor="middle" dominantBaseline="central" fontFamily={FONT.sans} fontWeight={800} fontSize={80} fill={C.gold} letterSpacing={3} style={{paintOrder: 'stroke', stroke: 'rgba(4,6,12,0.85)', strokeWidth: 8}}>
+            teori grup
+          </text>
         </g>
-
-        {/* simbol simetri melayang di sekitar judul */}
-        {(
-          [
-            ['C', '2', -330, -150],
-            ['sigma', undefined, 320, -160],
-            ['i', undefined, -300, 150],
-            ['S', '4', 330, 140],
-          ] as const
-        ).map(([k, n, ox, oy], j) => (
-          <OpSym key={j} kind={k} n={n} x={MIR + ox + 8 * Math.sin(t * 0.7 + j)} y={470 + oy + 6 * Math.cos(t * 0.9 + j * 2)} size={56} opacity={0.75 * ramp(t, wordOf(4, 'cara') - 0.3 + j * 0.25, wordOf(4, 'cara') + 0.5 + j * 0.25) * syms} />
-        ))}
+        <Label x={960} y={862} size={32} color={C.ink} weight={500} opacity={mat}>
+          matematika simetri
+        </Label>
+        <Label x={960} y={862} size={32} color={C.mint} weight={600} opacity={nol}>
+          dari nol sampai bisa memakainya sendiri
+        </Label>
+        <SyText x={cx + s * 4.4} y={cy - s * 3.2} parts={[['C'], ['5', 'sub'], [' : 72°']]} size={34} color={C.gold} anchor="start" opacity={ax0Glow * (1 - ramp(t, dur - 3, dur - 2))} />
       </Stage>
 
-      {/* kata kunci */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 410, textAlign: 'center'}}>
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            fontFamily: FONT.sans,
-            fontWeight: 800,
-            fontSize: 112,
-            color: C.gold,
-            letterSpacing: 3,
-            opacity: wSim * (1 - toB),
-            transform: `scale(${0.85 + 0.15 * wSim})`,
-            textShadow: '0 0 50px rgba(255,194,74,0.45), 0 4px 18px rgba(0,0,0,0.8)',
-          }}
-        >
-          Simetri
+      <Formula x={1320} y={250} p={f0} caption="cara bergetar molekul tak linear">
+        3 × 60 − 6 <Part p={ramp(t, t174b - 0.3, t174b + 0.5)}>= <span style={{color: C.amber}}>174</span></Part>
+      </Formula>
+      <Formula x={1320} y={250} p={f1} accent={C.amber} caption="mode getar → pita IR">
+        174 <span style={{color: C.muted}}>→</span> <span style={{color: C.amber}}>4</span>
+      </Formula>
+      <Card x={1320} y={250} opacity={f2} scale={0.94 + 0.06 * f2} accent={C.gold} style={{padding: '20px 34px', width: 560}}>
+        <div style={{fontFamily: FONT.mono, fontSize: 20, letterSpacing: 4, color: C.gold}}>SUDAH DIRAMALKAN</div>
+        <div style={{fontSize: 32, marginTop: 10, opacity: rowA}}>
+          <span style={{color: C.red, fontWeight: 700}}>✗</span> tanpa menghitung gaya ikatan
         </div>
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            fontFamily: FONT.sans,
-            fontWeight: 800,
-            fontSize: 100,
-            color: C.gold,
-            letterSpacing: 2,
-            opacity: wBahasa,
-            transform: `scale(${0.85 + 0.15 * wBahasa})`,
-            textShadow: '0 0 50px rgba(255,194,74,0.45), 0 4px 18px rgba(0,0,0,0.8)',
-          }}
-        >
-          <span style={{color: C.ink}}>bahasa </span>simetri
+        <div style={{fontSize: 32, marginTop: 6, opacity: rowB}}>
+          <span style={{color: C.mint, fontWeight: 700}}>✓</span> hanya dari <span style={{color: C.gold, fontWeight: 700}}>bentuk</span> molekul
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 150, fontFamily: FONT.sans, fontSize: 40, color: C.muted, opacity: arrowP}}>
-          bentuk <span style={{color: C.gold, margin: '0 18px'}}>→</span> <span style={{color: C.ink}}>sifat</span>
-        </div>
-      </div>
+      </Card>
     </AbsoluteFill>
   );
 };
