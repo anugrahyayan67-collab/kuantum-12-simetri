@@ -134,7 +134,7 @@ export const Character: React.FC = () => {
               return (
                 <g key={k}>
                   <MirrorLine cx={cx} cy={430} phi={phi} L={120} p={1} />
-                  <TopNH3 cx={cx} cy={430} r={78} pos={[0, 1, 2].map((j) => hpos(j))} scale={0.6} hiNum={[0, 1, 2].map((j) => (j === k ? 1 : 0))} />
+                  <TopNH3 cx={cx} cy={430} r={78} pos={[0, 1, 2].map((j) => hpos(j))} scale={0.6} hiNum={[0, 1, 2].map((j) => Number(j === k))} />
                   <TX x={cx} y={600} parts="χ = 1" size={36} color={C.mint} font="serif" italic />
                 </g>
               );
@@ -168,11 +168,11 @@ export const Character: React.FC = () => {
         </g>
         {/* aturan praktis: matriks σv */}
         <g opacity={rule}>
-          <TX x={1180} y={580} parts={[['σ'], ['v', 'sub'], [' =']]} size={36} color={C.cyan} italic anchor="end" />
-          <Matrix x={1340} y={600} m={SIG} cell={70} size={36} bracket={C.blue} col={(r, c) => (r === c && r === 0 ? C.mint : SIG[r][c] === 1 ? C.amber : C.muted)} />
-          <circle cx={1270} cy={530} r={30} fill="none" stroke={C.mint} strokeWidth={3} opacity={ruleDiag} />
-          <TX x={1500} y={560} parts="H1 tetap → 1 di diagonal" size={28} color={C.mint} font="sans" weight={500} anchor="start" opacity={ruleDiag} />
-          <TX x={1500} y={640} parts="H2 ↔ H3 pindah → di luar" size={28} color={C.amber} font="sans" weight={500} anchor="start" opacity={moved} />
+          <TX x={1180} y={650} parts={[['σ'], ['v', 'sub'], [' =']]} size={36} color={C.cyan} italic anchor="end" />
+          <Matrix x={1340} y={660} m={SIG} cell={70} size={36} bracket={C.blue} col={(r, c) => (r === c && r === 0 ? C.mint : SIG[r][c] === 1 ? C.amber : C.muted)} />
+          <circle cx={1270} cy={590} r={30} fill="none" stroke={C.mint} strokeWidth={3} opacity={ruleDiag} />
+          <TX x={1500} y={620} parts="H1 tetap → 1 di diagonal" size={28} color={C.mint} font="sans" weight={500} anchor="start" opacity={ruleDiag} />
+          <TX x={1500} y={700} parts="H2 ↔ H3 pindah → di luar" size={28} color={C.amber} font="sans" weight={500} anchor="start" opacity={moved} />
         </g>
         {/* sidik jari */}
         <g opacity={fp}>
