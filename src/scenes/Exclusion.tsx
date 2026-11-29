@@ -34,10 +34,11 @@ export const Exclusion: React.FC = () => {
   const bigOn = ramp(t, 0, 0.9) * fadeAt(cue(1) + 0.3, 0.8);
   const invP = ap(wordOf(0, 'inversi'));
   const badge = ap(wordOf(0, 'D', 3), 0.6);
-  const camB: Cam = {cx: 960, cy: 470, s: 210, yaw: -0.35 + 0.15 * Math.sin(t * 0.3), pitch: -0.25, persp: 9};
+  const camB: Cam = {cx: 960, cy: 470, s: 210, yaw: -0.35 + 0.6 * t * 0.12, pitch: -0.25 + 0.08 * Math.sin(t * 0.5), persp: 9};
   // demo inversi: O kiri ⇄ O kanan lewat pusat
   const invU = Math.sin(Math.PI * ramp(t, wordOf(0, 'inversi') + 0.2, wordOf(0, 'inversi') + 2.4, EASE_IN_OUT));
-  const bigMol = {...M, atoms: M.atoms.map((a) => ({...a, pos: mul(a.pos, 1 - 2 * invU) as V3}))};
+  const breath = 1 + 0.05 * Math.sin(t * 2 * Math.PI * 0.45);
+  const bigMol = {...M, atoms: M.atoms.map((a) => ({...a, pos: mul(a.pos, (1 - 2 * invU) * breath) as V3}))};
 
   /* ---- baris 1–3: empat panel ---- */
   const tN = [wordOf(1, 'simetris'), wordOf(1, 'tekukan'), wordOf(1, 'tekukan') + 0.35, wordOf(1, 'asimetris')];
@@ -62,8 +63,8 @@ export const Exclusion: React.FC = () => {
   const parIn = Math.min(ramp(t, cue(4) + 0.5, cue(4) + 1.2), fadeAt(cue(6) + 0.3, 0.7));
   const uP = ap(wordOf(4, 'ganjil'));
   const gP = ap(wordOf(4, 'genap'));
-  const flipU = ramp(t, wordOf(4, 'ganjil') + 0.2, wordOf(4, 'ganjil') + 1.6, EASE_IN_OUT);
-  const flipG = ramp(t, wordOf(4, 'genap') + 0.1, wordOf(4, 'genap') + 1.4, EASE_IN_OUT);
+  const flipU = 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, t - wordOf(4, 'ganjil') - 0.2) / 1.6) ;
+  const flipG = 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, t - wordOf(4, 'genap') - 0.1) / 1.4);
 
   /* ---- baris 5: tabel & aturan ---- */
   const tabIn = Math.min(ap(cue(5) - 0.1, 0.7), fadeAt(cue(6) + 0.3, 0.7));

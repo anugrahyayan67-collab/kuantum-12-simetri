@@ -138,7 +138,7 @@ export const Electronic: React.FC = () => {
   /* ---------- fase 3: Laporte ---------- */
   const ph3 = ramp(t, cue(3) - 0.2, cue(3) + 0.7) * (1 - ramp(t, cue(4) - 0.6, cue(4) + 0.1, EASE_IN_OUT));
   const tLap = wordOf(3, 'Laporte');
-  const gIn = ramp(t, word(3, 20) - 0.4, word(3, 20) + 0.4);
+  const gIn = ramp(t, cue(3) + 0.2, cue(3) + 1.1);
   const okP = ramp(t, wordOf(3, 'diizinkan') - 0.2, wordOf(3, 'diizinkan') + 1.0);
   const ggP = ramp(t, word(3, 24) - 0.2, word(3, 26) + 0.8);
   const uuP = ramp(t, word(3, 28) - 0.2, word(3, 30) + 0.8);

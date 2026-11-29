@@ -33,8 +33,8 @@ export const Matrix: React.FC = () => {
 
   /* ================= panel 2D (baris 0–2) ================= */
   const p2D = ramp(t, -0.3, 0.9) * (1 - ramp(t, cue(3) - 0.4, cue(3) + 0.5, EASE_IN_OUT));
-  const tMove = wordOf(0, 'memindahkan');
-  const ptIn = ramp(t, tMove - 0.3, tMove + 0.5, BACK);
+  void wordOf(0, 'memindahkan');
+  const ptIn = ramp(t, 0.2, 1.0, BACK);
   const tBaru = wordOf(0, 'baru');
   const prev = ramp(t, tBaru - 0.4, tBaru + 1.2, EASE_IN_OUT) * (1 - ramp(t, cue(1) - 0.3, cue(1) + 0.4, EASE_IN_OUT));
   const tRho = wordOf(1, 'rho', 0);
@@ -59,7 +59,7 @@ export const Matrix: React.FC = () => {
   };
 
   /* ================= panel 3D (baris 3–5) ================= */
-  const p3D = ramp(t, cue(3) - 0.3, cue(3) + 0.6) * (1 - ramp(t, cue(6) - 0.5, cue(6) + 0.3, EASE_IN_OUT));
+  const p3D = ramp(t, cue(3) - 0.3, cue(3) + 0.6) * (1 - ramp(t, wordOf(6, 'plus') - 0.9, wordOf(6, 'plus') - 0.2, EASE_IN_OUT));
   const cam: Cam = {cx: 470, cy: 560, s: 190, yaw: -0.55 + 0.12 * Math.sin(t * 0.3), pitch: -0.42, persp: 9};
   const P0: V3 = [Math.cos(PHI0), Math.sin(PHI0), 0.85];
   // fase A: Cₙ lalu Sₙ (baris 3)
@@ -163,7 +163,7 @@ export const Matrix: React.FC = () => {
   const sIn = ramp(t, wordOf(3, 'tambahkan') - 0.4, wordOf(3, 'tambahkan') + 0.4);
   const sHi = ramp(t, wordOf(3, 'pembalikan') - 0.2, wordOf(3, 'pembalikan') + 0.5);
   // baris 4–5: σ, i, E
-  const stackOut = 1 - ramp(t, cue(6) - 0.5, cue(6) + 0.1, EASE_IN_OUT);
+  const stackOut = 1 - ramp(t, wordOf(6, 'Determinan') - 0.7, wordOf(6, 'Determinan') - 0.1, EASE_IN_OUT);
   const sgIn = ramp(t, wordOf(4, 'Sigma') - 0.3, wordOf(4, 'Sigma') + 0.5) * stackOut;
   const sgHi = ramp(t, wordOf(4, 'minus') - 0.2, wordOf(4, 'minus') + 0.5);
   const iIn = ramp(t, tInv - 0.2, tInv + 0.6) * stackOut;

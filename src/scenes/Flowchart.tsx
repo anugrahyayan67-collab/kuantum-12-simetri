@@ -25,7 +25,7 @@ export const Flowchart: React.FC = () => {
   const fl = (a: number) => Math.sin(Math.PI * ramp(t, a - 0.25, a + 1.3, (x) => x));
   const rowLit = (a: number, b: number) => ramp(t, a - 0.3, a + 0.4) * (1 - ramp(t, b - 0.4, b + 0.3));
 
-  const ghost = ramp(t, wordOf(0, 'pertanyaan-pertanyaan') - 0.3, wordOf(0, 'pertanyaan-pertanyaan') + 1.0) * (1 - ramp(t, cue(2), cue(2) + 1.0));
+  const ghost = ramp(t, 0.3, 1.4) * (1 - ramp(t, cue(2), cue(2) + 1.0));
   const urut = ramp(t, wordOf(0, 'berurutan,') - 0.3, wordOf(0, 'berurutan,') + 0.6);
   const lompat = ramp(t, wordOf(0, 'melompat.') - 0.4, wordOf(0, 'melompat.') + 0.4) * (1 - ramp(t, cue(1) + 0.4, cue(1) + 1.2));
 

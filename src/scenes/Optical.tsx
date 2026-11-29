@@ -107,8 +107,8 @@ export const Optical: React.FC = () => {
       <Stage>
         {/* ===== fasor besar ===== */}
         <g opacity={bigIn}>
-          <Glow x={600} y={470} r={360} color="gold" opacity={0.08} />
-          <Phasor x={600} y={470} R={230} t={t} alpha={0} showLR={lrP} />
+          <Glow x={600} y={470} r={360 + 30 * Math.sin(t * 1.3)} color="gold" opacity={0.08 + 0.04 * Math.sin(t * 2.8)} />
+          <Phasor x={600} y={470} R={230} t={t} alpha={0} showLR={0.35 + 0.65 * lrP} />
           <Label x={1180} y={360} size={34} color={C.cyan} weight={700} opacity={lLab}>
             putar kiri (L)
           </Label>

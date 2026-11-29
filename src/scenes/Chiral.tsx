@@ -126,7 +126,7 @@ export const Chiral: React.FC = () => {
   /* ---------------- baris 5: kesalahan umum ---------------- */
   const g5 = ramp(t, cue(5) - 0.2, cue(5) + 0.7) * (1 - ramp(t, cue(6) - 0.6, cue(6) + 0.1, EASE_IN_OUT));
   const stamp = ramp(t, cue(5) - 0.1, cue(5) + 0.6, BACK);
-  const metIn = ramp(t, wordOf(5, 'Metana') - 0.4, wordOf(5, 'Metana') + 0.5);
+  const metIn = ramp(t, cue(5) + 0.4, cue(5) + 1.3);
   const tS4 = wordOf(5, 'empatnya');
   const s4p = ramp(t, tS4 - 0.4, tS4 + 2.4, EASE_IN_OUT);
   const s4vis = ramp(t, wordOf(5, 'sumbu') - 0.3, wordOf(5, 'sumbu') + 0.4);

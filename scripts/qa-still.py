@@ -8,7 +8,7 @@ video, base = sys.argv[1], int(sys.argv[2])
 min_s = float(sys.argv[3]) if len(sys.argv) > 3 else 3.0
 tl = json.load(open('public/timeline.json'))
 fps = tl['fps']
-w, h = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip().split(','))
+w, h = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip().split(',')[:2])
 cy0, cy1 = int(h * 150 / 1080), int(h * 900 / 1080)
 cx0, cx1 = int(w * 80 / 1920), int(w * 1840 / 1920)
 crop = f'crop={cx1 - cx0}:{cy1 - cy0}:{cx0}:{cy0}'
