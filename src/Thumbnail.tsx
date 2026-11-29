@@ -28,7 +28,7 @@ const Cover: React.FC = () => (
     </Stage>
     <div style={{position: 'absolute', left: 110, top: 220, width: 900}}>
       <div style={{fontFamily: FONT.mono, fontSize: 30, letterSpacing: 8, color: C.gold}}>KIMIA KUANTUM · SIMETRI MOLEKUL</div>
-      <div style={{fontFamily: FONT.sans, fontSize: 70, fontWeight: 800, color: C.ink, lineHeight: 1.05, marginTop: 10}}>Simetri Molekul &amp; Grup Titik</div>
+      <div style={{fontFamily: FONT.sans, fontSize: 70, fontWeight: 800, color: C.ink, lineHeight: 1.05, marginTop: 10}}>Simetri Molekul &amp; Teori Grup</div>
       <div style={{fontFamily: FONT.sans, fontSize: 140, fontWeight: 800, color: C.gold, lineHeight: 1, marginTop: 24, textShadow: '0 0 50px rgba(255,194,74,0.45)'}}>
         Bahasa
         <br />
@@ -36,9 +36,9 @@ const Cover: React.FC = () => (
       </div>
       <div style={{display: 'flex', gap: 14, marginTop: 44}}>
         {[
-          ['grup titik', C.cyan],
-          ['kiralitas', C.violet],
-          ['inframerah', C.amber],
+          ['versi lengkap', C.gold],
+          ['tabel karakter', C.mint],
+          ['IR & Raman', C.amber],
         ].map(([t, col]) => (
           <div key={t} style={{padding: '10px 22px', borderRadius: 999, border: `2px solid ${col}`, color: col, fontFamily: FONT.sans, fontWeight: 600, fontSize: 30}}>
             {t}
