@@ -125,7 +125,7 @@ export const C60: React.FC = () => {
   const c5vis = ramp(t, tOp - 0.6, tOp) * (1 - ramp(t, tOp + 2.6, tOp + 3.2));
   const view = (v: V3) => rotX(rotZ(v, 0.1 * t), 0.35);
   const tf = (v: V3) => view(rodrigues(v, C5AX, (2 * Math.PI * c5p) / 5));
-  const tMir = wordOf(3, 'cermin');
+  const tMir = Math.max(wordOf(3, 'cermin'), tOp + 2.9);
   const mirVis = ramp(t, tMir - 0.3, tMir + 0.4) * (1 - ramp(t, wordOf(3, 'ringkas') - 0.2, wordOf(3, 'ringkas') + 0.5));
   const lit4 = ramp(t, wordOf(4, 'empat', 1) - 0.2, wordOf(4, 'empat', 1) + 0.5);
   const tAkt = wordOf(4, 'aktif');

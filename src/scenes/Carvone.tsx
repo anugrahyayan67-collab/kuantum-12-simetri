@@ -174,8 +174,8 @@ export const Carvone: React.FC = () => {
         <Label x={MIR} y={250} size={64} color={C.gold} weight={800} opacity={name}>
           karvon
         </Label>
-        <Wisps x={MIR - dx} y={260} t={t} p={name} color={C.mint} seed={0.1} />
-        <Wisps x={MIR + dx} y={260} t={t} p={name} color="#e2a868" seed={0.6} />
+        <Wisps x={MIR - dx} y={390} t={t} p={name} color={C.mint} seed={0.1} />
+        <Wisps x={MIR + dx} y={390} t={t} p={name} color="#e2a868" seed={0.6} />
 
         {/* rumus molekul sama */}
         {[-1, 1].map((sd) => (

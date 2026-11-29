@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {BACK, EASE_IN_OUT, ramp} from '../anim';
+import {BACK, EASE_IN_OUT, mix, ramp} from '../anim';
 import {Glow, Label, Stage} from '../components/primitives';
 import {OpIcon, type OpKind} from '../components/syA';
 import {GroupBadge} from '../components/syC';
@@ -49,12 +49,35 @@ export const Recap: React.FC = () => {
   const chainOut = 1 - ramp(t, cue(7) - 0.3, cue(7) + 0.6, EASE_IN_OUT);
   const before = ap(wordOf(6, 'Semuanya'), 0.6) * chainOut;
   const tease = ap(cue(7) + 0.2, 0.9);
+  const dyCards = mix(110, 0, ramp(t, cue(6) - 0.6, cue(6) + 0.4, EASE_IN_OUT));
+  const thread = ramp(t, 0.3, cue(1) - 0.2, EASE_IN_OUT);
+  const threadOut = 1 - ramp(t, cue(1) - 0.4, cue(1) + 0.6, EASE_IN_OUT);
 
   return (
     <AbsoluteFill style={{opacity: out}}>
       <Stage>
         <Glow x={960} y={420} r={620} color="gold" opacity={0.06} />
 
+        {/* benang merah (baris 0) */}
+        <g opacity={threadOut}>
+          <path
+            d={`M 160 ${490} ${Array.from({length: 40}, (_, k) => {
+              const x = 160 + (1600 * (k + 1)) / 40;
+              return `L ${x.toFixed(1)} ${(490 + 40 * Math.sin(k * 0.5 + t * 1.2)).toFixed(1)}`;
+            }).join(' ')}`}
+            fill="none"
+            stroke={C.red}
+            strokeWidth={5}
+            strokeLinecap="round"
+            pathLength={100}
+            strokeDasharray="100 100"
+            strokeDashoffset={100 * (1 - thread)}
+          />
+          <Label x={960} y={600} size={34} color={C.red} weight={700} opacity={ramp(t, 0.6, 1.4)}>
+            benang merah: 46 bab dalam satu rantai
+          </Label>
+        </g>
+        <g transform={`translate(0 ${dyCards})`}>
         {/* garis jalur di belakang kartu */}
         <line x1={XS[0]} y1={380} x2={XS[0] + (XS[4] - XS[0]) * ramp(t, cue(1), cue(5) + 1, EASE_IN_OUT)} y2={380} stroke={C.faint} strokeWidth={4} opacity={cardsOut} />
 
@@ -122,6 +145,7 @@ export const Recap: React.FC = () => {
           );
         })}
 
+        </g>
         {/* rantai penalaran */}
         {CHAIN.map((s, k) => {
           const p = ap(chainT[k], 0.6) * chainOut;
