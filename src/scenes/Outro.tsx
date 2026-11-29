@@ -19,14 +19,14 @@ const PGS: [string, string][] = [
 ];
 
 const REFS = [
-  'RPS Kimia Kuantum S1 Kimia UNESA — pertemuan 12–13: simetri molekul & grup titik',
-  'P. Atkins & J. de Paula, Physical Chemistry — simetri molekul, tabel karakter',
+  'RPS Kimia Kuantum S1 Kimia UNESA — pertemuan 12–13: simetri molekul & teori grup',
+  'P. Atkins & J. de Paula, Physical Chemistry — simetri molekul, tabel karakter, aturan seleksi',
   'F. A. Cotton, Chemical Applications of Group Theory, ed. 3',
+  'D. C. Harris & M. D. Bertolucci, Symmetry and Spectroscopy',
   'C. E. Housecroft & A. G. Sharpe, Inorganic Chemistry — diagram alir grup titik',
+  'W. Krätschmer et al., Nature 347, 354 (1990) — pita IR C₆₀: 527, 577, 1183, 1429 cm⁻¹',
+  'Spektrum fotoelektron H₂O: 12,6 · 14,7 · 18,5 · 32,2 eV; getaran CO₂ 667 & 2349 cm⁻¹ (NIST)',
   'Karvon: (R)-(−) berbau mint, (S)-(+) berbau jintan (caraway)',
-  'Getaran H₂O (gas): 3657, 1595, 3756 cm⁻¹ · CO₂: 1388 (Raman), 667, 2349 cm⁻¹ (NIST)',
-  'Aturan saling meniadakan IR–Raman untuk molekul berpusat inversi',
-  'IPCC AR6 — CO₂ menyerap di pita ≈ 15 µm (667 cm⁻¹), N₂/O₂ tidak aktif IR',
 ];
 
 export const Outro: React.FC = () => {

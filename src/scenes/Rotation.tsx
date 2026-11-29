@@ -155,7 +155,7 @@ export const Rotation: React.FC = () => {
     ...rotArrow3D(camB, {at: [0, 0, 1.9], dir: [0, 0, 1], r: 0.8, from: -0.4 + (bAng * Math.PI) / 180, sweep: 1.6, p: bIn * (1 - topView)}),
     ...rotArrow3D(camB, {at: [0, 0, 0], dir: [0, 0, 1], r: 3.15, from: 0, sweep: Math.max(0.01, sweepK), p: bIn * toMid * Math.min(1, sweepK * 4) * (1 - topView), width: 4}),
     ...rotArrow3D(camB, {at: [0, 0, 0.2], dir: [0, 0, 1], r: 3.2, from: (ccw * Math.PI) / 180, sweep: 4.4, p: bIn * topView, width: 5}),
-    ...symMol(camB, BZ, {op: {kind: 'C', axis: [0, 0, 1], deg: bAng}, p: 1, numbers: bIn, hR: 0.25}),
+    ...symMol(camB, BZ, {op: {kind: 'C', axis: [0, 0, 1], deg: bAng}, p: 1, numbers: bIn, hR: 0.25, opacity: bIn}),
   ];
 
   const tB2 = at2D(camB, [0, 0, 2.7]);
@@ -220,14 +220,15 @@ export const Rotation: React.FC = () => {
         <g opacity={topView}>
           <circle cx={camB.cx} cy={camB.cy} r={16} fill="#0b1022" stroke={C.gold} strokeWidth={3} />
           <circle cx={camB.cx} cy={camB.cy} r={5} fill={C.gold} />
-          <Label x={camB.cx + 36} y={camB.cy - 30} size={30} color={C.gold} weight={600} anchor="start" font="serif" italic>
-            +z ke arah kita
-          </Label>
+
         </g>
-        <Label x={1330} y={600} size={32} color={C.ink} weight={600} opacity={ccwLab}>
+        <Label x={1440} y={720} size={28} color={C.muted} opacity={topView}>
+          titik emas = ujung +z, menghadap kita
+        </Label>
+        <Label x={1440} y={600} size={32} color={C.ink} weight={600} opacity={ccwLab}>
           dilihat dari ujung +z:
         </Label>
-        <Label x={1330} y={648} size={36} color={C.gold} weight={700} opacity={ccwLab}>
+        <Label x={1440} y={648} size={36} color={C.gold} weight={700} opacity={ccwLab}>
           berlawanan jarum jam ↺
         </Label>
       </Stage>
