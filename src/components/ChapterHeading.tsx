@@ -6,11 +6,15 @@ import {TIMELINE} from '../timeline.ts';
 
 const TOTAL_CHAPTERS = TIMELINE.scenes.filter((s) => s.chapter).length;
 
-// Tiga bagian wajib tugas: teori dasar, implementasi dalam kimia, penerapan industri.
+// Tujuh bagian, mengikuti subbab Bab 10 (10.1–10.11).
 const PARTS: Record<number, {label: string; color: string}> = {
-  1: {label: 'BAGIAN 1 · PRINSIP & TEORI DASAR', color: C.cyan},
-  2: {label: 'BAGIAN 2 · IMPLEMENTASI DALAM KIMIA', color: C.violet},
-  3: {label: 'BAGIAN 3 · PENERAPAN NYATA', color: C.amber},
+  1: {label: 'BAGIAN 1 · OPERASI SIMETRI', color: C.gold},
+  2: {label: 'BAGIAN 2 · GRUP TITIK', color: C.cyan},
+  3: {label: 'BAGIAN 3 · STRUKTUR GRUP & REPRESENTASI', color: C.violet},
+  4: {label: 'BAGIAN 4 · TABEL KARAKTER', color: C.mint},
+  5: {label: 'BAGIAN 5 · SALC & ORBITAL MOLEKUL', color: C.blue},
+  6: {label: 'BAGIAN 6 · GETARAN & TRANSISI', color: C.amber},
+  7: {label: 'BAGIAN 7 · KIRALITAS', color: C.pink},
 };
 
 export const ChapterHeading: React.FC = () => {

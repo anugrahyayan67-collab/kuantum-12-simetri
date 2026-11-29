@@ -1,125 +1,472 @@
-[00:00] Mint atau jintan
+[00:00] Empat pita
 
-Dua molekul ini tersusun dari atom yang sama, dengan ikatan yang sama persis.
-Yang satu berbau daun mint. Yang lain berbau jintan.
-Bedanya hanya satu: keduanya adalah bayangan cermin satu sama lain, seperti tangan kiri dan tangan kanan.
-Hidung kita bisa membedakannya. Molekul pun bisa. Simetri ternyata bukan sekadar soal keindahan.
-Hari ini kita belajar bahasa simetri: cara menggambarkan bentuk molekul dengan tepat, dan meramal sifatnya dari bentuk itu.
+Tahun sembilan belas sembilan puluh, dua fisikawan menguapkan batang grafit dengan busur listrik, dan mendapatkan serbuk hitam yang larut menjadi cairan merah anggur.
+Dugaan mereka: serbuk itu adalah C enam puluh, enam puluh atom karbon yang tersusun seperti bola sepak.
+Molekul dengan enam puluh atom punya seratus tujuh puluh empat cara bergetar. Spektrum inframerahnya mestinya penuh pita yang kusut.
+Kenyataannya, spektrum itu hanya menampilkan empat pita tajam. Tidak lebih.
+Dan angka empat itu sudah diramalkan bertahun-tahun sebelumnya, tanpa menghitung satu pun gaya ikatan. Cukup dari bentuk molekulnya.
+Alat yang membuat ramalan itu adalah teori grup: matematika simetri. Di video ini kita akan mempelajarinya dari nol sampai bisa memakainya sendiri.
 
-[00:45] Peta video
+[01:07] Peta perjalanan
 
-Perjalanan kita punya tiga bagian.
-Pertama, prinsip dasar: unsur dan operasi simetri, yaitu sumbu putar, bidang cermin, pusat inversi, dan putaran tak wajar.
-Kedua, implementasi dalam kimia: grup titik, cara menentukannya, dan tabel karakter.
-Ketiga, penerapan: kepolaran, kiralitas, getaran yang aktif inframerah, dan gas rumah kaca.
+Perjalanan kita panjang, jadi mari lihat petanya dulu. Ada tujuh bagian, dan setiap bagian berdiri di atas bagian sebelumnya.
+Pertama, operasi simetri: gerakan apa saja yang membuat molekul tampak tidak berubah, dan bagaimana menuliskannya sebagai matriks.
+Kedua, grup titik: cara memberi nama pada himpunan simetri sebuah molekul, lengkap dengan diagram alirnya. Dari sini kita langsung bisa meramal kepolaran.
+Ketiga, struktur grup dan representasi: mengapa operasi-operasi itu membentuk grup, dan bagaimana grup itu bertindak pada orbital.
+Keempat, tabel karakter dan rumus reduksi: alat hitung utama teori grup. Kelima, orbital molekul yang disusun dari simetri.
+Keenam, getaran dan transisi elektronik: dari sinilah empat pita C enam puluh terjawab. Ketujuh, kiralitas dan aktivitas optik.
+Kita tidak akan terburu-buru. Setiap gagasan dibangun pelan, dengan contoh yang dihitung sampai selesai.
 
-[01:14] Bab 01 — Operasi dan unsur simetri
+[02:20] Bab 01 — Mengapa simetri penting
 
-Operasi simetri adalah gerakan yang membuat molekul tampak persis sama seperti sebelumnya.
-Putar molekul air seratus delapan puluh derajat mengelilingi sumbu yang tepat, dan kedua hidrogen bertukar tempat. Hasilnya tak bisa dibedakan dari awal.
-Garis atau bidang yang dipakai untuk melakukan operasi itu disebut unsur simetri.
-Selalu ada satu operasi yang paling sepele: tidak melakukan apa-apa. Namanya identitas, E. Setiap molekul memilikinya.
-Hanya ada lima jenis unsur simetri untuk molekul. Kita bahas satu per satu.
+Mari mulai dari molekul air. Putar molekul ini setengah putaran terhadap garis yang membagi dua sudut H O H.
+Kedua atom hidrogen bertukar tempat. Tetapi karena keduanya identik, molekul itu tampak persis seperti semula.
+Yang lebih penting, operator Hamilton molekul juga tidak berubah. Setiap tarikan elektron ke hidrogen pertama berubah menjadi tarikan yang sama besar ke hidrogen kedua.
+Dalam bahasa kuantum, operator putaran itu komut dengan Hamiltonian. Dan kita sudah tahu akibatnya: keduanya punya fungsi eigen bersama.
+Artinya, setiap keadaan stasioner bisa diberi label menurut perilakunya terhadap operasi simetri. Untuk paritas, labelnya genap atau ganjil.
+Untuk molekul, labelnya berupa lambang seperti a satu, b dua, e, atau t dua g. Label itu bukan hiasan.
+Dari label saja kita bisa tahu empat hal: degenerasi tingkat energi, integral mana yang pasti nol, transisi mana yang diizinkan, dan bagaimana perhitungan dipecah menjadi bagian kecil.
+Semua itu dapat diketahui sebelum persamaan Schrödinger diselesaikan. Langkah pertamanya: mendaftar dengan cermat simetri apa saja yang dimiliki molekul.
 
-[01:59] Bab 02 — Sumbu putar Cₙ
+[03:50] Bab 02 — Unsur dan operasi
 
-Sumbu putar C n: putaran sebesar tiga ratus enam puluh derajat dibagi n yang mengembalikan bentuk molekul.
-Air punya sumbu C dua: putaran seratus delapan puluh derajat.
-Amonia punya sumbu C tiga: putaran seratus dua puluh derajat, tiga kali kembali ke awal.
-Benzena punya sumbu C enam tegak lurus cincin, dan enam sumbu C dua di bidang cincin.
-Sumbu dengan n terbesar disebut sumbu utama, dan biasanya ditegakkan sebagai sumbu z.
+Ada dua istilah yang sering tertukar, jadi kita bedakan sejak awal: operasi simetri dan unsur simetri.
+Operasi simetri adalah gerakan yang membawa molekul ke kedudukan yang tidak bisa dibedakan dari semula. Setiap atom pindah ke tempat atom sejenis, atau tetap di tempatnya.
+Unsur simetri adalah benda geometri yang menjadi acuan operasi itu: sebuah titik, sebuah garis, atau sebuah bidang.
+Bedanya halus tetapi penting. Satu unsur bisa menghasilkan lebih dari satu operasi.
+Lihat amonia dari atas. Sumbu yang melewati nitrogen adalah satu unsur. Tetapi putaran seratus dua puluh derajat dan dua ratus empat puluh derajat adalah dua operasi yang berbeda.
+Karena molekul selalu punya satu titik yang tidak pernah bergerak, yaitu pusat massanya, hanya ada lima jenis operasi yang mungkin.
+Identitas E, putaran C n, pencerminan sigma, inversi i, dan putaran tak wajar S n. Mari kita bahas satu per satu.
 
-[02:35] Bab 03 — Bidang cermin σ
+[05:05] Bab 03 — Identitas dan putaran
 
-Bidang cermin, sigma: pantulkan setiap atom melalui bidang ini, dan molekul tetap sama.
-Bila bidang itu memuat sumbu utama, namanya sigma v, vertikal. Air punya dua: bidang molekul itu sendiri, dan bidang yang memotongnya tegak lurus.
-Bila bidang itu tegak lurus sumbu utama, namanya sigma h, horizontal. Boron trifluorida punya satu, yaitu bidang molekulnya.
-Ada juga sigma d, diagonal: bidang vertikal yang membelah sudut di antara dua sumbu C dua.
+Identitas, E, berarti tidak melakukan apa-apa. Kedengarannya remeh, tetapi ia wajib ada agar himpunan operasi membentuk grup, sama seperti angka nol dalam penjumlahan.
+Putaran sejati, C n, adalah putaran sebesar tiga ratus enam puluh derajat dibagi n. Sumbunya disebut sumbu putar lipat n.
+Air punya sumbu C dua: putaran seratus delapan puluh derajat. Amonia punya C tiga. Benzena punya C enam: setiap putaran enam puluh derajat membuatnya tampak sama.
+Putaran C n yang diulang k kali ditulis C n pangkat k. Jelas, diulang n kali kita kembali ke awal: C n pangkat n sama dengan E.
+Beberapa pangkat bisa disederhanakan. C enam pangkat dua adalah putaran seratus dua puluh derajat, yaitu C tiga. C enam pangkat tiga adalah C dua.
+Jadi sumbu C enam benzena sekaligus memuat sumbu C tiga dan C dua di garis yang sama.
+Sumbu dengan n terbesar disebut sumbu utama, dan menurut kesepakatan dijadikan sumbu z. Arah putaran dihitung berlawanan jarum jam bila dilihat dari ujung positif sumbu.
 
-[03:14] Bab 04 — Pusat inversi & putaran tak wajar
+[06:27] Bab 04 — Bidang cermin
 
-Pusat inversi, i: tarik setiap atom lurus melalui satu titik pusat, ke jarak yang sama di sisi seberang.
-Benzena dan karbon dioksida punya pusat inversi. Air dan amonia tidak.
-Unsur terakhir paling licik: putaran tak wajar, S n. Putar dengan sudut tiga ratus enam puluh dibagi n, lalu pantulkan pada bidang yang tegak lurus sumbu itu.
-Metana tidak punya sumbu C empat, tetapi punya S empat: putar sembilan puluh derajat, lalu cerminkan, dan metana kembali sama.
-Bidang cermin dan pusat inversi sebenarnya kasus khusus putaran tak wajar: S satu dan S dua.
+Operasi kedua adalah pencerminan, sigma. Setiap atom dipantulkan melalui sebuah bidang ke jarak yang sama di sisi seberang.
+Bidang cermin diberi nama menurut letaknya terhadap sumbu utama. Ini penting, karena namanya akan muncul di label grup titik.
+Sigma h, horizontal, tegak lurus sumbu utama. Pada boron trifluorida, sigma h adalah bidang molekul itu sendiri.
+Sigma v, vertikal, memuat sumbu utama. Air punya dua: bidang molekul, dan bidang yang memotongnya tegak lurus.
+Perhatikan, kedua bidang air itu berbeda secara fisis. Yang satu menukar kedua hidrogen, yang lain membiarkan semua atom di tempatnya.
+Sigma d, dihedral, juga memuat sumbu utama, tetapi membagi dua sudut antara dua sumbu C dua yang tegak lurus sumbu utama.
+Satu sifat sederhana: mencerminkan dua kali mengembalikan semuanya. Sigma kuadrat sama dengan E.
 
-[03:59] Bab 05 — Kiral: tangan kiri dan kanan
+[07:36] Bab 05 — Pusat inversi
 
-Sekarang kita bisa mendefinisikan kiralitas dengan tepat.
-Molekul kiral jika ia tidak punya putaran tak wajar sama sekali: tanpa bidang cermin, tanpa pusat inversi, tanpa S n.
-Molekul seperti itu tidak bisa ditumpuk tepat di atas bayangan cerminnya, sama seperti tangan kiri tidak cocok dengan sarung tangan kanan.
-Karvon adalah contohnya. Bentuk R berbau mint, bentuk S berbau jintan, karena reseptor penciuman kita sendiri juga kiral.
-Itulah sebabnya obat sering dibuat hanya dalam satu bentuk cermin: tubuh kita membedakan kiri dan kanan.
+Operasi ketiga adalah inversi, i. Setiap titik ditarik lurus melalui satu titik pusat, ke jarak yang sama di sisi seberang.
+Dalam koordinat, x menjadi minus x, y menjadi minus y, dan z menjadi minus z sekaligus.
+Molekul yang punya pusat inversi disebut sentrosimetris. Setiap atom yang tidak tepat di pusat harus punya pasangan sejenis di seberangnya.
+Karbon dioksida, benzena, etilena, dan belerang heksafluorida adalah contohnya.
+Air, amonia, dan metana tidak punya pusat inversi. Coba cari pasangan untuk atom oksigen air: tidak ada.
+Inversi dua kali juga kembali ke awal: i kuadrat sama dengan E. Dan atom yang tepat di pusat tidak berpindah sama sekali.
+Kelak kita akan melihat bahwa inversi inilah asal label g dan u pada orbital, dari bahasa Jerman gerade dan ungerade, genap dan ganjil.
 
-[04:42] Bab 06 — Grup titik
+[08:42] Bab 06 — Putaran tak wajar
 
-Kumpulan semua operasi simetri sebuah molekul membentuk struktur matematika yang disebut grup.
-Karena semua unsurnya melewati satu titik yang tetap, kita menyebutnya grup titik.
-Air punya empat operasi: E, C dua, dan dua sigma v. Grup titiknya diberi nama C dua v.
-Amonia termasuk C tiga v. Boron trifluorida, D tiga h. Metana, T d, grup tetrahedral.
-Molekul yang berbeda tapi grup titiknya sama akan berbagi banyak sifat: kepolaran, jumlah getaran aktif, bahkan pola orbitalnya.
+Operasi keempat paling licik: putaran tak wajar, S n. Ia gabungan dua langkah.
+Langkah pertama, putar sebesar tiga ratus enam puluh derajat dibagi n. Langkah kedua, cerminkan pada bidang yang tegak lurus sumbu itu.
+Yang mengejutkan: molekul bisa punya sumbu S n tanpa punya sumbu C n maupun bidang sigma h secara terpisah.
+Metana adalah contoh klasiknya. Letakkan karbon di pusat, dan empat hidrogen di sudut-sudut kubus yang berselang-seling.
+Putar sembilan puluh derajat terhadap sumbu z: hidrogen pindah ke sudut kubus yang kosong. Jadi C empat bukan operasi simetri.
+Cerminkan saja pada bidang x y: hidrogen juga jatuh di sudut kosong. Sigma h pun bukan operasi simetri.
+Tetapi lakukan keduanya berurutan, dan setiap hidrogen jatuh tepat di posisi hidrogen lain. S empat adalah operasi simetri metana.
+Dua kasus khusus perlu diingat. S satu, putar tiga ratus enam puluh lalu cerminkan, sama dengan sigma. S dua, putar seratus delapan puluh lalu cerminkan, sama dengan i.
 
-[05:24] Bab 07 — Menentukan grup titik
+[10:00] Bab 07 — Pangkat S n
 
-Untuk menentukan grup titik, ikuti diagram alir ini.
-Apakah molekulnya linear? Jika ya dan punya pusat inversi, D tak hingga h, seperti karbon dioksida. Tanpa pusat inversi, C tak hingga v, seperti H Cl.
-Apakah simetrinya sangat tinggi? Tetrahedron T d, oktahedron O h seperti belerang heksafluorida, ikosahedron I h seperti fulerena C enam puluh.
-Jika tidak, cari sumbu utama C n. Ada n sumbu C dua yang tegak lurus padanya? Jika ya, grupnya keluarga D. Jika tidak, keluarga C.
-Terakhir, periksa bidang cermin: sigma h memberi akhiran h, sigma v atau sigma d memberi akhiran v atau d.
-Coba benzena: tidak linear, tidak kubik, sumbu utama C enam, enam C dua tegak lurus, ada sigma h. Jadi D enam h.
+Apa yang terjadi bila S empat diulang? Mari ikuti langkahnya.
+S empat kuadrat berarti dua kali putaran sembilan puluh derajat, dan dua kali pencerminan. Dua pencerminan saling menghapus, tersisa putaran seratus delapan puluh derajat.
+Jadi S empat kuadrat sama dengan C dua. Molekul yang punya sumbu S empat otomatis punya sumbu C dua di garis yang sama.
+S empat pangkat tiga adalah kebalikan S empat, dan S empat pangkat empat kembali ke E. Sumbu S empat menghasilkan dua operasi baru: S empat dan S empat pangkat tiga.
+Secara umum, bila n genap, S n pangkat n sama dengan E. Bila n ganjil, jumlah pencerminannya ganjil, sehingga S n pangkat n sama dengan sigma h.
+Akibatnya, sumbu S n dengan n ganjil selalu datang bersama C n dan sigma h yang terpisah. Hanya S n dengan n genap yang bisa bersembunyi, seperti pada metana.
 
-[06:26] Bab 08 — Galeri grup titik
+[11:07] Bab 08 — Operasi sebagai matriks
 
-Mari lihat galeri molekul yang sudah kita kenal.
-Air dan formaldehida: C dua v. Amonia: C tiga v. Etilena dan naftalena: D dua h.
-Benzena: D enam h. Metana: T d. Belerang heksafluorida: O h. Fulerena: I h.
-Dan molekul tanpa simetri apa pun selain identitas, seperti CHFClBr, termasuk grup C satu.
+Setiap operasi simetri memindahkan titik x y z ke titik baru secara linear. Jadi setiap operasi bisa ditulis sebagai perkalian dengan matriks tiga kali tiga.
+Mari turunkan matriks putaran. Titik di bidang x y dengan jarak rho dan sudut phi punya x sama dengan rho cos phi, dan y sama dengan rho sin phi.
+Setelah diputar sebesar theta, sudutnya menjadi phi plus theta. Dengan rumus jumlah sudut, x baru sama dengan x cos theta minus y sin theta, dan y baru sama dengan x sin theta plus y cos theta.
+Koordinat z tidak berubah. Itulah tiga baris matriks C n. Untuk S n, cukup tambahkan pembalikan tanda pada z.
+Pencerminan hanya membalik tanda koordinat yang tegak lurus bidang. Sigma pada bidang x y menjadi matriks diagonal satu, satu, minus satu.
+Inversi adalah minus matriks identitas, dan identitas adalah matriks identitas.
+Dua angka dari matriks ini akan sering kita pakai. Determinan bernilai plus satu untuk operasi sejati, dan minus satu untuk operasi tak sejati, yang mengubah tangan kanan menjadi tangan kiri.
+Dan teras, jumlah unsur diagonal, hanya bergantung pada sudut putar: satu plus dua cos theta untuk putaran, minus satu plus dua cos theta untuk putaran tak wajar. Ingat angka ini, kita akan memakainya lagi untuk getaran.
 
-[06:56] Bab 09 — Tabel karakter
+[12:42] Bab 09 — Mendaftar operasi
 
-Setiap grup titik punya tabel karakter: kartu identitas yang mencatat bagaimana sesuatu berperilaku terhadap tiap operasi.
-Untuk C dua v, ada empat baris: A satu, A dua, B satu, dan B dua.
-Angka satu berarti tidak berubah oleh operasi itu. Minus satu berarti berganti tanda.
-Orbital p z oksigen pada air tidak berubah oleh semua operasi: ia termasuk A satu. Orbital p x berganti tanda oleh C dua: ia termasuk B satu.
-Itulah asal label dua a satu, satu b dua, tiga a satu, dan satu b satu pada orbital molekul air di video sebelumnya.
+Sekarang kita latih mata. Kita daftar semua operasi tiga molekul, dari yang sederhana sampai yang licik.
+Air. Satu sumbu C dua, dua bidang sigma v, tanpa pusat inversi. Ditambah E, jumlahnya empat operasi.
+Amonia. Sumbu C tiga memberi dua operasi, C tiga dan C tiga kuadrat. Ada tiga bidang sigma v, masing-masing memuat satu ikatan N H. Ditambah E, enam operasi.
+Metana. Empat sumbu C tiga sepanjang ikatan C H, masing-masing memberi dua operasi: delapan. Tiga sumbu S empat, masing-masing dua operasi: enam.
+Ketiga sumbu S empat itu sekaligus sumbu C dua: tiga operasi lagi. Ada enam bidang cermin, masing-masing memuat karbon dan dua hidrogen: enam.
+Ditambah E: satu plus delapan plus tiga plus enam plus enam, sama dengan dua puluh empat operasi.
+Banyaknya operasi ini disebut orde grup, dan kita tulis h. Air berorde empat, amonia enam, metana dua puluh empat. Angka h akan muncul di setiap rumus nanti.
 
-[07:44] Bab 10 — Simetri dan tumpang tindih
+[14:01] Bab 10 — Grup titik
 
-Tabel karakter juga menjawab pertanyaan lama: kapan dua orbital boleh bergabung?
-Dua orbital hanya bertumpang tindih bila keduanya termasuk baris simetri yang sama.
-Jika berbeda, bagian positif dan negatif tumpang tindihnya selalu saling menghapus: hasilnya tepat nol.
-Aturan yang sama menentukan transisi mana yang diizinkan, seperti paritas pada atom. Paritas hanyalah simetri inversi.
+Himpunan lengkap operasi simetri sebuah molekul selalu membentuk struktur matematika yang disebut grup. Definisinya akan kita bahas di bagian tiga.
+Karena semua operasi itu membiarkan satu titik tetap, yaitu pusat massa, grupnya disebut grup titik.
+Grup titik diberi nama dengan lambang Schoenflies. Air termasuk C dua v, amonia C tiga v, metana T d.
+Meskipun ada tak hingga banyaknya grup titik, molekul nyata hampir selalu masuk beberapa keluarga saja. Kita kenali mulai dari yang simetrinya paling rendah.
+C satu: hanya punya E. Contohnya bromoklorofluorometana, karbon dengan empat substituen berbeda.
+C s: hanya satu bidang cermin, seperti asam hipoklorit. C i: hanya pusat inversi. C n: hanya satu sumbu C n, seperti hidrogen peroksida yang termasuk C dua.
+C n v: sumbu C n ditambah n bidang sigma v, seperti air dan amonia. C n h: sumbu C n ditambah sigma h, seperti trans N dua F dua.
 
-[08:16] Bab 11 — Kepolaran dari simetri
+[15:15] Bab 11 — Keluarga D dan grup kubik
 
-Molekul polar jika punya momen dipol permanen. Simetri bisa meramalnya tanpa hitungan.
-Momen dipol harus tetap sama oleh setiap operasi simetri. Jadi ia harus terletak pada setiap sumbu dan setiap bidang cermin sekaligus.
-Akibatnya, hanya molekul dengan grup C n, C n v, atau C s yang bisa polar.
-Karbon dioksida, boron trifluorida, dan metana punya ikatan polar, tetapi momen ikatannya saling meniadakan. Molekulnya nonpolar.
-Air, C dua v, polar. Itulah sebabnya air melarutkan garam dan naik di pipa kapiler.
+Keluarga berikutnya ditandai oleh huruf D. Cirinya: selain sumbu utama C n, ada n sumbu C dua yang tegak lurus padanya.
+D n: hanya sumbu-sumbu itu, tanpa bidang cermin. Kompleks trisetilenadiamina kobalt adalah contohnya, termasuk D tiga.
+D n h: ditambah sigma h. Boron trifluorida D tiga h, ion tetrakloroplatinat D empat h, benzena D enam h.
+D n d: ditambah n bidang sigma d. Alena termasuk D dua d, etana konformasi bersilang termasuk D tiga d.
+Molekul linear punya keluarga sendiri. Dengan pusat inversi, seperti karbon dioksida, D tak hingga h. Tanpa pusat inversi, seperti H C l, C tak hingga v.
+Terakhir, grup berderajat tinggi, yang punya lebih dari satu sumbu berorde tiga atau lebih.
+T d, tetrahedron, berorde dua puluh empat: metana. O h, oktahedron, berorde empat puluh delapan: belerang heksafluorida. I h, ikosahedron, berorde seratus dua puluh: C enam puluh.
 
-[09:00] Bab 12 — Getaran yang aktif inframerah
+[16:31] Bab 12 — Diagram alir
 
-Molekul tak linear dengan N atom punya tiga N dikurangi enam getaran. Molekul linear, tiga N dikurangi lima.
-Air punya tiga getaran: regangan simetris sekitar tiga ribu enam ratus lima puluh tujuh, tekukan seribu lima ratus sembilan puluh lima, dan regangan asimetris tiga ribu tujuh ratus lima puluh enam per sentimeter.
-Getaran menyerap inframerah hanya bila mengubah momen dipol. Dalam bahasa simetri: bila getarannya termasuk baris yang sama dengan x, y, atau z.
-Ketiga getaran air aktif inframerah. Tetapi pada molekul berpusat inversi, getaran yang aktif inframerah tidak aktif Raman, dan sebaliknya. Ini aturan saling meniadakan.
+Menentukan grup titik bisa dibuat sistematis. Ajukan pertanyaan-pertanyaan berikut secara berurutan, dan jangan melompat.
+Pertanyaan satu: apakah molekulnya linear? Jika ya, cukup cek pusat inversi. Ada, D tak hingga h. Tidak ada, C tak hingga v.
+Pertanyaan dua: adakah dua atau lebih sumbu C n dengan n paling kecil tiga? Jika ya, grupnya berderajat tinggi: ada C lima, I h. Ada C empat dan pusat inversi, O h. Hanya C tiga dan S empat, T d.
+Pertanyaan tiga: adakah sumbu putar sejati sama sekali? Jika tidak: ada bidang cermin, C s. Ada pusat inversi, C i. Tidak keduanya, C satu.
+Pertanyaan empat: pilih sumbu utama C n. Adakah n sumbu C dua yang tegak lurus padanya? Jika ya, kita masuk keluarga D.
+Di keluarga D: ada sigma h, D n h. Ada n bidang sigma d, D n d. Tanpa bidang cermin, D n.
+Jika tidak ada C dua tegak lurus, kita di keluarga C: ada sigma h, C n h. Ada n bidang sigma v, C n v. Ada S dua n berimpit dengan sumbu utama, S dua n. Selain itu, C n.
 
-[09:51] Bab 13 — Mengapa CO₂ gas rumah kaca
+[17:59] Bab 13 — Diagram alir dalam praktik
 
-Karbon dioksida punya empat getaran: regangan simetris, regangan asimetris, dan dua tekukan.
-Regangan simetris tidak mengubah dipol: tidak menyerap inframerah. Ia hanya terlihat pada spektrum Raman, sekitar seribu tiga ratus delapan puluh delapan per sentimeter.
-Regangan asimetris, dua ribu tiga ratus empat puluh sembilan, dan tekukan, enam ratus enam puluh tujuh per sentimeter, mengubah dipol dan menyerap inframerah.
-Tekukan enam ratus enam puluh tujuh tepat berada di daerah tempat Bumi memancarkan panasnya ke angkasa.
-Nitrogen dan oksigen, D tak hingga h, tidak punya getaran yang aktif inframerah. Karena itu hanya sebagian kecil udara, seperti karbon dioksida dan uap air, yang menahan panas Bumi.
+Mari jalankan diagram alir itu pada lima molekul, pelan-pelan.
+Diklorometana. Tidak linear, hanya satu sumbu C dua, tanpa C dua tegak lurus, tanpa sigma h, tetapi ada dua sigma v. Hasilnya C dua v.
+Kloroform. Sumbu C tiga sepanjang ikatan C H, tiga sigma v, tanpa C dua tegak lurus. Hasilnya C tiga v.
+Fosfor pentaklorida, bipiramida segitiga. Sumbu utama C tiga melalui kedua klor aksial, tiga C dua tegak lurus sepanjang ikatan ekuatorial, dan bidang ekuatorial adalah sigma h. Hasilnya D tiga h.
+Trans N dua F dua. Sumbu C dua tegak lurus bidang molekul, tanpa C dua lain, dan bidang molekul adalah sigma h. Hasilnya C dua h, dan pusat inversi muncul otomatis.
+Hidrogen peroksida. Satu sumbu C dua yang membagi sudut dihedral, tanpa bidang cermin, tanpa pusat inversi. Hasilnya C dua.
+Perhatikan isomer cis N dua F dua: sumbu C duanya terletak di bidang molekul, dengan dua sigma v, sehingga grupnya C dua v. Rumus sama, grup berbeda.
 
-[10:47] Bab 14 — Merangkai semuanya
+[19:20] Bab 14 — Pakai geometri tiga dimensi
 
-Mari rangkum.
-Ada lima jenis unsur simetri: identitas, sumbu putar, bidang cermin, pusat inversi, dan putaran tak wajar.
-Molekul tanpa putaran tak wajar bersifat kiral, seperti karvon mint dan karvon jintan.
-Semua operasi sebuah molekul membentuk grup titik, yang ditentukan dengan diagram alir.
-Tabel karakter memberi label simetri pada orbital dan getaran, dan menentukan tumpang tindih serta transisi.
-Dari simetri saja kita bisa meramal kepolaran, aktivitas inframerah, dan mengapa karbon dioksida menahan panas Bumi.
-Berikutnya, kita gabungkan semuanya dalam spektroskopi molekul. Sampai jumpa.
+Ada satu jebakan yang sering membuat jawaban salah: grup titik ditentukan oleh geometri tiga dimensi yang sebenarnya, bukan oleh rumus struktur di kertas.
+Hidrogen peroksida tampak datar bila ditulis H O O H. Padahal sudut dihedralnya sekitar seratus dua belas derajat, sehingga grupnya C dua, bukan C dua h.
+Sikloheksana kursi bukan segi enam datar D enam h, tetapi D tiga d.
+Contoh paling indah adalah alena: dua gugus C H dua di ujung-ujungnya terletak pada bidang yang saling tegak lurus.
+Sumbu C C C adalah sumbu C dua. Ada dua sumbu C dua lagi yang tegak lurus padanya, membentuk sudut empat puluh lima derajat dengan kedua bidang C H dua. Jadi alena masuk keluarga D dua.
+Tidak ada sigma h, tetapi kedua bidang H C H membagi dua sudut antara sumbu C dua tegak lurus: itulah sigma d. Grupnya D dua d.
+Dan sumbu C C C ternyata sumbu S empat tersembunyi: putar sembilan puluh derajat lalu cerminkan, maka ujung depan jatuh tepat di posisi ujung belakang.
+
+[20:37] Bab 15 — Simetri dan momen dipol
+
+Sekarang hasil pertama teori kita yang bisa langsung diuji: kepolaran.
+Momen dipol adalah sifat molekul. Setelah operasi simetri, molekul tidak bisa dibedakan dari semula, jadi vektor dipolnya pun harus tetap sama.
+Bila ada sumbu C n, dipol harus terletak pada sumbu itu. Vektor yang miring akan berubah arah oleh putaran.
+Bila ada dua sumbu yang tidak berimpit, dipol tidak bisa terletak pada keduanya sekaligus. Satu-satunya pilihan: nol.
+Bila ada bidang cermin, dipol harus terletak pada bidang itu. Bila ada sigma h atau pusat inversi, dipol pasti nol, karena inversi membalik setiap vektor.
+Kesimpulannya ringkas: hanya grup C satu, C s, C n, dan C n v yang mengizinkan momen dipol permanen. Semua grup lain memaksa dipol nol.
+Simetri tidak mengatakan berapa besar dipolnya. Simetri hanya mengatakan kapan dipol itu pasti nol.
+
+[21:46] Bab 16 — Polar atau tidak
+
+Mari uji aturan ini. Belerang tetrafluorida, bentuk jungkat-jungkit, termasuk C dua v. Polar, dengan dipol sepanjang sumbu C dua.
+Xenon tetrafluorida, bujur sangkar, termasuk D empat h: nonpolar, meskipun setiap ikatannya polar.
+Cis dikloroetena termasuk C dua v dan polar, sekitar satu koma sembilan debye. Trans dikloroetena termasuk C dua h, punya pusat inversi, jadi tepat nol.
+Kita juga bisa memperkirakan besarnya dengan menjumlahkan momen ikatan sebagai vektor. Klorobenzena punya momen satu koma enam sembilan debye.
+Dua vektor sama besar yang membentuk sudut phi menghasilkan dua kali momen kali cos setengah phi. Untuk orto, sudutnya enam puluh derajat, hasilnya sekitar dua koma sembilan tiga debye.
+Untuk meta, seratus dua puluh derajat: satu koma enam sembilan. Untuk para, seratus delapan puluh derajat: nol.
+Hasil terukur: dua koma lima, satu koma tujuh dua, dan nol. Meta cocok, orto meleset sekitar tujuh belas persen karena kedua klor saling memengaruhi. Tetapi para tepat nol, karena simetri yang menjaminnya. Penjumlahan vektor adalah model, simetri adalah hukum.
+
+[23:13] Bab 17 — Empat syarat grup
+
+Kita sudah memakai kata grup berkali-kali. Sekarang saatnya mendefinisikannya dengan tepat.
+Grup adalah himpunan unsur beserta satu cara menggabungkan dua unsur, yang kita sebut perkalian, dengan empat syarat.
+Syarat satu, tertutup: hasil kali dua unsur grup juga unsur grup. Melakukan dua operasi simetri berurutan pasti juga operasi simetri.
+Syarat dua, ada identitas: unsur E yang tidak mengubah apa pun bila dikalikan.
+Syarat tiga, setiap unsur punya invers: operasi yang membatalkannya. Invers C tiga adalah C tiga kuadrat, invers sigma adalah sigma sendiri.
+Syarat empat, asosiatif: A dikali B, lalu dikali C, sama dengan A dikali hasil B kali C.
+Satu hal yang tidak disyaratkan: urutan. A kali B tidak harus sama dengan B kali A. Dan perhatikan cara membacanya: A B berarti lakukan B dulu, baru A, seperti operator dalam mekanika kuantum.
+
+[24:24] Bab 18 — Tabel perkalian C dua v
+
+Semua informasi tentang sebuah grup tersimpan dalam tabel perkaliannya. Mari isi tabel untuk C dua v, grup molekul air.
+Baris dan kolom berisi keempat operasi: E, C dua, sigma v, dan sigma v aksen. Setiap kotak berisi hasil kali baris dengan kolom.
+Baris E dan kolom E mudah: identitas tidak mengubah apa pun. Diagonalnya juga mudah: setiap operasi C dua v adalah invers dirinya sendiri, jadi kuadratnya E.
+Sekarang kotak yang menarik: sigma v dikali C dua. Ikuti satu titik. Putar dulu seratus delapan puluh derajat, lalu cerminkan pada bidang x z.
+Titik x y z menjadi minus x minus y z, lalu menjadi minus x y z. Itu persis efek sigma v aksen, pencerminan pada bidang y z.
+Dengan cara yang sama, seluruh tabel terisi. Perhatikan dua hal: setiap operasi muncul tepat sekali di setiap baris dan setiap kolom, seperti sudoku.
+Dan tabelnya simetris terhadap diagonal: urutan tidak berpengaruh. Grup seperti ini disebut abelian, atau komutatif.
+
+[25:44] Bab 19 — Grup yang tidak komutatif
+
+Tidak semua grup seramah itu. Amonia, grup C tiga v, adalah contoh grup yang urutannya penting.
+Beri nomor pada ketiga hidrogen agar perpindahannya terlihat: satu, dua, tiga.
+Pertama, lakukan C tiga dulu, lalu sigma v yang memuat hidrogen satu. Catat di mana setiap nomor berakhir.
+Kedua, balik urutannya: sigma v dulu, baru C tiga. Hasil akhirnya berbeda. Yang pertama setara dengan satu bidang cermin, yang kedua setara dengan bidang cermin lain.
+Jadi sigma v kali C tiga tidak sama dengan C tiga kali sigma v. C tiga v adalah grup tidak komutatif.
+Ini bukan sekadar keanehan matematika. Ketidakkomutatifan inilah yang kelak memaksa sebagian tingkat energi amonia menjadi berdegenerasi dua.
+
+[26:43] Bab 20 — Subgrup dan kelas
+
+Dua gagasan lagi dari struktur grup, karena keduanya akan muncul langsung di tabel karakter: subgrup dan kelas.
+Subgrup adalah bagian dari grup yang sudah merupakan grup sendiri. Pada C tiga v, himpunan E, C tiga, dan C tiga kuadrat adalah subgrup C tiga.
+Teorema Lagrange mengatakan: orde subgrup selalu membagi habis orde grup. C tiga v berorde enam bisa punya subgrup berorde satu, dua, tiga, atau enam, tetapi tidak empat atau lima.
+Inilah yang terjadi saat simetri turun: mengganti satu hidrogen metana dengan klor menurunkan T d menjadi C tiga v, sebuah subgrup. Substitusi hanya bisa menghapus operasi, tidak menambah.
+Kelas lebih halus. Dua operasi A dan B sekelas bila ada operasi X dalam grup sehingga B sama dengan X invers kali A kali X.
+Artinya intuitif: B adalah operasi A yang sama, hanya dilihat dari sudut pandang yang sudah diputar atau dicerminkan oleh X.
+Pada C tiga v, ketiga bidang cermin sekelas, karena C tiga membawa bidang yang satu ke bidang yang lain. C tiga dan C tiga kuadrat juga sekelas. Jadi enam operasi terbagi menjadi tiga kelas: E, dua C tiga, dan tiga sigma v.
+
+[28:12] Bab 21 — Representasi matriks
+
+Sekarang langkah besar: membuat grup bertindak pada sesuatu yang bisa kita hitung.
+Pilih sebuah basis, misalnya tiga koordinat x, y, z. Setiap operasi grup mengubah basis itu, dan perubahannya bisa ditulis sebagai matriks.
+Untuk C dua v: E adalah matriks identitas. C dua membalik tanda x dan y. Sigma v pada bidang x z membalik y. Sigma v aksen membalik x.
+Yang menakjubkan: matriks-matriks ini dikalikan persis mengikuti tabel perkalian grup. Matriks C dua dikali matriks sigma v menghasilkan matriks sigma v aksen.
+Himpunan matriks yang mengikuti tabel perkalian seperti ini disebut representasi grup. Basis yang berbeda menghasilkan representasi yang berbeda.
+Kita juga bisa memakai fungsi sebagai basis. Orbital p z oksigen air tidak berubah oleh keempat operasi: representasinya cukup angka satu, satu, satu, satu.
+Orbital p x berganti tanda oleh C dua dan oleh sigma v aksen: satu, minus satu, satu, minus satu. Orbital p y: satu, minus satu, minus satu, satu.
+
+[29:31] Bab 22 — Tereduksi dan tak tereduksi
+
+Perhatikan matriks koordinat x y z pada C dua v tadi. Semuanya diagonal. Artinya x, y, dan z tidak pernah tercampur: masing-masing berubah sendiri.
+Representasi tiga dimensi itu sebenarnya tiga representasi satu dimensi yang ditumpuk. Representasi seperti ini disebut tereduksi.
+Pada amonia, ceritanya berbeda. Pakai tiga orbital satu s hidrogen sebagai basis. Operasi C tiga memindahkan hidrogen satu ke dua, dua ke tiga, tiga ke satu.
+Matriksnya penuh dengan nol dan satu yang berpindah-pindah. Tetapi dengan memilih kombinasi orbital yang tepat, matriks itu bisa dipecah menjadi blok satu kali satu dan blok dua kali dua.
+Blok satu kali satu berasal dari jumlah ketiga orbital. Blok dua kali dua tidak bisa dipecah lagi dengan pilihan basis apa pun: dua fungsi di dalamnya selalu tercampur oleh C tiga.
+Representasi yang tidak bisa dipecah lagi disebut representasi tak tereduksi, disingkat irep. Irep adalah batu bata dasar: setiap representasi bisa dipecah menjadi irep.
+Dan dimensi irep inilah yang menentukan degenerasi. Fungsi dalam irep berdimensi dua harus punya energi yang sama, dipaksa oleh simetri.
+
+[31:01] Bab 23 — Karakter sebagai sidik jari
+
+Matriks representasi bergantung pada pilihan basis, dan itu merepotkan. Untungnya ada satu angka yang tidak bergantung: teras matriks, jumlah unsur diagonalnya.
+Teras matriks representasi disebut karakter, dilambangkan chi. Bila basis diganti, matriksnya berubah, tetapi karakternya tetap.
+Ada akibat yang lebih kuat lagi. Operasi yang sekelas selalu punya karakter yang sama, karena mereka hanyalah operasi yang sama dilihat dari sudut lain.
+Jadi untuk menggambarkan sebuah representasi, kita tidak perlu menyimpan semua matriksnya. Cukup satu angka per kelas.
+Untuk orbital satu s hidrogen amonia: E tidak memindahkan apa pun, karakternya tiga. C tiga memindahkan semua, karakternya nol. Sigma v membiarkan satu hidrogen, karakternya satu.
+Aturan praktisnya: hitung berapa fungsi basis yang tetap di tempatnya. Fungsi yang pindah tidak menyumbang apa-apa ke diagonal.
+Deretan angka tiga, nol, satu adalah sidik jari representasi itu. Tabel karakter adalah daftar sidik jari semua irep.
+
+[32:19] Bab 24 — Membaca tabel karakter
+
+Inilah tabel karakter C dua v. Mari baca bagian demi bagian.
+Baris paling atas berisi kelas operasi: E, C dua, sigma v x z, sigma v aksen y z. Pojok kiri atas berisi nama grup.
+Setiap baris di bawahnya adalah satu irep: A satu, A dua, B satu, B dua. Angkanya adalah karakter irep itu untuk setiap operasi.
+Satu berarti simetris terhadap operasi itu: tidak berubah. Minus satu berarti antisimetris: berganti tanda.
+Kolom kanan berisi fungsi yang bertransformasi menurut irep itu. Z ada di A satu, x di B satu, y di B dua. R z, putaran terhadap sumbu z, ada di A dua.
+Kolom paling kanan berisi fungsi kuadrat seperti x kuadrat, x y, dan y z. Kolom ini kelak menentukan aktivitas Raman, dan juga simetri orbital d.
+Sekarang cocokkan dengan hasil kita tadi: p z punya karakter satu, satu, satu, satu, yaitu A satu. P x, satu, minus satu, satu, minus satu: B satu. P y: B dua. Tabel ini sudah kita bangun sendiri.
+
+[33:40] Bab 25 — Lambang Mulliken
+
+Nama-nama irep itu bukan sembarang huruf. Lambang Mulliken punya aturan yang bisa dibaca.
+Huruf besar menunjukkan dimensi. A dan B berdimensi satu, E berdimensi dua, T berdimensi tiga. Grup ikosahedral bahkan punya G dan H, berdimensi empat dan lima.
+Jangan tertukar: E sebagai nama irep berdimensi dua berbeda dengan E sebagai operasi identitas. Konteks yang membedakannya.
+A atau B ditentukan oleh sumbu utama. A simetris terhadap putaran C n, karakternya plus satu. B antisimetris, karakternya minus satu.
+Angka indeks satu atau dua menunjukkan perilaku terhadap C dua yang tegak lurus, atau terhadap sigma v bila tidak ada C dua itu. Satu simetris, dua antisimetris.
+Indeks g dan u, genap dan ganjil, muncul hanya pada grup yang punya pusat inversi, dan menunjukkan perilaku terhadap i.
+Tanda aksen tunggal dan ganda menunjukkan perilaku terhadap sigma h. Huruf kecil, seperti a satu atau t dua g, dipakai untuk orbital. Huruf besar untuk keadaan dan getaran.
+
+[34:58] Bab 26 — Tabel C tiga v dan irep E
+
+Mari lihat tabel yang lebih kaya: C tiga v. Kolomnya tiga kelas: E, dua C tiga, dan tiga sigma v. Angka di depan menunjukkan banyaknya operasi dalam kelas.
+A satu: satu, satu, satu, simetris terhadap semuanya. Fungsi z ada di sini. A dua: satu, satu, minus satu, antisimetris terhadap cermin. R z ada di sini.
+Baris ketiga, E: dua, minus satu, nol. Ini irep berdimensi dua. Pasangan x dan y bertransformasi bersama di sini.
+Kenapa karakter C tiga untuk E sama dengan minus satu? Putar vektor x y sebesar seratus dua puluh derajat. Teras matriks putarannya dua kali cos seratus dua puluh, yaitu minus satu.
+Kenapa karakter sigma v nol? Cerminkan pasangan x y pada bidang x z: x tetap, y berganti tanda. Satu ditambah minus satu, nol.
+Inilah degenerasi yang kita janjikan tadi. Orbital p x dan p y nitrogen pada amonia terkunci dalam irep E, sehingga energinya pasti sama. Simetri yang memaksanya, bukan kebetulan.
+
+[36:17] Bab 27 — Sifat-sifat irep
+
+Tabel karakter tidak bisa diisi sembarangan. Ada aturan ketat, dan aturan-aturan ini sangat berguna untuk memeriksa pekerjaan kita.
+Aturan satu: banyaknya irep sama dengan banyaknya kelas. C dua v punya empat kelas, empat irep. C tiga v punya tiga kelas, tiga irep. Tabel karakter selalu persegi.
+Aturan dua: jumlah kuadrat dimensi irep sama dengan orde grup. C tiga v: satu kuadrat plus satu kuadrat plus dua kuadrat, sama dengan enam. Cocok.
+Dari aturan ini saja kita tahu: molekul tetrahedral bisa punya degenerasi dua atau tiga, tetapi tidak pernah empat. Degenerasi empat dan lima hanya dimungkinkan grup ikosahedral.
+Aturan tiga: baris-baris tabel saling ortogonal. Kalikan karakter dua irep berbeda untuk setiap operasi, jumlahkan, dan hasilnya selalu nol.
+Coba A satu dan A dua di C tiga v: satu kali satu, ditambah dua kali satu kali satu, ditambah tiga kali satu kali minus satu. Satu plus dua minus tiga, nol.
+Dan bila sebuah irep dikalikan dengan dirinya sendiri, hasilnya sama dengan orde grup. Sifat ortogonal inilah yang akan kita ubah menjadi alat hitung.
+
+[37:46] Bab 28 — Rumus reduksi
+
+Inilah alat hitung paling penting dalam teori grup: rumus reduksi.
+Pertanyaannya: diberikan sebuah representasi tereduksi, berapa kali setiap irep terkandung di dalamnya?
+Caranya mirip mencari komponen sebuah vektor: proyeksikan ke setiap irep. Karena irep saling ortogonal, proyeksi itu langsung memberi jawabannya.
+Rumusnya: banyaknya irep i sama dengan satu per orde grup, dikali jumlah, untuk setiap kelas, dari banyaknya operasi dalam kelas, dikali karakter representasi, dikali karakter irep.
+Mari pakai pada orbital satu s hidrogen amonia, yang karakternya tiga, nol, satu.
+Untuk A satu: satu per enam, dikali tiga kali satu, ditambah dua kali nol, ditambah tiga kali satu kali satu. Enam per enam, satu.
+Untuk A dua: satu per enam, dikali tiga, ditambah nol, dikurangi tiga. Nol. Untuk E: satu per enam, dikali dua kali tiga, ditambah nol, ditambah nol. Satu.
+Hasilnya, gamma sama dengan A satu plus E. Periksa dimensinya: satu ditambah dua, sama dengan tiga orbital. Cocok, dan inilah blok satu kali satu dan dua kali dua yang kita lihat tadi.
+
+[39:14] Bab 29 — Latihan reduksi: air
+
+Sekali lagi, kali ini untuk air, supaya polanya melekat. Basisnya dua orbital satu s hidrogen.
+Hitung yang tetap di tempat. E: keduanya tetap, dua. C dua: keduanya bertukar, nol. Sigma v x z: bertukar, nol. Sigma v aksen y z, bidang molekul: keduanya tetap, dua.
+Gamma sama dengan dua, nol, nol, dua. Orde grup empat, setiap kelas berisi satu operasi.
+A satu: seperempat kali dua ditambah dua, satu. A dua: seperempat kali dua dikurangi dua, nol. B satu: juga nol. B dua: seperempat kali dua ditambah dua, satu.
+Jadi kedua orbital hidrogen air terbagi menjadi A satu dan B dua. Kombinasi mana persisnya, akan kita temukan di bagian lima.
+Satu kebiasaan baik: selalu cek jumlah dimensinya. Bila tidak sama dengan banyaknya fungsi basis, pasti ada salah hitung.
+
+[40:23] Bab 30 — Hasil kali langsung
+
+Alat berikutnya: hasil kali langsung. Kita sering perlu tahu simetri hasil kali dua fungsi, misalnya dua orbital, atau orbital dikali operator.
+Aturannya sederhana: karakter hasil kali sama dengan hasil kali karakternya, operasi demi operasi.
+Di C dua v, A dua dikali B satu: satu kali satu, satu kali minus satu, minus satu kali satu, minus satu kali minus satu. Hasilnya satu, minus satu, minus satu, satu. Itulah B dua.
+Di grup abelian, hasil kali dua irep berdimensi satu selalu irep lagi. Dan setiap irep dikali dirinya sendiri menghasilkan A satu.
+Untuk irep berdimensi dua, hasilnya biasanya tereduksi. Di C tiga v, E dikali E punya karakter empat, satu, nol. Dengan rumus reduksi, itu A satu plus A dua plus E.
+
+[41:26] Bab 31 — Teorema integral lenyap
+
+Sekarang kita sampai pada hasil paling kuat dari seluruh teori ini: teorema integral lenyap.
+Integral sebuah fungsi di seluruh ruang adalah angka. Angka tidak boleh berubah oleh operasi simetri. Jadi integral hanya bisa tidak nol bila fungsinya simetris total, yaitu termasuk A satu.
+Bayangkan fungsi yang berganti tanda oleh sebuah cermin. Setiap bagian positif di satu sisi punya pasangan negatif di sisi lain. Jumlahnya pasti nol.
+Untuk integral hasil kali dua fungsi, misalnya tumpang tindih dua orbital: integral itu bisa tidak nol hanya bila hasil kali langsungnya memuat A satu.
+Dan hasil kali langsung memuat A satu hanya bila kedua fungsi termasuk irep yang sama. Orbital yang simetrinya berbeda tidak bertumpang tindih sama sekali.
+Untuk tiga fungsi, misalnya keadaan awal, operator dipol, dan keadaan akhir, berlaku hal yang sama: hasil kali ketiganya harus memuat A satu.
+Satu teorema ini akan menjawab tiga pertanyaan besar berikutnya: orbital mana yang bergabung, getaran mana yang terlihat, dan transisi mana yang diizinkan.
+
+[42:47] Bab 32 — Kombinasi teradaptasi simetri
+
+Rumus reduksi memberi tahu bahwa dua orbital hidrogen air terdiri atas A satu dan B dua. Tetapi kombinasi mana persisnya?
+Kombinasi orbital yang bertransformasi persis seperti satu irep disebut kombinasi linear teradaptasi simetri, disingkat SALC.
+Untuk menemukannya, kita pakai operator proyeksi. Ambil satu fungsi, kenakan setiap operasi grup padanya, kalikan hasilnya dengan karakter irep, lalu jumlahkan.
+Mari coba pada orbital hidrogen satu, phi satu. E membiarkannya: phi satu. C dua menukarnya: phi dua. Sigma v x z: phi dua. Sigma v aksen: phi satu.
+Untuk A satu, karakternya semua satu. Jumlahnya dua phi satu ditambah dua phi dua. Setelah dinormalisasi: phi satu ditambah phi dua.
+Untuk B dua, karakternya satu, minus satu, minus satu, satu. Jumlahnya dua phi satu dikurangi dua phi dua: phi satu dikurangi phi dua.
+Hasilnya masuk akal. Kombinasi jumlah tidak berubah oleh operasi apa pun. Kombinasi selisih berganti tanda saat kedua hidrogen ditukar. Dan untuk A dua serta B satu, proyeksinya nol, sesuai rumus reduksi.
+
+[44:14] Bab 33 — SALC amonia
+
+Pada amonia, operator proyeksi memberi hasil yang lebih kaya.
+Untuk A satu: phi satu ditambah phi dua ditambah phi tiga. Ketiga orbital sefase, seperti cincin yang berdenyut bersama.
+Untuk E: dua phi satu dikurangi phi dua dikurangi phi tiga. Satu orbital besar sefase, dua yang lain berlawanan fase dengan bobot setengah.
+Tetapi E berdimensi dua, jadi kita butuh satu fungsi lagi. Proyeksikan phi dua, dan kurangkan kombinasi tadi: hasilnya phi dua dikurangi phi tiga, dengan simpul melewati hidrogen satu.
+Kedua fungsi E itu tampak berbeda, tetapi keduanya punya energi yang sama. Bentuknya mirip orbital p x dan p y yang diletakkan di atas segitiga hidrogen.
+Dan memang, keduanya akan bergabung tepat dengan p x dan p y nitrogen, yang juga termasuk E. Simetri sudah menjodohkan mereka.
+
+[45:18] Bab 34 — Hanya yang sesimetri bercampur
+
+Sekarang kita susun orbital molekul. Orbital molekul adalah kombinasi linear orbital atom, dan koefisiennya diperoleh dari persamaan sekuler.
+Bila basisnya adalah orbital atom pusat dan SALC ligan, masing-masing berlabel irep, teorema integral lenyap menjamin unsur matriks antara irep berbeda sama dengan nol.
+Akibatnya, matriks besar terpecah menjadi blok-blok kecil, satu blok untuk setiap irep. Setiap blok diselesaikan sendiri.
+Untuk air, basisnya enam fungsi: dua s, dua p x, dua p y, dua p z oksigen, ditambah dua SALC hidrogen. Dari dua puluh satu unsur matriks, sebelas dinyatakan nol oleh simetri tanpa dihitung.
+Diagonalisasi enam kali enam diganti tiga kali tiga, dua kali dua, dan satu kali satu. Untuk molekul besar bersimetri tinggi, penghematannya luar biasa.
+
+[46:23] Bab 35 — Orbital molekul air
+
+Mari bangun diagram orbital molekul air. Di kiri, orbital valensi oksigen dengan labelnya: dua s dan dua p z termasuk a satu, dua p x b satu, dua p y b dua.
+Di kanan, SALC hidrogen: a satu dan b dua.
+Blok a satu berisi tiga fungsi, menghasilkan tiga orbital molekul. Blok b dua berisi dua fungsi: satu ikatan, satu antiikatan.
+Blok b satu hanya berisi satu fungsi: dua p x oksigen, yang tegak lurus bidang molekul. Tidak ada pasangannya, jadi ia tetap tak mengikat.
+Delapan elektron valensi mengisi dua a satu, satu b dua, tiga a satu, dan satu b satu. Simetri meramalkan empat tingkat terisi yang berbeda.
+Spektrum fotoelektron air memperlihatkan tepat empat pita valensi: dua belas koma enam, empat belas koma tujuh, delapan belas koma lima, dan tiga puluh dua koma dua elektronvolt.
+Perhatikan dua pasangan elektron bebas air. Gambar telinga kelinci di kimia dasar membuatnya setara. Diagram simetri justru memberi dua orbital berbeda, satu b satu dan tiga a satu, terpisah dua koma satu elektronvolt.
+Keduanya sebenarnya tidak bertentangan: campuran dua orbital itu menghasilkan telinga kelinci. Tetapi untuk spektroskopi, orbital berlabel simetrilah yang cocok dengan pengukuran.
+
+[48:00] Bab 36 — Amonia dan metana
+
+Cara yang sama untuk amonia. Orbital valensi nitrogen: dua s dan dua p z termasuk a satu, pasangan dua p x dan dua p y termasuk e. SALC hidrogen: a satu ditambah e.
+Konfigurasinya dua a satu kuadrat, satu e pangkat empat, tiga a satu kuadrat. Orbital tiga a satu, yang terutama berasal dari dua p z nitrogen, adalah pasangan elektron bebas amonia.
+Ramalannya: tiga pita fotoelektron, yang tengah berdegenerasi dua. Teramati sekitar sepuluh koma sembilan, enam belas, dan dua puluh tujuh elektronvolt.
+Metana lebih mengejutkan. Di T d, dua s karbon termasuk a satu, dan ketiga orbital dua p karbon termasuk t dua. SALC empat hidrogen ternyata juga a satu ditambah t dua.
+Jadi delapan elektron valensi metana mengisi dua tingkat energi, bukan satu: satu tingkat a satu dan satu tingkat t dua berdegenerasi tiga.
+Padahal kita sering membayangkan empat ikatan C H yang identik, yang mestinya memberi satu pita. Spektrum fotoelektron metana menjawab: dua pita, sekitar empat belas dan dua puluh tiga elektronvolt, dengan perbandingan intensitas kira-kira tiga banding satu.
+Inilah bukti eksperimen paling langsung bahwa orbital molekul dengan label simetrinya bukan sekadar alat hitung.
+
+[49:36] Bab 37 — Dari tiga N koordinat ke mode normal
+
+Sekarang kita kembali ke teka-teki pembuka: getaran. Molekul dengan N atom punya tiga N koordinat, tiga untuk setiap atom.
+Tiga di antaranya adalah translasi seluruh molekul. Tiga lagi adalah rotasi, atau dua untuk molekul linear. Sisanya, tiga N dikurangi enam, adalah getaran.
+Air punya tiga atom, sembilan koordinat, dan tiga mode getaran: regangan simetris, tekukan, dan regangan asimetris.
+Setiap mode normal adalah gerakan di mana semua atom bergetar dengan frekuensi yang sama dan fase yang terkunci. Dan setiap mode termasuk satu irep grup titik.
+Regangan simetris dan tekukan tidak berubah oleh operasi apa pun di C dua v: keduanya a satu. Regangan asimetris berganti tanda saat kedua hidrogen ditukar: b dua.
+Untuk molekul kecil, kita bisa menebak seperti ini. Untuk molekul besar, kita butuh cara sistematis. Dan cara itu adalah rumus reduksi pada basis tiga N koordinat.
+
+[50:50] Bab 38 — Karakter gamma tiga N
+
+Pasang tiga panah x, y, z pada setiap atom. Itulah basis tiga N kita. Sekarang hitung karakternya untuk setiap operasi.
+Kuncinya: atom yang berpindah tempat tidak menyumbang apa-apa ke teras. Hanya atom yang tetap di tempat yang menyumbang.
+Dan setiap atom yang tetap menyumbang teras matriks tiga kali tiga dari operasi itu. Masih ingat? Satu plus dua cos theta untuk putaran.
+Jadi sumbangan per atom: E tiga, C dua minus satu, C tiga nol, sigma satu, i minus tiga, S empat minus satu. Rumusnya: karakter sama dengan banyaknya atom tetap dikali sumbangan per atom.
+Untuk air: E membiarkan tiga atom, karakternya tiga kali tiga, sembilan. C dua membiarkan oksigen saja, satu kali minus satu, minus satu.
+Sigma v x z juga hanya oksigen: satu. Sigma v aksen y z, bidang molekul, membiarkan ketiga atom: tiga. Gamma tiga N sama dengan sembilan, minus satu, satu, tiga.
+Reduksi memberi tiga A satu, satu A dua, dua B satu, dan tiga B dua. Jumlah dimensinya sembilan, cocok.
+Kurangkan translasi, yang mengikuti x, y, z: A satu, B satu, B dua. Kurangkan rotasi, yang mengikuti R x, R y, R z: B dua, B satu, A dua. Sisanya, gamma getaran sama dengan dua A satu ditambah B dua. Persis tebakan kita.
+
+[52:31] Bab 39 — Aturan seleksi IR dan Raman
+
+Mode mana yang terlihat di spektrum? Teorema integral lenyap menjawabnya.
+Sebuah mode aktif inframerah bila getarannya mengubah momen dipol. Secara simetri: hasil kali keadaan dasar, operator dipol, dan keadaan tereksitasi harus memuat A satu.
+Keadaan dasar getaran simetris total, dan operator dipol bertransformasi seperti x, y, atau z. Jadi aturannya ringkas: mode aktif IR bila irepnya sama dengan irep x, y, atau z.
+Hamburan Raman bergantung pada perubahan polarisabilitas, yang bertransformasi seperti fungsi kuadrat. Mode aktif Raman bila irepnya sama dengan irep x kuadrat, x y, dan sejenisnya.
+Itulah gunanya dua kolom terakhir tabel karakter. Cukup lihat kolomnya, dan kita tahu mode mana yang terlihat.
+Untuk air, a satu berisi z dan x kuadrat, b dua berisi y dan y z. Ketiga mode aktif IR sekaligus aktif Raman: tiga pita di masing-masing spektrum.
+
+[53:42] Bab 40 — Aturan saling meniadakan
+
+Karbon dioksida memberi pelajaran yang berbeda. Molekulnya linear dengan pusat inversi: D tak hingga h.
+Empat mode getarannya: regangan simetris, dua tekukan yang berdegenerasi, dan regangan asimetris.
+Regangan simetris tidak mengubah dipol, karena molekul tetap simetris. Tidak aktif IR. Tetapi ia mengubah polarisabilitas: aktif Raman.
+Tekukan dan regangan asimetris sebaliknya: keduanya mengubah dipol, aktif IR, di enam ratus enam puluh tujuh dan dua ribu tiga ratus empat puluh sembilan per sentimeter. Tetapi tidak aktif Raman.
+Ini bukan kebetulan. Pada molekul berpusat inversi, x, y, z semuanya ganjil terhadap inversi, sedangkan fungsi kuadrat semuanya genap.
+Jadi tidak ada mode yang bisa aktif IR sekaligus aktif Raman. Inilah aturan saling meniadakan: pada molekul sentrosimetris, mode aktif IR tidak aktif Raman, dan sebaliknya.
+Aturan ini berguna sebagai uji bentuk: bila sebuah molekul punya pita yang muncul di IR dan Raman sekaligus, molekul itu pasti tidak punya pusat inversi.
+
+[55:04] Bab 41 — Jawaban teka-teki C enam puluh
+
+Kita siap menjawab teka-teki pembuka. Mulai dari metana sebagai pemanasan.
+Gamma tiga N metana direduksi menjadi A satu, E, T satu, dan tiga T dua. Setelah translasi dan rotasi dikurangi, getarannya A satu ditambah E ditambah dua T dua: sembilan mode.
+Di T d, x, y, z termasuk T dua. Jadi hanya dua pita IR. Fungsi kuadrat termasuk A satu, E, dan T dua: empat pita Raman. Sembilan mode, dua pita IR.
+Sekarang C enam puluh, grup I h berorde seratus dua puluh. Setiap operasi selain E dan bidang cermin memindahkan semua atom, sehingga karakternya hampir semua nol. Perhitungannya ternyata ringkas.
+Dari seratus tujuh puluh empat mode, empat termasuk T satu u, satu-satunya irep yang memuat x, y, z. Hanya empat itu yang aktif IR.
+Empat pita yang teramati di lima ratus dua puluh tujuh, lima ratus tujuh puluh tujuh, seribu seratus delapan puluh tiga, dan seribu empat ratus dua puluh sembilan per sentimeter, cocok tepat dengan ramalan.
+Spektrum Raman juga cocok: dua A g dan delapan H g, sepuluh pita. Kesesuaian ini menjadi salah satu bukti terkuat bahwa C enam puluh benar-benar berbentuk bola sepak, tanpa satu pun tetapan gaya.
+
+[56:38] Bab 42 — Aturan seleksi elektronik
+
+Teorema yang sama berlaku untuk transisi elektronik, yang menentukan warna dan spektrum ultraviolet tampak.
+Transisi dari keadaan awal ke keadaan akhir diizinkan bila hasil kali irep keadaan awal, irep x, y, atau z, dan irep keadaan akhir memuat A satu.
+Lebih dari itu, simetri juga memberi tahu arah polarisasinya. Bila hanya z yang memenuhi syarat, transisi hanya menyerap cahaya yang terpolarisasi sepanjang z.
+Pada molekul sentrosimetris, ada versi sederhana yang terkenal: aturan Laporte. Operator dipol bersifat u, jadi transisi hanya diizinkan antara keadaan g dan u. Transisi g ke g atau u ke u terlarang.
+Orbital d bersifat g. Pada kompleks oktahedral yang punya pusat inversi, transisi d ke d terlarang Laporte. Larutan heksaakuokobalt dua plus berwarna merah muda pucat, koefisien ekstingsinya hanya sekitar lima.
+Tetraklorokobaltat, yang tetrahedral, tidak punya pusat inversi. Orbital d bisa bercampur dengan orbital p, transisinya sebagian diizinkan, dan larutannya biru pekat, sekitar seratus dua puluh kali lebih intens.
+Lalu mengapa kompleks oktahedral tetap sedikit berwarna? Karena molekul bergetar. Getaran bersimetri u sesaat merusak pusat inversi, dan meminjamkan sedikit intensitas. Ini disebut kopling vibronik.
+
+[58:17] Bab 43 — Syarat simetri kiralitas
+
+Bagian terakhir kita: kiralitas. Molekul kiral adalah molekul yang tidak bisa ditumpuk tepat di atas bayangan cerminnya, seperti tangan kiri dan tangan kanan.
+Dalam bahasa simetri, syaratnya bisa dinyatakan dengan tepat: molekul kiral bila dan hanya bila ia tidak punya putaran tak wajar S n sama sekali.
+Ingat, bidang cermin adalah S satu dan pusat inversi adalah S dua. Jadi molekul kiral tidak punya bidang cermin, tidak punya pusat inversi, dan tidak punya S n lain.
+Mengapa? Operasi tak wajar mengubah molekul menjadi bayangan cerminnya. Bila operasi tak wajar itu juga operasi simetri, bayangan cermin tidak bisa dibedakan dari aslinya.
+Akibatnya, hanya grup C n dan D n, termasuk C satu, yang kiral. Grup yang lain semuanya memuat operasi tak wajar.
+Kesalahan umum: menganggap kiralitas selalu butuh atom karbon asimetris. Metana yang terdistorsi tetap akiral karena sumbu S empatnya, dan alena tersubstitusi bisa kiral tanpa satu pun karbon asimetris.
+Kompleks trisetilenadiamina kobalt, grup D tiga, juga kiral: bentuknya seperti baling-baling yang berputar ke kiri atau ke kanan.
+
+[59:43] Bab 44 — Dua bayangan cermin
+
+Contoh yang paling akrab di hidung kita: karvon.
+Kedua bentuk karvon tersusun dari atom yang sama dengan ikatan yang sama persis. Keduanya bayangan cermin satu sama lain.
+Bentuk R berbau daun mint. Bentuk S berbau jintan. Sifat fisis keduanya, seperti titik didih, persis sama.
+Hidung kita membedakannya karena reseptor penciuman tersusun dari protein, dan protein juga kiral. Interaksi dua benda kiral bergantung pada pasangan tangannya.
+Satu-satunya sifat fisis yang membedakan kedua bentuk itu tanpa bantuan benda kiral lain adalah interaksinya dengan cahaya terpolarisasi.
+
+[60:28] Bab 45 — Aktivitas optik
+
+Cahaya terpolarisasi linear bisa dipandang sebagai jumlah dua gelombang terpolarisasi melingkar, putar kiri dan putar kanan, dengan amplitudo sama.
+Molekul kiral berinteraksi berbeda dengan keduanya. Indeks biasnya berbeda, sehingga kedua komponen merambat dengan laju berbeda.
+Akibatnya, setelah melewati larutan, salah satu komponen tertinggal sedikit, dan bidang polarisasi resultannya berputar. Inilah rotasi optik.
+Molekul akiral tidak bisa melakukannya. Operasi tak wajar menukar putar kiri dengan putar kanan, jadi molekul yang memilikinya harus memperlakukan keduanya sama.
+Kedua enantiomer memutar bidang polarisasi dengan sudut yang sama besar tetapi arah berlawanan. Campuran sama banyak, yang disebut rasemat, tidak memutar sama sekali.
+Besarnya putaran dinormalisasi menjadi rotasi jenis: sudut terukur dibagi panjang sel dan konsentrasi. Rotasi jenis adalah ciri khas setiap senyawa kiral.
+Dari situ kita bisa menghitung kelebihan enantiomer: rotasi jenis sampel dibagi rotasi jenis enantiomer murni, dikali seratus persen. Sampel yang memutar setengah dari nilai murni punya kelebihan enantiomer lima puluh persen.
+
+[61:58] Bab 46 — Merangkai semuanya
+
+Mari tarik benang merah seluruh perjalanan ini.
+Kita mulai dari lima operasi simetri, dan belajar menuliskannya sebagai matriks dengan determinan dan teras.
+Himpunan operasi itu membentuk grup titik, yang bisa ditentukan dengan diagram alir, dan langsung meramal kepolaran.
+Grup bertindak pada orbital melalui representasi. Representasi dipecah menjadi irep dengan rumus reduksi, memakai tabel karakter.
+Teorema integral lenyap mengubah label irep menjadi ramalan: orbital mana yang bergabung, mode mana yang aktif IR dan Raman, transisi mana yang diizinkan.
+Dan ketiadaan operasi tak wajar menentukan kiralitas serta aktivitas optik.
+Rantai penalarannya selalu sama: bentuk molekul, lalu grup titik, lalu tabel karakter, lalu label, lalu sifat yang bisa diukur. Semuanya sebelum persamaan Schrödinger diselesaikan.
+Di pertemuan berikutnya, label-label simetri ini akan menjadi bahasa sehari-hari kita untuk membaca spektroskopi molekul.
