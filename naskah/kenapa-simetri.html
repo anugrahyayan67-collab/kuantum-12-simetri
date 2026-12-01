@@ -1,0 +1,179 @@
+<title>Kenapa Simetri Penting</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom bacaan di panggung gelap kuantum (sengaja satu tema). Emas = fase +, ungu = fase −, sian = aksen, merah = mustahil. */
+:root{
+  --bg:#060914; --panel:#0e1530; --soft:#152048; --line:#26346a; --ink:#eef3ff; --muted:#97a6d0;
+  --gold:#ffc94a; --violet:#b77dff; --cyan:#4fd6ff; --red:#ff5d6c; --mint:#4fe3a0;
+  --head:"Outfit",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --math:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  background-image:radial-gradient(circle at 10% 0%,rgba(255,201,74,.10),transparent 40%),radial-gradient(circle at 90% 25%,rgba(79,214,255,.09),transparent 45%)}
+.wrap{max-width:860px;margin:0 auto;padding-block:30px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:38px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,4.5vw,40px)}
+h2{font-size:clamp(19px,2.4vw,23px)}
+h3{font-size:16px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:16px;color:var(--muted);margin-top:8px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto}
+.muted{color:var(--muted)} .g{color:var(--gold)} .v{color:var(--violet)} .c{color:var(--cyan)} .r{color:var(--red)} .mi{color:var(--mint)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:rgba(255,201,74,.10)}
+button.act{border-color:var(--cyan);color:var(--cyan)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:46px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.card svg{width:100%;height:auto;display:block}
+.card .lab{font-family:var(--math);font-size:18px}
+.card p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.card.bad{border-color:rgba(255,93,108,.5)}
+.card .res{font-size:13.5px;margin-top:6px;min-height:40px}
+.key{border-left:4px solid var(--gold)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:9px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;color:var(--muted);font-family:var(--head);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Kimia Kuantum · Simetri · Bab 1</div>
+    <h1>Kenapa simetri penting?</h1>
+    <p class="lead">Kalimat di video: "operator Hamilton sesudah putaran sama persis dengan sebelumnya". Halaman ini menunjukkan artinya dengan gambar, mulai dari senar gitar.</p>
+  </header>
+
+  <section class="sec">
+    <div class="eyebrow">1 · Senar gitar</div>
+    <h2>Senar yang simetris hanya punya getaran yang rapi</h2>
+    <p>Senar diikat di kedua ujung, kiri dan kanan sama persis. Pilih bentuk getaran, lalu tekan <b>Cerminkan</b> untuk melihat bayangannya (garis putus-putus sian) jika kiri dan kanan ditukar.</p>
+    <div class="box">
+      <svg viewBox="0 0 600 220" role="img" aria-label="Senar gitar bergetar dengan bayangan cerminnya">
+        <line x1="300" y1="20" x2="300" y2="200" stroke="#97a6d0" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <text x="306" y="32" fill="#97a6d0" font-size="12" font-family="Inter">cermin</text>
+        <line x1="40" y1="110" x2="560" y2="110" stroke="#26346a"/>
+        <rect x="30" y="80" width="10" height="60" fill="#97a6d0"/><rect x="560" y="80" width="10" height="60" fill="#97a6d0"/>
+        <path id="mir" fill="none" stroke="#4fd6ff" stroke-width="3" stroke-dasharray="7 6" opacity="0"/>
+        <path id="str" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="btns" id="modes">
+        <button type="button" data-m="1" aria-pressed="true">Nada dasar</button>
+        <button type="button" data-m="2" aria-pressed="false">Nada kedua</button>
+        <button type="button" data-m="3" aria-pressed="false">Nada ketiga</button>
+        <button type="button" data-m="x" aria-pressed="false">Bentuk mencong</button>
+        <button type="button" id="mirbtn" class="act">Cerminkan</button>
+      </div>
+      <div class="verdict" id="sv"></div>
+    </div>
+    <div class="box key"><p><b>Kesimpulan senar:</b> getaran yang tetap (stasioner) selalu <b class="g">sama</b> dengan cerminnya atau <b class="v">sama tapi terbalik</b>. Bentuk mencong tidak bisa bertahan: ia terus bergoyang berat ke kiri lalu ke kanan, karena sebenarnya gabungan dua nada. Penyebabnya satu: <b>senarnya sendiri simetris</b>.</p></div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">2 · Dari senar ke molekul</div>
+    <h2>Ĥ itu "senarnya", orbital itu "getarannya"</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Senar gitar</th><th>Molekul air</th></tr></thead>
+      <tbody>
+        <tr><td>senar (bahan, panjang, ikatan)</td><td><b>Ĥ</b>: daftar semua tarikan dan tolakan di molekul</td></tr>
+        <tr><td>senar simetris kiri–kanan</td><td>dua H identik, jadi <b>Ĥ tidak berubah</b> saat molekul diputar</td></tr>
+        <tr><td>bentuk getaran yang tetap</td><td><b>orbital</b> (gelombang berdiri elektron)</td></tr>
+        <tr><td>frekuensi</td><td>energi orbital</td></tr>
+      </tbody>
+    </table></div>
+    <p>Jadi "Ĥ tidak berubah" artinya: lanskap tempat elektron bergetar itu simetris, sama seperti senar. Akibatnya orbital juga harus rapi: sama setelah diputar, atau terbalik tanda.</p>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">3 · Putar molekul air</div>
+    <h2>Tiga calon orbital, satu tombol putar</h2>
+    <p>Lingkaran berwarna pada tiap H adalah bagian orbital di atom itu. <b class="g">Emas</b> = fase +, <b class="v">ungu</b> = fase −, besar lingkaran = seberapa banyak elektron di situ. Tekan <b>Putar C₂</b>: kedua H bertukar tempat.</p>
+    <div class="cards" id="cards"></div>
+    <div class="btns"><button type="button" id="rot" class="act">Putar C₂ (setengah putaran)</button><button type="button" id="reset">Kembalikan</button></div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">4 · Bandingkan</div>
+    <h2>Kalau satu H diganti Cl (HOCl), Ĥ berubah</h2>
+    <div class="box">
+      <svg viewBox="0 0 600 170" role="img" aria-label="Molekul HOCl dengan orbital mencong ke arah Cl">
+        <circle cx="300" cy="60" r="30" fill="#ff5d6c"/><text x="300" y="67" fill="#fff" font-size="20" text-anchor="middle" font-family="Outfit">O</text>
+        <line x1="280" y1="80" x2="200" y2="125" stroke="#97a6d0" stroke-width="6"/><line x1="320" y1="80" x2="410" y2="128" stroke="#97a6d0" stroke-width="6"/>
+        <circle cx="190" cy="130" r="20" fill="#eef3ff"/><text x="190" y="136" fill="#060914" font-size="16" text-anchor="middle" font-family="Outfit">H</text>
+        <circle cx="420" cy="132" r="32" fill="#4fe3a0"/><text x="420" y="139" fill="#060914" font-size="18" text-anchor="middle" font-family="Outfit">Cl</text>
+        <circle cx="190" cy="130" r="30" fill="#ffc94a" fill-opacity=".25" stroke="#ffc94a"/>
+        <circle cx="420" cy="132" r="58" fill="#ffc94a" fill-opacity=".25" stroke="#ffc94a"/>
+      </svg>
+      <p class="muted" style="margin-top:8px">Cl menarik elektron jauh lebih kuat daripada H. Kalau molekul diputar, "tarikan ke H" berubah menjadi "tarikan ke Cl": daftar energinya berubah, jadi <b style="color:var(--ink)">Ĥ tidak simetris</b>. Orbital pun boleh mencong (elektron menumpuk di sisi Cl), dan tidak ada label a atau b. Seperti senar yang separuhnya lebih tebal: getarannya ikut mencong.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Ringkasan</div>
+    <h2>Tiga langkah</h2>
+    <div class="tbl"><table><tbody>
+      <tr><td><b>1</b></td><td>Dua H identik → memutar molekul tidak mengubah daftar energi → <b>Ĥ tidak berubah</b>.</td></tr>
+      <tr><td><b>2</b></td><td>Seperti senar simetris, setiap orbital harus <b class="g">tetap sama</b> (label <b>a</b>) atau <b class="v">terbalik tanda</b> (label <b>b</b>). Bentuk mencong <b class="r">tidak mungkin</b>.</td></tr>
+      <tr><td><b>3</b></td><td>Label itu jalan pintas: hanya orbital berlabel sama yang bisa bercampur, dan transisi spektrum bisa ditebak dari label.</td></tr>
+    </tbody></table></div>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- senar ---------- */
+let mode='1',mir=false,t0=performance.now();
+const X0=40,X1=560,Y=110,A=70,N=120;
+function shape(x,t){const u=(x-X0)/(X1-X0);
+  if(mode==='x'){return A*0.75*(Math.sin(Math.PI*u)*Math.cos(t*2)+0.6*Math.sin(2*Math.PI*u)*Math.cos(t*4))}
+  const n=+mode;return A*Math.sin(n*Math.PI*u)*Math.cos(t*2*n)}
+function pathAt(t,flip){let d='';for(let i=0;i<=N;i++){const x=X0+(X1-X0)*i/N;const xs=flip?(X0+X1-x):x;d+=(i?'L':'M')+x.toFixed(1)+','+(Y-shape(xs,t)).toFixed(1)}return d}
+const verdicts={
+ '1':'Bayangan cermin <b class="g">sama persis</b> dengan aslinya. Ini getaran <b>simetris (+1)</b>.',
+ '2':'Bayangan cermin <b class="v">sama bentuknya tetapi terbalik</b>: yang tadinya naik jadi turun. Ini getaran <b>berbalik (−1)</b>.',
+ '3':'Bayangan cermin <b class="g">sama persis</b>. Simetris (+1) lagi.',
+ 'x':'Bayangan cermin <b class="r">berbeda</b>, bukan sama dan bukan terbalik. Lihat juga: bentuk ini tidak diam, ia bergoyang berat ke kiri lalu ke kanan. Jadi bukan getaran tetap. <b class="r">Mencong tidak bisa bertahan.</b>'};
+function setV(){$('sv').innerHTML=mir?verdicts[mode]:'Tekan <b>Cerminkan</b> untuk membandingkan getaran ini dengan bayangannya.'}
+function tick(now){const t=reduce?0.4:(now-t0)/1000;$('str').setAttribute('d',pathAt(t,false));
+  $('mir').setAttribute('d',pathAt(t,true));$('mir').setAttribute('opacity',mir?1:0);if(!reduce)requestAnimationFrame(tick)}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll('#modes button[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));setV();if(reduce)tick(0)});
+$('mirbtn').addEventListener('click',()=>{mir=!mir;$('mirbtn').textContent=mir?'Sembunyikan cermin':'Cerminkan';setV();if(reduce)tick(0)});
+setV();requestAnimationFrame(tick);
+
+/* ---------- molekul air ---------- */
+const ORB=[
+ {id:'a',lab:'1s(H₁) + 1s(H₂)',desc:'Sama besar, sama warna.',h1:[1,1],h2:[1,1],
+  res:'<b class="g">Tetap sama persis.</b> Orbital ini diberi label <b>a₁</b> (simetris).'},
+ {id:'b',lab:'1s(H₁) − 1s(H₂)',desc:'Sama besar, warna berlawanan.',h1:[1,1],h2:[1,-1],
+  res:'<b class="v">Semua warna terbalik</b>: seluruh orbital dikali −1. Ini juga sah; labelnya <b>b₂</b>.'},
+ {id:'x',lab:'mencong',desc:'Besar di H₁, kecil di H₂.',h1:[1.5,1],h2:[0.85,1],bad:true,
+  res:'<b class="r">Berubah jadi orbital lain</b> (besar pindah ke kanan), bukan sama dan bukan terbalik. Jadi <b class="r">tidak mungkin</b> jadi orbital air.'}];
+let rotated=false;
+function molSVG(o,swap){
+  const L={x:95,y:118},R={x:205,y:118};const p1=swap?R:L,p2=swap?L:R;
+  const blob=(p,[s,sign])=>`<circle cx="${p.x}" cy="${p.y}" r="${(26*s).toFixed(1)}" fill="${sign>0?'#ffc94a':'#b77dff'}" fill-opacity=".28" stroke="${sign>0?'#ffc94a':'#b77dff'}" stroke-width="2" style="transition:cx .8s,cy .8s"/>`;
+  const atom=(p,n)=>`<circle cx="${p.x}" cy="${p.y}" r="15" fill="#eef3ff" style="transition:cx .8s"/><text x="${p.x}" y="${p.y+5}" fill="#060914" font-size="13" text-anchor="middle" font-family="Outfit">H${n}</text>`;
+  return `<svg viewBox="0 0 300 170" role="img" aria-label="Molekul air dengan calon orbital ${o.lab}">
+   <line x1="150" y1="10" x2="150" y2="165" stroke="#ffc94a" stroke-opacity=".45" stroke-dasharray="4 5"/>
+   <text x="156" y="22" fill="#ffc94a" font-size="11" font-family="Inter">sumbu C₂</text>
+   <line x1="140" y1="68" x2="102" y2="110" stroke="#97a6d0" stroke-width="5"/><line x1="160" y1="68" x2="198" y2="110" stroke="#97a6d0" stroke-width="5"/>
+   ${blob(p1,o.h1)}${blob(p2,o.h2)}
+   <circle cx="150" cy="55" r="22" fill="#ff5d6c"/><text x="150" y="61" fill="#fff" font-size="16" text-anchor="middle" font-family="Outfit">O</text>
+   ${atom(p1,'₁')}${atom(p2,'₂')}</svg>`}
+function renderCards(){$('cards').innerHTML=ORB.map(o=>`<div class="card${o.bad?' bad':''}">${molSVG(o,rotated)}<div class="lab">${o.lab}</div><p>${o.desc}</p><div class="res">${rotated?o.res:'<span class="muted">Tekan Putar C₂.</span>'}</div></div>`).join('')}
+$('rot').addEventListener('click',()=>{rotated=true;renderCards()});
+$('reset').addEventListener('click',()=>{rotated=false;renderCards()});
+renderCards();
+</script>
